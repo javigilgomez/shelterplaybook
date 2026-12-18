@@ -1,0 +1,145 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { byId, productUrl } from '../../../data/products';
+const faq = [
+  { q: 'How do I keep my house warm without power in a winter storm?', a: 'Pick one small interior room, close it off, cover windows and doorways with blankets, and keep everyone in it. Layer clothing including hats and wool socks, use sleeping bags, and share body heat. Only use heaters rated for indoor use with a CO alarm.' },
+  { q: 'At what temperature do pipes freeze?', a: 'Pipes in unheated spaces and exterior walls are at risk when outdoor temperatures fall to about 20 °F / −6 °C or below. Let faucets drip, open cabinet doors under sinks, and if you leave, shut off the main valve and drain the lines.' },
+  { q: 'Can I use my gas oven or stove to heat the house?', a: 'No. Gas ovens and stoves are not designed for space heating and can produce carbon monoxide. Never use ovens, grills, camp stoves or generators for heat indoors.' },
+  { q: 'Do batteries work in the cold?', a: 'Lithium-ion and alkaline batteries lose capacity in the cold and recover when warmed. Keep power banks and spare batteries in an inside pocket or sleeping bag, and do not charge lithium batteries below 32 °F / 0 °C.' },
+  { q: 'How far from the house does a generator need to be in a winter storm?', a: 'At least 20 ft / 6 m from any door, window or vent, outdoors, with the exhaust pointed away from the house, as the CDC advises. Never run a generator in a garage, basement, porch or crawl space, even with doors open. Snow can block exhaust and drifts can push fumes inside, so clear around it and keep a battery CO alarm on every sleeping level.' },
+  { q: 'Is it safe to melt snow for drinking water?', a: 'Melted snow can carry dirt, bacteria and pollutants. Treat it like any questionable water: boil it for 1 minute (3 minutes above 6,500 ft / 2,000 m) or filter and disinfect it. It is fine for flushing toilets as is.' },
+];
+const quick = [
+  ['Carbon monoxide warning', 'kidde-co', 'Battery CO alarm with ppm display: one per sleeping level'],
+  ['Heat for one room (with care)', 'mr-heater', 'Indoor-rated propane heater with low-oxygen and tip-over shutoff'],
+  ['Warm sleeping without heat', 'wool-blanket', 'Wool insulates even when damp'],
+  ['Emergency body-heat layer', 'sol-bivvy', 'Reflective bivvy for the coldest night or the car'],
+  ['Hands and feet', 'hothands', 'Air-activated warmers, about 10 hours each'],
+  ['Electric blanket, router and lights', 'jackery-1000', '1,070 Wh LiFePO4 station, safe indoors'],
+  ['Phones in the cold', 'anker-737', '24,000 mAh: keep it in an inside pocket'],
+  ['Storm warnings without cell service', 'midland-wr120', 'NOAA Weather Radio with county alerts'],
+  ['Knowing if fridge food is still safe', 'fridge-thermometer', 'Fridge 40 °F / 4 °C or below, freezer 0 °F / −18 °C'],
+].map(([need, id, why]) => ({ need, p: byId([id])[0], why }));
+---
+<Guide title="Winter Storm Power Outage: How to Stay Warm, Prevent Frozen Pipes & Avoid CO" h1="Winter Storm & Freeze Power Outage Guide: Heat, Pipes, CO Safety & Batteries" description="What to do when a winter storm knocks out power: heat one room safely, prevent burst pipes, avoid carbon monoxide, keep batteries working in the cold and manage food and water." og="/og/guides-winter-storm-power-outage.png" read="13 min" faq={faq}>
+  <p>In a winter storm outage you have three jobs: keep people warm in one room, keep pipes from freezing, and never heat with anything that makes carbon monoxide. A well-insulated home may stay livable for a day or two; an older one can drop toward freezing overnight, and ice often blocks roads at the same time. The steps below follow <a href="https://www.ready.gov/winter-weather">Ready.gov</a> and <a href="https://www.weather.gov/safety/winter">National Weather Service winter safety</a> advice.</p>
+  <div class="box warn"><p><strong>Carbon monoxide is the winter outage killer.</strong> Never heat with an oven, gas stove, grill, camp stove, charcoal or generator indoors or in a garage. Put a battery-powered CO alarm in every sleeping area and leave immediately if it sounds (<a href="https://www.cdc.gov/carbon-monoxide/about/index.html">CDC carbon monoxide guidance</a>).</p></div>
+
+  <h2 id="quick-picks">Quick picks: winter outage gear that actually helps</h2>
+  <p>Most of a winter outage kit is clothing and bedding you already own. These are the few items worth buying before the forecast turns, because they sell out the day before an ice storm.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Need</th><th>Our pick</th><th>Why</th><th>Link</th></tr></thead>
+    <tbody>{quick.map((r) => <tr><td>{r.need}</td><td><strong>{r.p.name}</strong></td><td>{r.why}</td><td><a href={productUrl(r.p)} rel="sponsored noopener noreferrer" target="_blank">Check price</a></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="before">Before the storm hits</h2>
+  <ul class="check">
+    <li>Battery CO alarm on every sleeping level, tested this week</li>
+    <li>Know where your main water shut-off is and test that it turns</li>
+    <li>Sleeping bags or extra blankets for everyone, plus hats, gloves and wool socks</li>
+    <li>Headlamps, LED lanterns and spare batteries</li>
+    <li>Power banks charged to 100%</li>
+    <li>7 days of water and no-cook food (<a href="/calculator/">calculate yours</a>)</li>
+    <li>Refill prescriptions; fill the car's tank and add the winter layer to your <a href="/guides/car-emergency-kit/#winter">car emergency kit</a></li>
+    <li>Snow shovel, ice melt or sand, and a cleared path to the exhaust vents of your furnace and water heater</li>
+  </ul>
+
+  <h2 id="warm-room">Make one warm room</h2>
+  <ol>
+    <li><strong>Pick a small interior room</strong> with few windows, ideally on the sunny side. Bathrooms and walk-in closets are too small to share; a den or bedroom works.</li>
+    <li><strong>Seal it.</strong> Close doors, hang blankets over windows and doorways, roll towels against drafts.</li>
+    <li><strong>Layer people, not rooms.</strong> Base layer, insulating layer (wool or fleece), hat. Dry socks matter more than thick ones.</li>
+    <li><strong>Sleep together</strong> under several blankets or in sleeping bags on a mattress or foam pad, not on a cold floor.</li>
+    <li><strong>Eat and drink.</strong> Calories make heat; warm drinks from a thermos help morale. Avoid alcohol, which speeds heat loss.</li>
+    <li><strong>Use the sun.</strong> Open curtains on sunny windows by day, close them at night.</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>Warmth option</th><th>Indoor safe?</th><th>Notes</th></tr>
+    <tr><td>Layers, hats, sleeping bags <span class="badge essential">Essential</span></td><td>Yes</td><td>Most effective and free</td></tr>
+    <tr><td>Electric blanket / heated pad on a power station <span class="badge apt">Apartment-Friendly</span></td><td>Yes</td><td>Low wattage (≈ 50–100 W): far more efficient than a space heater</td></tr>
+    <tr><td>Hand warmers, hot water bottles</td><td>Yes</td><td>Wrap to avoid burns</td></tr>
+    <tr><td>Indoor-rated propane heater</td><td>Only if rated for indoor use</td><td>Follow ventilation rules, CO alarm required</td></tr>
+    <tr><td>Wood stove or fireplace</td><td>If inspected and vented</td><td>Screen, never leave unattended</td></tr>
+    <tr><td>Oven, gas stove, grill, generator</td><td><span class="badge essential">Never</span></td><td>CO and fire risk</td></tr>
+  </table></div>
+
+  <h2 id="pipes">Prevent burst pipes</h2>
+  <ul>
+    <li>Let cold and hot faucets on exterior walls drip slightly. Moving water is harder to freeze.</li>
+    <li>Open cabinet doors under sinks so room air reaches the pipes.</li>
+    <li>Disconnect garden hoses and close the shut-off to outside faucets.</li>
+    <li>If heat will be out for days and temperatures stay below freezing, <strong>shut off the main valve and drain the lines</strong>: open every faucet, flush toilets, starting from the top floor.</li>
+    <li><strong>Find your main shut-off now.</strong> It is usually where the water line enters the house: basement wall, crawl space, utility closet or garage, or in a box near the curb. Tag it, make sure the valve turns, and keep a wrench nearby if it is a curb valve.</li>
+    <li>Keep the thermostat no lower than about 55 °F / 13 °C if you leave home during a cold snap while you still have power or gas heat.</li>
+    <li>Insulate pipes in garages, attics and crawl spaces with foam sleeves before winter; seal drafts near pipe runs.</li>
+    <li>If a pipe bursts, shut off the main immediately, then turn off the water heater and call a plumber. Photograph the damage for insurance.</li>
+    <li>If a pipe has frozen, thaw it slowly with warm towels or a hair dryer once power returns. Never use an open flame.</li>
+  </ul>
+
+  <h2 id="co-heat">Safe heat without carbon monoxide</h2>
+  <p>Every winter storm brings a wave of carbon monoxide poisonings from people trying to stay warm. CO has no smell or color, and early symptoms (headache, dizziness, nausea, sleepiness) look like the flu.</p>
+  <ul>
+    <li><strong>Generators: the 20-foot rule.</strong> Run them outdoors only, at least 20 ft / 6 m from doors, windows and vents, exhaust pointed away from the house (CDC guidance). Never in a garage, basement, porch or crawl space, even with the door open. Clear snow around the unit so exhaust can escape, and never refuel it hot (<a href="/guides/generator-safety-transfer-switch/">generator safety guide</a>).</li>
+    <li><strong>Indoor-rated propane heaters</strong> such as small "buddy" heaters are designed with a low-oxygen shutoff and tip-over switch, but they still burn fuel indoors. Use one only in an awake, ventilated room: crack a window about 1 in / 2–3 cm, keep it 3 ft / 1 m from bedding and curtains, use the small 1-lb cylinders the manufacturer specifies, and turn it off before anyone sleeps. A working CO alarm in the same room is not optional.</li>
+    <li><strong>Never use</strong> a gas oven, gas range, charcoal or gas grill, camp stove, patio heater or car engine to heat a living space. Do not warm up in a car in an attached garage.</li>
+    <li><strong>If the CO alarm sounds</strong> or anyone feels sick, get everyone outside into fresh air immediately and call 911. Do not go back in until responders say it is safe.</li>
+    <li>Keep furnace, dryer and water-heater exhaust vents clear of snowdrifts, especially high-efficiency furnaces that vent through the side wall.</li>
+  </ul>
+
+  <h2 id="batteries">Batteries in the cold</h2>
+  <p>Cold slows the chemistry in every battery. A phone at 20 °F can shut off at 30% charge; the energy comes back when it warms up.</p>
+  <ul>
+    <li>Keep power banks and the phone in an inside pocket or in your sleeping bag at night.</li>
+    <li>Do not charge lithium batteries below 32 °F / 0 °C; bring them into the warm room first.</li>
+    <li>LiFePO4 power stations tolerate cold use better than older lithium types but still charge poorly in the cold. Keep them in the warm room (<a href="/guides/portable-power-stations/">sizing guide</a>).</li>
+    <li>Use lithium AA cells in headlamps and radios: they handle cold much better than alkaline.</li>
+  </ul>
+
+  <h2 id="power-station">Cold-weather power station sizing</h2>
+  <p>A battery power station is the safest way to run electric warmth indoors because it makes no fumes. The trick is to power low-wattage heat (blankets, heated pads) instead of space heaters, which drain even a large station in about an hour.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Device</th><th>Typical draw</th><th>Hours on a ~1,000 Wh station*</th></tr></thead>
+    <tbody>
+      <tr><td>Electric blanket (low)</td><td>50–100 W</td><td>8–16 h</td></tr>
+      <tr><td>Wi-Fi router + modem</td><td>15–25 W</td><td>30+ h</td></tr>
+      <tr><td>LED lamp</td><td>5–10 W</td><td>80+ h</td></tr>
+      <tr><td>Phone charge</td><td>≈ 15 Wh each</td><td>about 50 charges</td></tr>
+      <tr><td>CPAP (no humidifier)</td><td>30–60 W</td><td>2–3 nights</td></tr>
+      <tr><td>Furnace blower (gas furnace, needs hardwired transfer)</td><td>300–800 W</td><td>1–3 h; ask an electrician</td></tr>
+      <tr><td>1,500 W space heater</td><td>1,500 W</td><td>under 1 h: not worth it</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">*Usable energy is about 85% of the rated capacity after inverter losses, and less when the battery is cold. Keep the station in your warm room. Size yours with the <a href="/power-calculator/">power calculator</a> or the <a href="/guides/portable-power-stations/">power station guide</a>.</p>
+
+  <h2 id="kit">Cold-weather emergency kit</h2>
+  <ul class="check">
+    <li>Sleeping bag rated near freezing, or 2–3 heavy blankets per person</li>
+    <li>Wool or synthetic base layers, fleece, hats, gloves and spare dry socks for everyone</li>
+    <li>Battery CO alarm per sleeping level and a smoke alarm with fresh batteries</li>
+    <li>Headlamps, LED lanterns and lithium AA/AAA spares</li>
+    <li>Charged power banks plus a power station if anyone needs medical power</li>
+    <li>NOAA weather radio for warnings and road closures</li>
+    <li>Hand and toe warmers, a thermos and a hot water bottle</li>
+    <li>7 days of water (1 gal / 3.8 L per person per day) and no-cook, high-calorie food</li>
+    <li>Snow shovel, ice melt or sand, and a basic tool kit</li>
+    <li>Medications and a first aid kit with a thermometer</li>
+  </ul>
+
+  <h2 id="food-water">Food and water when snowbound</h2>
+  <ul>
+    <li>Below-freezing weather is a free freezer, but sun and animals are not. Use a cooler outside in the shade, not a snowbank.</li>
+    <li>Keep the doors closed. USDA guidance: a closed refrigerator keeps food safe for about <strong>4 hours</strong>; a full freezer holds for about <strong>48 hours</strong> (24 hours if half full).</li>
+    <li>Use a fridge thermometer. Perishables (meat, dairy, leftovers, cut fruit) that sat above 40 °F / 4 °C for more than 2 hours should be thrown out. Frozen food that still has ice crystals or reads 40 °F / 4 °C or below can be refrozen.</li>
+    <li>Never taste food to decide if it is safe. When in doubt, throw it out (<a href="/guides/blackout-food-safety-fridge-freezer/">full fridge and freezer guide</a>).</li>
+    <li>If water pressure drops, use stored water first. Treat melted snow before drinking (boil 1 minute).</li>
+    <li>Cook only outdoors on a camp stove, or use no-cook food and a thermos filled before the outage.</li>
+  </ul>
+
+  <h2 id="health">Cold injuries: what to watch for</h2>
+  <div class="tbl"><table>
+    <tr><th>Condition</th><th>Signs</th><th>Action</th></tr>
+    <tr><td>Hypothermia</td><td>Shivering, confusion, slurred speech, drowsiness</td><td>Warm the core first: dry clothes, blankets, skin-to-skin, warm sweet drinks if alert. Call 911.</td></tr>
+    <tr><td>Frostbite</td><td>White or grayish skin, numbness, waxy feel</td><td>Get warm; rewarm with warm (not hot) water; don't rub. Seek care.</td></tr>
+  </table></div>
+  <p>Check on older neighbors, infants and anyone with health conditions: they lose heat fastest. If your home gets too cold, go to a warming center or a friend with power before roads close. For the car side of winter storms, see the <a href="/guides/car-emergency-kit/">car emergency kit</a>.</p>
+</Guide>

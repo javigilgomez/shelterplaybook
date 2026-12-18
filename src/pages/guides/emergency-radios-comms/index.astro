@@ -1,0 +1,68 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'Do I need a NOAA weather radio?', a: 'In the US and Canada, yes: a weather radio with alert function (SAME) wakes you for warnings even when phones and internet are down. Elsewhere, a good AM/FM radio is the key tool, because national broadcasters carry emergency information.' },
+  { q: 'Are hand-crank radios worth it?', a: 'As a backup, yes. Cranking keeps a radio running when batteries are gone, but one minute of cranking typically gives only a few minutes of listening, and crank-charging a phone is very slow. Choose a model that also takes standard AA batteries and charges by USB.' },
+  { q: 'How far do walkie-talkies reach?', a: 'Far less than the box claims. Expect about 0.5–2 miles / 1–3 km in neighborhoods and less inside buildings. Line of sight from high ground can do much better.' },
+  { q: 'What is the best way to contact family if phone lines are overloaded?', a: 'Send short text messages instead of calls, agree on one out-of-area contact everybody reports to, and keep calls short to free the network. Social media check-in features and messaging apps can work when voice calls fail.' },
+];
+---
+<Guide title="Emergency Radio Guide: NOAA, AM/FM, Hand-Crank & Off-Grid Comms" h1="Emergency Radios & Off-Grid Comms: NOAA, AM/FM, Hand-Crank & Backup Power" description="How to stay informed and in touch when phones and internet fail: choosing an emergency radio (NOAA, AM/FM, shortwave), hand-crank reality, walkie-talkies, satellite options and a family comms plan." og="/og/guides-emergency-radios-comms.png" read="8 min" faq={faq}>
+  <p>In a big emergency, information is a survival supply. Cell towers run on batteries that can drain within hours of a blackout, networks jam when everyone calls at once, and internet service is often the first thing to go. A simple battery radio keeps working through all of it, because broadcast stations are built to stay on air.</p>
+
+  <h2 id="radio">The emergency radio: what really matters</h2>
+  <div class="tbl"><table>
+    <tr><th>Feature</th><th>Why</th><th>Priority</th></tr>
+    <tr><td>AM/FM</td><td>Local and national broadcasters carry official instructions everywhere. AM travels farther, especially at night.</td><td><span class="badge essential">Essential</span></td></tr>
+    <tr><td>Weather band + alert (US/Canada)</td><td>NOAA Weather Radio / Environment Canada Weatheradio on 162.400–162.550 MHz. SAME alert codes wake you only for your area.</td><td><span class="badge essential">Essential</span> US/Canada</td></tr>
+    <tr><td>Standard batteries (AA/AAA)</td><td>Easiest power you can stockpile; lasts days or weeks</td><td><span class="badge essential">Essential</span></td></tr>
+    <tr><td>USB-C charging</td><td>Recharge from a power bank, car or solar panel</td><td><span class="badge value">Best Value</span></td></tr>
+    <tr><td>Hand crank / small solar panel</td><td>Last-resort power</td><td><span class="badge neutral">Nice to have</span></td></tr>
+    <tr><td>Shortwave</td><td>International broadcasts if national stations are off-air</td><td>Optional</td></tr>
+    <tr><td>Headphone jack, built-in light</td><td>Quiet listening at night; one less device</td><td>Nice to have</td></tr>
+  </table></div>
+  <div class="box"><p><strong>Hand-crank reality check:</strong> one minute of cranking typically buys a few minutes of radio, and crank-charging a phone takes ages for a tiny top-up. Treat the crank as a backup, with AA batteries or a power bank as the main power source.</p></div>
+
+  <h2 id="setup">Set it up before you need it</h2>
+  <ol>
+    <li>Find and write down the main news and emergency stations for your area (AM and FM) on a label on the radio.</li>
+    <li>In the US/Canada, program your county or region code (SAME) and test the alert.</li>
+    <li>Store spare batteries next to it, outside the radio to avoid leaks, or use lithium AA cells.</li>
+    <li>Turn it on once a month; check reception in the room where you would shelter.</li>
+  </ol>
+
+  <h2 id="phones">Making phones last and get through</h2>
+  <ul>
+    <li><strong>Text, don't call.</strong> Texts need far less network capacity and queue until they get through.</li>
+    <li><strong>Battery:</strong> low-power mode, low brightness, close apps, airplane mode when not needed. A 20,000 mAh power bank gives 3–4 full charges.</li>
+    <li><strong>Emergency alerts:</strong> keep government emergency alerts switched on in settings.</li>
+    <li><strong>Offline maps and documents:</strong> download your area map and save key documents and numbers offline.</li>
+    <li><strong>Satellite SOS:</strong> some recent smartphones can send emergency messages via satellite without cell coverage. Check whether yours does and try the demo mode.</li>
+    <li>Know your local emergency number (911, 112, 999, 000, etc.). Many phones also connect 112 or 911 abroad.</li>
+  </ul>
+
+  <h2 id="off-grid">Off-grid options compared</h2>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Range (realistic)</th><th>License</th><th>Best for</th></tr>
+    <tr><td>License-free walkie-talkies</td><td>0.5–2 mi / 1–3 km</td><td>None on the local license-free band (FRS in US/Canada, PMR446 in UK/EU, UHF CB in Australia)</td><td>Family and neighbors on the same street</td></tr>
+    <tr><td>Higher-power two-way radio (e.g. GMRS in the US)</td><td>1–5 mi / 2–8 km, more with repeaters</td><td>Usually required</td><td>Neighborhood groups</td></tr>
+    <tr><td>Amateur (ham) radio</td><td>Town to worldwide</td><td>Exam-based license everywhere</td><td>Hobbyists, community emergency nets</td></tr>
+    <tr><td>Satellite messenger</td><td>Global, sky view needed</td><td>Subscription</td><td>Remote areas, evacuations, travel</td></tr>
+  </table></div>
+  <p>Buy walkie-talkies sold for your country, because radio bands differ. Agree on a channel and a check-in time (for example, on the hour for 5 minutes) to save batteries.</p>
+
+  <h2 id="plan">Your family comms plan</h2>
+  <ul class="check">
+    <li>One out-of-area contact everyone texts or calls to report "I'm OK + where I am"</li>
+    <li>Written contact card in every wallet and go-bag (phones die, memories blank)</li>
+    <li>Two meeting points: outside the home and outside the neighborhood</li>
+    <li>School and workplace emergency plans and pickup rules known</li>
+    <li>Radio stations and walkie-talkie channel written on the radio</li>
+    <li>Check-in schedule agreed for walkie-talkies</li>
+    <li>Power: spare AA/AAA batteries plus one charged power bank per person</li>
+    <li>Monthly 2-minute test: radio on, alert test, power bank topped up</li>
+  </ul>
+  <p>Related: the <a href="/guides/72-hour-emergency-kit/">72-hour kit</a> (where the radio lives) and the <a href="/guides/portable-power-stations/">power station guide</a> to keep everything charged.</p>
+  <p>Why the radio matters most: in a nuclear or radiological emergency, the official rule is <em>Get Inside, Stay Inside, Stay Tuned</em>. A battery or hand-crank radio is how you hear how long to shelter. See the <a href="/playbooks/nuclear-emergency/">Nuclear Emergency playbook</a>.</p>
+  <p>Solar flares and geomagnetic storms can disrupt GPS and HF/shortwave radio, but not the VHF NOAA Weather Radio bands or FRS/GMRS handhelds. See the <a href="/playbooks/solar-storm/">Solar Flare &amp; Geomagnetic Storm playbook</a>.</p>
+</Guide>

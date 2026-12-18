@@ -1,0 +1,80 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'How much water do I need for a hurricane?', a: 'Plan on at least 1 gallon / 3.8 L per person per day for 7 days, so 7 gallons / 26 L per person, plus water for pets. Store it before the watch is issued: stores run out fast once a storm is forecast.' },
+  { q: 'What is the difference between a hurricane watch and a hurricane warning?', a: 'A hurricane watch means hurricane conditions are possible in your area, usually issued about 48 hours ahead. A warning means they are expected, usually about 36 hours ahead. A watch is your cue to finish preparations; a warning means act now and follow evacuation orders.' },
+  { q: 'Should I evacuate or shelter in place during a hurricane?', a: 'Evacuate if officials order it for your zone, if you live in a mobile or manufactured home, or if your home is in a surge or flood-prone area. Shelter in place only if you are outside evacuation zones, in a sturdy home, with 7 days of supplies.' },
+  { q: 'How far from the house should a generator be?', a: 'At least 20 ft / 6 m from your home, with the exhaust pointing away from doors, windows and vents. Never run it in a garage, carport, porch or basement, even with doors open, and keep a battery CO alarm inside.' },
+  { q: 'Is floodwater dangerous after a hurricane?', a: 'Yes. Just 6 inches / 15 cm of moving water can knock you over and about 12 inches / 30 cm can float many cars. Floodwater can hide downed power lines, debris and sewage. Turn around, don\'t drown.' },
+];
+---
+<Guide title="Hurricane Preparedness Checklist: 7-Day Supplies, Evacuation & Generator Safety" h1="Hurricane & Tropical Storm Preparedness: Water, Power, Evacuation & After the Storm" description="A practical hurricane plan: 7 days of water and food, backup power, the evacuate-or-stay decision, NOAA alerts, safe generator placement and floodwater safety after the storm." og="/og/guides-hurricane-prep-guide.png" read="10 min" faq={faq}>
+  <p>Hurricanes give days of warning, and the households that come through best use them to finish a plan started in May rather than to queue for the last case of water. This guide covers the Atlantic season (June 1 to November 30): a 7-day supply, when to evacuate, generator safety and the days after landfall, following <a href="https://www.ready.gov/hurricanes">Ready.gov</a> and the <a href="https://www.nhc.noaa.gov/">National Hurricane Center</a>.</p>
+  <div class="box warn"><p><strong>Water, not wind, causes most hurricane deaths.</strong> Storm surge and inland flooding are the biggest threats. If officials order your zone to evacuate, go. Never walk or drive through floodwater.</p></div>
+
+  <h2 id="timeline">Your hurricane timeline</h2>
+  <div class="tbl"><table>
+    <tr><th>When</th><th>What to do</th></tr>
+    <tr><td>Start of season <span class="badge essential">Essential</span></td><td>Look up your evacuation zone, build a 7-day kit, review insurance, photograph your home and belongings, plan where you would go.</td></tr>
+    <tr><td>Storm in the forecast (5–7 days)</td><td>Refill prescriptions, top up water and food, fill fuel cans for outdoor use, charge every battery, get cash.</td></tr>
+    <tr><td>Hurricane watch (~48 h)</td><td>Bring in or tie down outdoor furniture, install shutters or plywood, fill the car's tank, pack go-bags, check the <a href="/guides/car-emergency-kit/">car emergency kit</a>, confirm your destination.</td></tr>
+    <tr><td>Hurricane warning (~36 h)</td><td>Leave if ordered or if you're in a mobile home. Otherwise set the fridge to its coldest, fill tubs for flushing and move to your safe room plan.</td></tr>
+    <tr><td>During the storm</td><td>Stay in an interior room away from windows on the lowest floor that won't flood. The calm eye is not the end: winds return from the other side.</td></tr>
+  </table></div>
+
+  <h2 id="supplies">7-day supply checklist</h2>
+  <p>Power and water service after a major hurricane can take a week or longer to come back, so plan for 7 days rather than the usual 3. Use the <a href="/calculator/">water &amp; food calculator</a> for exact numbers.</p>
+  <ul class="check">
+    <li>Water: 1 gal / 3.8 L per person per day × 7 days, plus pets (<a href="/guides/emergency-water-storage/">how to store it</a>)</li>
+    <li>No-cook food for 7 days and a manual can opener (<a href="/guides/emergency-food-pantry/">pantry guide</a>)</li>
+    <li>2-week supply of prescriptions, glasses, hearing aid batteries, baby and pet supplies</li>
+    <li>Headlamps and LED lanterns with spare batteries</li>
+    <li>Battery or hand-crank NOAA Weather Radio</li>
+    <li>Power banks charged to 100%, car chargers</li>
+    <li>First aid kit, bleach (unscented) for disinfection, work gloves, sturdy boots</li>
+    <li>Waterproof pouch with IDs, insurance policies, deeds or lease, medical info and photos of your home</li>
+    <li>Cash in small bills: card readers and ATMs go down with the power</li>
+    <li>Tarp, duct tape, rope and a basic tool kit for quick repairs</li>
+    <li>Coolers and ice or frozen water bottles</li>
+  </ul>
+
+  <h2 id="evacuate">Evacuate or shelter in place?</h2>
+  <p>When a storm is already in the forecast, switch to the hour-by-hour <a href="/guides/hurricane-evacuation-checklist/">hurricane evacuation checklist</a>: what to do 72, 48 and 24 hours before the winds arrive, and what to pack in the car.</p>
+  <div class="tbl"><table>
+    <tr><th>Situation</th><th>Decision</th></tr>
+    <tr><td>Evacuation ordered for your zone</td><td><span class="badge essential">Leave</span> Go early, by the routes officials name.</td></tr>
+    <tr><td>Mobile or manufactured home, RV, boat</td><td><span class="badge essential">Leave</span> These are not safe in hurricane winds at any category.</td></tr>
+    <tr><td>Home in a storm-surge or flood-prone area</td><td><span class="badge essential">Leave</span> Even if the wind forecast seems mild.</td></tr>
+    <tr><td>Medical needs that require power</td><td><span class="badge neutral">Plan ahead</span> Register with your utility or local special-needs program; consider leaving early.</td></tr>
+    <tr><td>Sturdy home, outside evacuation zones, 7 days of supplies</td><td><span class="badge value">Shelter in place</span> Interior room, away from windows, lowest floor above flood level.</td></tr>
+  </table></div>
+  <p>"Run from water, hide from wind" is the short version. If you leave, you usually only need to go tens of miles inland, not hundreds. Staying with friends or at a hotel outside the surge zone beats a long traffic jam. Bring your go-bag (see the <a href="/guides/72-hour-emergency-kit/">72-hour kit guide</a>) and pets.</p>
+
+  <h2 id="alerts">Alerts you can trust</h2>
+  <ul>
+    <li><strong><a href="https://www.ready.gov/alerts">Wireless Emergency Alerts (WEA)</a>:</strong> on by default on most phones. Check that emergency alerts are enabled in settings.</li>
+    <li><strong><a href="https://www.weather.gov/nwr/">NOAA Weather Radio</a>:</strong> works when cell and internet don't. Pick one with alert mode and SAME county coding (<a href="/guides/emergency-radios-comms/">radio guide</a>).</li>
+    <li><strong><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a></strong> (nhc.noaa.gov) for forecasts and cones, plus your <strong>local National Weather Service office</strong> and county emergency management for orders.</li>
+    <li>The forecast cone shows where the <em>center</em> may go. Impacts such as surge, rain and tornadoes spread far outside it.</li>
+  </ul>
+
+  <h2 id="power">Power during and after the storm</h2>
+  <div class="box"><p><strong>Generator rule:</strong> outdoors only, at least <strong>20 ft / 6 m</strong> from your home (<a href="https://www.cdc.gov/carbon-monoxide/about/index.html">CDC</a>), exhaust pointing away from doors, windows and vents. Never in a garage, carport, porch or basement. Use a transfer switch or heavy-duty extension cords, never backfeed through a wall outlet.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Good for</th><th>Notes</th></tr>
+    <tr><td>Power banks <span class="badge essential">Essential</span></td><td>Phones, radio, lights</td><td>~20,000 mAh per person</td></tr>
+    <tr><td>Battery power station <span class="badge apt">Apartment-Friendly</span></td><td>Router, fans, CPAP, phones</td><td>Indoor-safe; pair with a solar panel for long outages</td></tr>
+    <tr><td>Fuel generator</td><td>Fridge, freezer, well pump</td><td>Outdoors only; store fuel safely; CO alarm indoors</td></tr>
+  </table></div>
+  <p>Size battery power as watts × hours = Wh, plus 20%. The <a href="/guides/portable-power-stations/">power station guide</a> walks through it, and the <a href="/guides/home-blackout-guide/">blackout guide</a> covers food safety and heat once the lights are out.</p>
+
+  <h2 id="after">After the storm: floodwater and cleanup</h2>
+  <ul>
+    <li><strong>Turn around, don't drown.</strong> About 6 in / 15 cm of moving water can knock an adult down; about 12 in / 30 cm can float many cars.</li>
+    <li>Treat every downed line as live and report it. Stay out of standing water near lines or outlets.</li>
+    <li>Floodwater carries sewage and chemicals. Wear boots and gloves, wash with clean water and soap, and disinfect cuts.</li>
+    <li>Follow boil-water notices until they are lifted. Throw out food that touched floodwater.</li>
+    <li>Photograph damage before cleanup and contact your insurer quickly. Make only temporary repairs (tarps, boarding) until the adjuster visits.</li>
+    <li>Heat and exhaustion cause many post-storm injuries: drink water, take breaks, and never work alone with a chainsaw.</li>
+  </ul>
+</Guide>

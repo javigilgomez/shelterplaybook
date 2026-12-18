@@ -1,0 +1,82 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  {
+    "q": "How much water can sweep away a car or a person?",
+    "a": "About 6 inches (15 cm) of moving water can knock an adult off their feet, and about 12 inches (30 cm) can float many cars. Roads can be washed out under floodwater, so turn around, don't drown."
+  },
+  {
+    "q": "Does homeowners insurance cover floods?",
+    "a": "No. Standard homeowners and renters policies exclude flood damage. Flood insurance comes from the National Flood Insurance Program (NFIP) or private insurers and usually has a waiting period of about 30 days, so buy before the rainy season. NFIP coverage limits are $250,000 for the building and $100,000 for contents."
+  },
+  {
+    "q": "What is the difference between a flood watch and a flood warning?",
+    "a": "A watch means flooding is possible, so get ready. A warning means flooding is happening or about to happen: move to higher ground. A flash flood warning means move now, without waiting for official instructions."
+  },
+  {
+    "q": "Is it safe to drink tap water after a flood?",
+    "a": "Not until officials say so. Floodwater can contaminate wells and water systems. Use bottled or boiled water until the advisory is lifted. See the boil water playbook."
+  },
+  {
+    "q": "How soon should I dry out a flooded home?",
+    "a": "Start within 24 to 48 hours. Mold can grow quickly. Remove soaked carpet, drywall and insulation, run fans and dehumidifiers, and wear a respirator and gloves while cleaning."
+  }
+];
+---
+<Guide title="Flood & Flash Flood Preparedness Checklist: Before, During & Cleanup" h1="Flood & Flash Flood Preparedness Checklist: Before, During & Cleanup" description="A practical flood plan: check your risk, buy flood insurance in time, protect documents and valuables, know flash flood warnings and evacuation steps, and clean up safely afterward." og="/og/guides-flood-preparation-checklist.png" read="10 min" faq={faq}>
+  <p>Flooding is the most common and costly disaster in the US, and flash floods can reach a neighborhood in minutes. This checklist covers before (flood maps, insurance, alerts), during (never drive or walk into floodwater) and after, based on <a href="https://www.ready.gov/floods">Ready.gov</a> and <a href="https://www.weather.gov/safety/flood">NWS flood safety</a> guidance.</p>
+  <div class="box warn"><p><strong>Turn around, don't drown.</strong> About 6 in / 15 cm of moving water can knock you down and about 12 in / 30 cm can float many cars. Never walk, swim or drive through floodwater.</p></div>
+
+  <h2 id="risk">Know your flood risk</h2>
+  <ul>
+    <li>Look up your address on the <a href="https://msc.fema.gov/portal/home">FEMA Flood Map Service Center</a>. Flood risk exists outside mapped zones too: about a quarter of flood claims come from low and moderate risk areas.</li>
+    <li>Know your evacuation routes, the nearest high ground and where roads dip or underpass.</li>
+    <li>Sign up for local emergency alerts, and keep a <a href="/guides/emergency-radios-comms/">NOAA weather radio</a> with SAME alerts.</li>
+    <li>Watch vs warning: a <strong>Flood Watch</strong> means be ready. A <strong>Flash Flood Warning</strong> means move to higher ground now.</li>
+  </ul>
+
+  <h2 id="insurance">Insurance and paperwork</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>What to do</th></tr>
+    <tr><td>Flood insurance <span class="badge essential">Essential</span></td><td>Buy from NFIP or a private insurer. There is usually a 30-day waiting period. Standard policies do not cover flood.</td></tr>
+    <tr><td>Home inventory</td><td>Walk each room with your phone video, include serial numbers, and store it in the cloud.</td></tr>
+    <tr><td>Documents</td><td>Keep originals in a waterproof bag or high shelf and a copy on a USB or cloud (<a href="/guides/emergency-documents-grab-folder/">grab folder guide</a>).</td></tr>
+    <tr><td>Renters</td><td>Renters insurance does not cover flood unless you add flood coverage separately. Ask about contents-only NFIP policies.</td></tr>
+  </table></div>
+
+  <h2 id="before">Before the water comes</h2>
+  <ul class="check">
+    <li>Move valuables, electronics and keepsakes to upper shelves or floors</li>
+    <li>Elevate or anchor fuel tanks, water heaters and appliances if you can</li>
+    <li>Clear gutters, downspouts and storm drains near your home</li>
+    <li>Stage sandbags or flood bags at doors and low windows</li>
+    <li>Fill the car's fuel tank, pack the go-bag and put a window breaker within reach (see the <a href="/guides/car-emergency-kit/">car emergency kit</a>)</li>
+    <li>Keep 3 to 7 days of water, food and medications (<a href="/calculator/">calculator</a>)</li>
+    <li>Charge phones, power banks and radios</li>
+    <li>Know how to shut off utilities at the main switches, only if you can do so safely</li>
+  </ul>
+
+  <h2 id="during">During a flood</h2>
+  <ol class="steps">
+    <li><strong>Evacuate early.</strong> If told to go, go. Roads close quickly.</li>
+    <li><strong>Move to higher ground.</strong> Do not wait for instructions in a flash flood warning.</li>
+    <li><strong>Never drive into water.</strong> If your car stalls in rising water, get out and move to higher ground right away.</li>
+    <li><strong>Avoid attics</strong> unless you have a way to reach the roof. Do not shelter in a closed attic.</li>
+    <li><strong>Stay away from power lines and electrical equipment</strong> in or near water.</li>
+    <li><strong>Keep your phone charged</strong> and send a text to your out-of-area contact.</li>
+  </ol>
+
+  <h2 id="after">After the flood: cleanup safely</h2>
+  <div class="box warn"><p><strong>Floodwater is contaminated.</strong> It may carry sewage, chemicals and debris, and can hide downed power lines. Wear waterproof boots, gloves and eye protection, and wash with soap and clean water afterward.</p></div>
+  <ul>
+    <li>Return only when officials say it is safe. Turn off the main power at the breaker box only if you can reach it without standing in water.</li>
+    <li>Photograph all damage before you move anything, then file an insurance claim promptly.</li>
+    <li>Throw away food that touched floodwater, and canned goods you cannot sanitize safely.</li>
+    <li>Use bottled or boiled water until your supplier says tap water is safe (<a href="/playbooks/boil-water-advisory/">boil water playbook</a>).</li>
+    <li>Dry the home within 24 to 48 hours and watch for mold. Wear an N95 respirator when cleaning moldy areas.</li>
+    <li>Register for FEMA help at <a href="https://www.disasterassistance.gov/">DisasterAssistance.gov</a> or 1-800-621-3362 if your area is declared a disaster.</li>
+    <li>Never run a generator indoors or near windows while drying out. Read the <a href="/guides/generator-safety-transfer-switch/">generator safety guide</a>.</li>
+  </ul>
+  <p>Flooding often follows hurricanes. See also our <a href="/guides/hurricane-prep-guide/">hurricane preparedness guide</a> and the <a href="/guides/hurricane-evacuation-checklist/">hurricane evacuation checklist</a> (72-48-24 hour timeline).</p>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/hurricane/">Hurricane playbook</a>. Print the <a href="/checklists/">emergency checklists</a>, size your water and food with the <a href="/calculator/">calculator</a>, set up your <a href="/guides/family-emergency-plan/">family emergency plan</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

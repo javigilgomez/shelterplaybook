@@ -1,0 +1,94 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'Can I run a CPAP on a portable power station?', a: 'Yes. Most CPAPs use 30–60 W without a heated humidifier, so a 300 Wh station covers part of a night and a ~1,000 Wh station covers several nights. Turn the heated humidifier off, because it can double or triple the draw, and check your machine’s label for the exact wattage.' },
+  { q: 'What is the difference between a DC and an AC CPAP battery?', a: 'A DC battery plugs straight into the machine through a matching cable, with no inverter, so less energy is wasted. An AC power station has an inverter, which is more flexible (it also runs a lamp or router) but loses about 15% to conversion. Never use a DC battery that does not match your machine’s voltage and cable.' },
+  { q: 'How long does insulin last without refrigeration?', a: 'Most unopened or in-use insulin can be kept at room temperature, up to 86 °F (30 °C), for about 28 days. Check the label or ask your pharmacist for your specific product. Never let insulin freeze or sit in direct heat or sunlight.' },
+  { q: 'Should I put insulin directly on ice?', a: 'No. Insulin that freezes can lose potency. Keep it in a cooler with gel packs or ice separated from the medication by cloth or a divider, and check it is not frozen.' },
+  { q: 'What is a utility medical baseline or life-support registry?', a: 'Many electric utilities let customers who depend on powered medical equipment register for extra notices and sometimes extra allowances. Program names vary, for example Medical Baseline in California. Registration usually needs a doctor’s certification, and it does not guarantee power, so you still need a backup plan.' },
+  { q: 'When should I call 911 during an outage?', a: 'If anyone has trouble breathing, chest pain, confusion or other emergency symptoms, or if a medical device fails and you cannot reach your provider, call 911 immediately.' },
+];
+---
+<Guide title="CPAP, Oxygen & Refrigerated Medications in a Power Outage: Backup Power & Insulin Storage" h1="CPAP, Oxygen & Refrigerated Medications During a Power Outage" description="A practical power-outage plan for CPAP machines, home oxygen and refrigerated medications such as insulin: DC vs AC CPAP batteries, watts and hours, cooler storage and utility medical baseline registries." og="/og/guides-cpap-medical-power-outage.png" read="10 min" faq={faq}>
+  <div class="box warn"><p><strong>Medical disclaimer.</strong> This guide is general information, not medical advice. Your doctor, pharmacist and medical equipment supplier know your situation. Ask them for a written outage plan, and call 911 in an emergency.</p></div>
+  <p>A power outage is an inconvenience for most people and a health risk for people who rely on a CPAP, an oxygen concentrator, a nebulizer, a powered mattress or medications that need refrigeration. The fix is the same for all of them: <strong>know your devices’ watts, know how long you may need to run them, and have a second power source and a plan before the storm</strong>.</p>
+
+  <h2 id="plan">Step 1: Build your medical power plan</h2>
+  <ol class="steps">
+    <li><strong>List every powered device</strong> and its wattage (it is on the label or power adapter): CPAP, concentrator, nebulizer, feeding pump, scooter or lift chair charger.</li>
+    <li><strong>Decide how many hours</strong> each must run per day, then multiply watts × hours = watt-hours (Wh). Add about 15–20% for inverter losses. The <a href="/power-calculator/">power calculator</a> does this for you.</li>
+    <li><strong>Ask your doctor and equipment supplier</strong> what to do if a device stops: backup cylinders, a manual option, or a place to go.</li>
+    <li><strong>Register with your utility</strong> and local emergency management (see below).</li>
+    <li><strong>Keep 7 days of medications</strong>, a printed medication list and a copy of your prescriptions in your <a href="/guides/emergency-documents-grab-folder/">grab folder</a>.</li>
+    <li><strong>Charge everything before a storm.</strong> Top up the battery or fuel when warnings are issued.</li>
+  </ol>
+
+  <h2 id="cpap">CPAP machines: watts, hours and batteries</h2>
+  <p>Most CPAP machines draw about <strong>30–60 W</strong> without the heated humidifier. A heated humidifier and heated tube can raise this to roughly 60–120 W, which is why turning the heater off is the biggest savings. Check the label or the maker’s power specs for your model.</p>
+  <div class="tbl"><table>
+    <tr><th>CPAP setup</th><th>Typical watts</th><th>8-hour night</th><th>With 15% inverter loss</th></tr>
+    <tr><td>Machine only, humidifier off</td><td>30–40 W</td><td>240–320 Wh</td><td>about 280–380 Wh</td></tr>
+    <tr><td>Machine + unheated humidifier</td><td>40–60 W</td><td>320–480 Wh</td><td>about 380–560 Wh</td></tr>
+    <tr><td>Heated humidifier + heated tube</td><td>60–120 W</td><td>480–960 Wh</td><td>about 560–1,130 Wh</td></tr>
+  </table></div>
+  <p>Treat these as estimates and use your own machine’s numbers. A 300 Wh power station may not cover one full night; a ~1,000 Wh unit covers several.</p>
+
+  <h3 id="dc-ac">DC vs AC: which backup is better?</h3>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>How it works</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>Maker-matched DC battery <span class="badge essential">Most efficient</span></td><td>Plugs into the machine’s DC input with the matching cable</td><td>No inverter losses, light, often runs several nights</td><td>Works only with matching machines. Check the voltage and cable</td></tr>
+    <tr><td>AC power station</td><td>Your normal AC adapter plugs into a LiFePO4 station with a pure sine wave inverter</td><td>Also runs a lamp, router and phones. Doubles as house backup</td><td>About 15% inverter loss. Heavier</td></tr>
+    <tr><td>12 V car outlet</td><td>DC cable from a parked car’s outlet</td><td>No extra gear</td><td>Car must run outdoors, never in a garage. Uses fuel and is a last resort</td></tr>
+    <tr><td>Generic power bank</td><td>Only if it matches your machine’s voltage and cable</td><td>Cheap</td><td>Easy to get wrong. Never guess voltage. Ask your provider</td></tr>
+  </table></div>
+  <ul class="check">
+    <li><strong>Turn off the heated humidifier</strong> and heated hose, or use a lower setting, in an outage.</li>
+    <li>Use a pure sine wave inverter or station for medical devices.</li>
+    <li>Run a test night on your backup before you need it, and note how much battery is used.</li>
+    <li>If you cannot use CPAP for a night, ask your sleep doctor about sleeping on your side or elevated. Do not skip this conversation.</li>
+    <li>Keep spare filters, tubing and a hand-written copy of your settings in your kit.</li>
+  </ul>
+
+  <h2 id="oxygen">Home oxygen and other powered devices</h2>
+  <p>Home oxygen concentrators typically use about 300–600 W, much more than a CPAP, so many small power stations cannot run them for long. Portable oxygen concentrators use less and have their own batteries.</p>
+  <ul class="check">
+    <li><strong>Call your oxygen supplier now</strong> about backup cylinders and what to do if the power fails, and keep their 24-hour number by the device.</li>
+    <li>Keep cylinders upright, secured and away from heat. <strong>No smoking, candles, gas stoves or open flame near oxygen</strong>: follow your supplier’s distance rules (often 5–10 ft / 1.5–3 m).</li>
+    <li>Ask your supplier whether a generator, a large station or a portable concentrator is right for you. Never run a generator indoors.</li>
+    <li>Nebulizers, feeding pumps and power chairs have their own wattage. Add them to your list.</li>
+    <li>If breathing becomes difficult and your backup fails, call 911.</li>
+  </ul>
+
+  <h2 id="meds">Refrigerated medications and insulin</h2>
+  <p>A closed refrigerator stays cold for about 4 hours (see the <a href="/guides/blackout-food-safety-fridge-freezer/">fridge and freezer food safety guide</a>). After that, protect your medications first, then your food.</p>
+  <ul class="check">
+    <li><strong>Insulin:</strong> most unopened or in-use insulin can stay at room temperature (up to 86 °F / 30 °C) for about 28 days. Check the label, ask your pharmacist, and keep it out of heat and direct sunlight.</li>
+    <li><strong>Never let insulin freeze</strong> or touch ice directly. Use a cooler with gel packs, separate from the medication with cloth or a divider.</li>
+    <li>Keep a thermometer in the cooler. Aim for cool, not frozen.</li>
+    <li><strong>Other refrigerated drugs</strong> (some injectables, biologics, eye drops, suspensions) vary: call the pharmacist or the manufacturer’s line to ask how long each can be out of the fridge.</li>
+    <li>If a medication was too warm, do not guess: ask your pharmacist or doctor before using it. In an emergency, ask about a replacement.</li>
+    <li>Keep a small insulated medication case with gel packs in the freezer before storm season.</li>
+  </ul>
+
+  <h2 id="registry">Utility medical baseline and registry programs</h2>
+  <p>Many electric utilities keep a list of customers who rely on powered medical equipment. Names vary: <strong>medical baseline</strong>, <strong>life-support</strong>, <strong>medical certificate</strong> or <strong>critical care</strong> programs. They can offer extra notice of planned shutoffs, extra restoration attention and sometimes lower rates.</p>
+  <ol class="steps">
+    <li><strong>Search your utility’s website</strong> for “medical baseline”, “life support” or “critical care customer”.</li>
+    <li><strong>Apply with a doctor’s certification</strong> if required, and renew it on schedule.</li>
+    <li><strong>Register with local emergency management</strong> or your county’s functional-needs registry if it has one.</li>
+    <li><strong>Tell your equipment supplier and home health agency</strong> which utility serves you.</li>
+  </ol>
+  <div class="box"><p><strong>A registry is not a guarantee.</strong> Utilities cannot promise power during storms or planned shutoffs. Keep your own backup, and plan where you would go if you had to leave.</p></div>
+
+  <h2 id="outage">If the power goes out tonight</h2>
+  <ol class="steps">
+    <li><strong>Switch to your backup</strong> power for the medical device first, before comfort devices.</li>
+    <li><strong>Check your medications:</strong> move insulin and other cold medications into the cooler with gel packs.</li>
+    <li><strong>Call your utility</strong> and report the outage, mentioning that you rely on medical equipment.</li>
+    <li><strong>Keep a CO alarm</strong> working and never run a generator indoors or near windows. See the <a href="/guides/generator-safety-transfer-switch/">generator safety guide</a>.</li>
+    <li><strong>Go to a safe place</strong> if the outage will outlast your backup: a family member with power, a hospital or a shelter. Ask your doctor about this before it happens.</li>
+    <li><strong>Call 911</strong> for any emergency symptoms.</li>
+  </ol>
+  <p>Next: size your backup with the <a href="/power-calculator/">power calculator</a>, compare <a href="/gear/best-portable-power-stations/">power stations</a> and read the <a href="/guides/portable-power-stations/">power station sizing guide</a>.</p>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/power-outage/">Power Outage playbook</a>. Read the <a href="/guides/home-blackout-guide/">home blackout guide</a>, the <a href="/guides/blackout-food-safety-fridge-freezer/">food safety guide</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

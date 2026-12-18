@@ -1,0 +1,137 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import ProductCards from '../../../components/ProductCards.astro';
+import { byId, productUrl } from '../../../data/products';
+const faq = [
+  { q: 'What should be in a car emergency kit?', a: 'Year-round: a jump starter or jumper cables, a tire inflator and gauge, reflective triangles or LED flares, a flashlight or headlamp, a first aid kit, water, high-calorie snacks, a phone charger, a window breaker, a multitool, gloves and a blanket. From November to March add a folding shovel, traction pads, an ice scraper, hand warmers, warm layers and a wool blanket or bivvy per seat.' },
+  { q: 'What do I do if I get stranded in my car in a snowstorm?', a: 'Stay with the car unless help is visible close by. Call 911, tie something bright to the antenna, run the engine about 10 minutes each hour for heat with a downwind window cracked, and keep the exhaust pipe clear of snow to avoid carbon monoxide.' },
+  { q: 'Is a jump starter better than jumper cables?', a: 'A lithium jump starter works without a second car, which matters on an empty road at night. Cables never need charging. Most people are best served by a jump starter sized to their engine, with cables as a cheap backup.' },
+  { q: 'Can I keep a lithium jump starter in a hot car?', a: 'Check the storage temperature range in the manual. Many are rated to roughly 140 °F / 60 °C, but a parked car in summer sun can exceed that. Store it in the trunk or under a seat away from direct sun, and recharge it every 3 months.' },
+  { q: 'How much water should I keep in the car?', a: 'Ready.gov and most emergency guides use 1 gallon (about 3.8 L) per person per day as the baseline. For a car, keep at least 1 gallon or a box of sealed emergency water pouches, which tolerate trunk heat and freezing better than thin bottles.' },
+  { q: 'Where should I place warning triangles?', a: 'Pull as far off the road as you can and turn on hazard lights. Place the first triangle about 10 ft / 3 m behind the car and others about 100 ft / 30 m back, farther on fast roads or before curves, and only if it is safe to walk there.' },
+  { q: 'How often should I check my car kit?', a: 'Twice a year, when the clocks change: recharge the jump starter and power bank, swap expired water, food and medication, check tire pressure including the spare, and add or remove the winter layer.' },
+];
+const strandedSteps = [
+  { name: 'Get safe first', text: 'Pull as far off the road as possible and turn on hazard lights. If traffic is fast and you can exit safely, wait behind a barrier, away from the car.' },
+  { name: 'Call for help', text: 'Call 911 for danger, roadside assistance otherwise. Share your location: mile marker, exit number or a GPS pin.' },
+  { name: 'Be visible', text: 'Place triangles or LED flares about 10 ft / 3 m and 100 ft / 30 m behind the car, farther on highways and before curves. Tie a bright cloth to the antenna and use the dome light at night for short periods.' },
+  { name: 'Stay with the car in snow', text: 'The car is shelter, and it is much easier for rescuers to find than a person walking in a storm.' },
+  { name: 'Heat smart and clear the tailpipe', text: 'Run the engine about 10 minutes per hour with a downwind window slightly open, and clear snow from the exhaust pipe first. Layer up, share blankets and move arms and legs to keep blood flowing.' },
+  { name: 'Drink and eat', text: 'Sip water and eat high-calorie snacks. Do not eat snow: it lowers your body temperature.' },
+];
+const quick = [
+  ['Dead battery', 'noco-gb40', 'Starts most cars up to 6.0 L gas without a second vehicle'],
+  ['Trucks, V8s & diesels', 'gooloo-gp4000', 'More headroom for big engines'],
+  ['Low or leaking tire', 'tire-inflator', '12 V, auto shut-off at your set PSI'],
+  ['Being seen at night', 'cartman-triangles', 'DOT-approved reflective triangles'],
+  ['No-flame visibility', 'led-flares', 'Battery LED flares, no expiry date'],
+  ['Trapped after a crash or flood', 'escape-tool', 'Belt cutter + side-window breaker'],
+  ['Stuck in snow or mud', 'traction', 'Fold-flat traction pads for the drive wheels'],
+  ['Digging out & clearing the tailpipe', 'snowpro-shovel', 'Folding shovel that fits the trunk'],
+  ['Staying warm with the engine off', 'wool-blanket', 'Wool keeps insulating when damp'],
+  ['Water that survives trunk heat', 'datrex-water', 'Sealed pouches, 5-year shelf life'],
+  ['Phone for 911 & maps', 'anker-car-charger', 'Fast USB-C charging from the 12 V socket'],
+].map(([need, id, why]) => ({ need, p: byId([id])[0], why }));
+---
+<Guide title="Car Emergency Kit Checklist (2026): Winter, Summer & Highway Stranding Guide" h1="Car Emergency Kit: The Complete Winter, Summer and Highway Stranding Checklist" description="What to keep in your car for dead batteries, flats, crashes, blizzards and summer breakdowns: a FEMA/Ready.gov-aligned checklist, quick gear picks, a winter add-on kit and what to do if you get stranded." og="/og/guides-car-emergency-kit.png" read="12 min" faq={faq} howto={{ name: 'What to do if you get stranded in your car', description: 'Step-by-step actions for a breakdown, closed highway or winter storm stranding.', steps: strandedSteps.map((s) => ({ ...s, url: '#stranded' })) }}>
+  <p>Most car emergencies are boring: a dead battery, a flat tire, a closed interstate. A few are dangerous: a night on a snowy shoulder, a breakdown in 105 °F desert heat with kids in the back, a crash that jams a seatbelt. One well-packed trunk kit handles all of them, and the core of it costs less than a single tow.</p>
+  <p>This checklist follows the car-kit advice from <a href="https://www.ready.gov/car" target="_blank" rel="noopener">Ready.gov (FEMA)</a>, the <a href="https://www.weather.gov/safety/winter" target="_blank" rel="noopener">National Weather Service winter safety</a> pages and the <a href="https://www.cdc.gov/winter-weather/safety/index.html" target="_blank" rel="noopener">CDC winter storm guidance</a>, with gear we would actually put in our own cars.</p>
+  <div class="box warn"><p><strong>Snow-blocked exhaust can fill a running car with carbon monoxide.</strong> If you are stuck and running the engine for heat, clear the tailpipe first, keep a downwind window cracked and run the engine in short cycles.</p></div>
+
+  <h2 id="quick-picks">Quick picks: the right gear for each problem</h2>
+  <p>If you only read one section, read this one. Each row is a real roadside problem and the one piece of gear that solves it.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Problem</th><th>Our pick</th><th>Why it works</th><th></th></tr></thead>
+    <tbody>{quick.map((r) => <tr><td>{r.need}</td><td><strong>{r.p.name}</strong></td><td>{r.why}</td><td><a href={productUrl(r.p)} rel="sponsored noopener noreferrer" target="_blank">Check price</a></td></tr>)}</tbody>
+  </table></div>
+  <p style="font-size:.85rem;color:var(--muted)">Amazon.com affiliate links. Every product listed on this page links to a specific listing we checked; prices and stock change, so confirm details on Amazon.</p>
+
+  <h2 id="core">The year-round core kit</h2>
+  <p>Keep this in every car you drive regularly, all year. It fits in one duffel or a small bin in the trunk well.</p>
+  <ul class="check">
+    <li>Lithium jump starter (charged) and/or 4-gauge jumper cables</li>
+    <li>12 V tire inflator and a tire gauge; check that the spare, jack and lug wrench are actually there</li>
+    <li>3 reflective warning triangles or LED flares, plus a high-visibility vest</li>
+    <li>Headlamp or flashlight with spare batteries</li>
+    <li>First aid kit and 3 days of personal medications</li>
+    <li>Water: at least 1 gal / 3.8 L, or sealed emergency water pouches</li>
+    <li>High-calorie, no-cook food: ration bars, nuts, jerky (replace yearly)</li>
+    <li>USB-C car charger, a cable and a charged power bank</li>
+    <li>Window breaker and seatbelt cutter within reach of the driver</li>
+    <li>Multitool, duct tape, work gloves and a few zip ties</li>
+    <li>Blanket (wool or emergency bivy) and a rain poncho</li>
+    <li>Paper road map, pen and notepad, a little cash in small bills</li>
+  </ul>
+
+  <h3 id="power-tires">Batteries and tires: the two most common roadside calls</h3>
+  <p>Dead batteries and tire problems are the bulk of roadside assistance calls, and both spike in cold weather, when battery output drops and tire pressure falls roughly 1 PSI for every 10 °F drop in temperature. A jump starter and a 12 V inflator turn a two-hour wait for a truck into a 10-minute fix.</p>
+  <ProductCards ids={['noco-gb40', 'noco-gb70', 'gooloo-gp4000', 'cartman-cables', 'tire-inflator', 'tire-gauge']} title="Jump starters, cables & tire gear" kicker="Get moving again" intro="Match the jump starter to your engine size: the GB40 covers most sedans and small SUVs, the GB70 and GP4000 suit big gas engines and diesels." more="/gear/best-car-jump-starters/" />
+
+  <h3 id="visibility">Visibility and crash safety</h3>
+  <p>Secondary crashes, when another driver hits a stopped vehicle or a person standing beside it, are one of the biggest risks on the shoulder. Triangles, LED flares and a vest buy other drivers time to react. A window breaker and belt cutter belong in the cabin, not the trunk: after a crash or in rising water, you need them in reach.</p>
+  <ProductCards ids={['cartman-triangles', 'led-flares', 'hi-vis-vest', 'escape-tool', 'resqme', 'amerex-ext']} title="Visibility, escape & fire safety" kicker="Be seen, get out" intro="Mount the escape tool in the center console or door pocket. Never hold an extinguisher between you and an exit; if a fire grows past a small flare-up, get everyone out and away." more="/gear/#car" />
+
+  <h2 id="winter">Winter storm add-on kit</h2>
+  <p>From November to March, or year-round if you live in the Snow Belt or drive mountain passes, add a winter layer on top of the core kit. Winter is when a breakdown turns into an overnight stranding, as I-95 drivers in Virginia learned in January 2022.</p>
+  <ul class="check">
+    <li>Wool blanket or sleeping bag per seat, plus an emergency bivy</li>
+    <li>Warm hat, gloves, wool socks and boots for each regular passenger</li>
+    <li>Folding snow shovel</li>
+    <li>Traction pads, or a bag of sand or non-clumping kitty litter</li>
+    <li>Ice scraper and snow brush</li>
+    <li>Hand and toe warmers</li>
+    <li>Recovery tow strap (attach only to rated recovery points)</li>
+    <li>Bright cloth or flag to tie on the antenna</li>
+  </ul>
+  <ProductCards ids={['snowpro-shovel', 'traction', 'snow-brush', 'tow-strap', 'hothands', 'wool-blanket', 'sol-bivvy-2p', 'mylar']} title="Winter car kit: dig out, get unstuck, stay warm" kicker="Snow & ice" intro="The shovel matters more than you think: clearing snow from the tailpipe is what makes running the engine for heat safe." more="/gear/#car" />
+
+  <h2 id="summer">Summer breakdown and heat kit</h2>
+  <p>In the Sun Belt and the desert Southwest, heat is the danger. A car's interior can climb past 120 °F in under an hour in direct sun, and a breakdown on a long, empty highway can mean hours of waiting.</p>
+  <ul>
+    <li><strong>Double the water.</strong> Plan on at least 1 gal / 3.8 L per person, more in desert driving. Sealed pouches survive trunk heat that warps thin plastic bottles.</li>
+    <li><strong>Shade and airflow.</strong> A windshield sun shade, open windows if it is safe, and shade outside the car if there is any. Never leave children or pets in a parked car, even for a minute.</li>
+    <li><strong>Protect the batteries.</strong> Lithium jump starters and power banks do not like a 150 °F dashboard. Keep them low in the cabin or trunk, out of direct sun.</li>
+    <li><strong>Know heat illness signs.</strong> Heavy sweating, cramps, dizziness and nausea mean cool down now; confusion or hot, dry skin means call 911. See the <a href="https://www.weather.gov/safety/heat" target="_blank" rel="noopener">NWS heat safety</a> page.</li>
+  </ul>
+  <ProductCards ids={['datrex-water', 'sos-water', 'datrex-3600', 'sun-shade']} title="Water, food & heat protection" kicker="Hot weather" intro="Water and calories that tolerate a hot trunk for years, plus shade to keep the cabin survivable while you wait." more="/gear/#car" />
+
+  <h2 id="power-light-tools">Phone power, light, first aid and tools</h2>
+  <p>Your phone is your 911 line, your map and your flashlight, so treat its battery as safety gear. Pair a fast car charger with a power bank that works when the engine cannot run. Add a headlamp so both hands stay free for a tire change, a real first aid kit and a few simple tools.</p>
+  <ProductCards ids={['anker-car-charger', 'anker-10k', 'bd-spot-400', 'amk-backpacker', 'gerber-nxt', 'gorilla-tape']} title="Power, light, first aid & tools" kicker="Small but essential" more="/gear/#car" />
+
+  <h2 id="by-region">Adjust the kit to where you drive</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Region / trip</th><th>Main risk</th><th>Add to the core kit</th></tr></thead>
+    <tbody>
+      <tr><td>Snow Belt, Northeast, Mountain West</td><td>Blizzards, closed interstates, overnight strandings</td><td>Full winter layer, extra blankets, shovel, traction pads, half-full tank rule</td></tr>
+      <tr><td>Desert Southwest, Texas, Southeast summers</td><td>Extreme heat, long empty stretches</td><td>Extra water per person, sun shade, cooling towels, heat-protected batteries</td></tr>
+      <tr><td>Gulf & Atlantic coasts</td><td>Hurricane evacuation, flooded roads</td><td>Full tank before landfall, escape tool in reach, paper map, extra food and cash. See <a href="/guides/hurricane-prep-guide/">hurricane prep</a></td></tr>
+      <tr><td>West Coast & Mountain West</td><td>Wildfire evacuation, smoke, earthquakes</td><td>N95 masks, go-bag in the car during fire season. See the <a href="/guides/wildfire-evacuation-checklist/">wildfire evacuation checklist</a></td></tr>
+      <tr><td>Rural commutes</td><td>No cell signal, long waits for help</td><td>Paper map, NOAA radio or crank radio, more water and food, tell someone your route</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="stranded">If you get stranded: step by step</h2>
+  <ol>{strandedSteps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
+  <div class="box"><p><strong>Turn around, don't drown.</strong> About 12 in / 30 cm of moving water can float many cars. Never drive into a flooded road or underpass; if water rises around the car, get out early and move to higher ground. See the <a href="/guides/flood-preparation-checklist/">flood preparedness checklist</a>.</p></div>
+
+  <h2 id="budget">Build it in three steps</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Level</th><th>What it covers</th><th>Gear</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Starter</strong></td><td>The everyday roadside problems</td><td>Jump starter or cables, tire inflator and gauge, triangles, flashlight, water, snacks, phone charger</td></tr>
+      <tr><td><strong>2. Standard</strong></td><td>Crashes and longer waits</td><td>Add first aid kit, escape tool, vest, multitool, duct tape, blanket, power bank</td></tr>
+      <tr><td><strong>3. Winter & road trip</strong></td><td>Overnight strandings and remote roads</td><td>Add shovel, traction pads, warm layers, wool blanket or bivy, hand warmers, tow strap, extra water</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="habits">Habits that prevent most trouble</h2>
+  <ul>
+    <li>Keep the tank at least half full in winter and before storms or evacuations.</li>
+    <li>Recharge the jump starter and power bank every 3 months (set a phone reminder).</li>
+    <li>Check tire pressure monthly, including the spare; cold weather lowers it.</li>
+    <li>Tell someone your route and arrival time on long winter or desert drives.</li>
+    <li>Check the kit twice a year when the clocks change, the same as your <a href="/guides/72-hour-emergency-kit/">home 72-hour kit</a>. Our <a href="/checklists/">printable checklists</a> include a car version.</li>
+  </ul>
+  <p>Heading home into a storm? See the <a href="/guides/winter-storm-power-outage/">winter outage guide</a>, the <a href="/guides/heat-wave-blackout-prep/">heat wave guide</a> and <a href="/guides/hurricane-prep-guide/">hurricane prep</a> for what comes next, and compare jump starters in our <a href="/gear/best-car-jump-starters/">best car jump starters</a> buying guide.</p>
+</Guide>

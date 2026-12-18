@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { SITE, GUIDES } from '../data/site';
+import { PLAYBOOKS } from '../data/playbooks';
+import { COMPARISONS } from '../data/comparisons';
+const core = ['/guides/72-hour-emergency-kit/', '/guides/home-blackout-guide/', '/guides/hurricane-prep-guide/', '/guides/winter-storm-power-outage/', '/guides/emergency-water-storage/', '/guides/emergency-food-pantry/'].map((h) => GUIDES.find((g) => g.href === h)!);
+export interface Crumb { name: string; href: string }
+interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; crumbs?: Crumb[]; noindex?: boolean; preload?: string; published?: string; modified?: string; }
+const { title, description = SITE.description, og = '/og/home.png', type = 'website', schema = [], crumbs, noindex = false, preload, published, modified } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const fullTitle = Astro.url.pathname === '/' ? title : title + ' | ' + SITE.name;
+const ogImage = new URL(og, SITE.url).toString();
+const ld: Record<string, unknown>[] = [...schema];
+if (crumbs?.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE.url).toString() })) });
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script is:inline src="/ga.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+  <meta name="theme-color" content="#14352F" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  {preload && <link rel="preload" as="image" href={preload} type="image/webp" fetchpriority="high" />}
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content={SITE.locale} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  {published && type === 'article' && <meta property="article:published_time" content={published} />}
+  {modified && <meta property="article:modified_time" content={modified} />}
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head" id="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="/" aria-label="Shelter Playbook home"><img src="/favicon.svg" alt="" width="30" height="30" /><span>Shelter<b>Playbook</b></span></a>{' '}
+      <div class="head-act">
+        <a class="pill" href="/calculator/">Calculator</a>{' '}
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+      </div>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <a href="/playbooks/" class={path.startsWith('/playbooks/') ? 'on' : ''}>Playbooks</a>{' '}
+        <a href="/guides/" class={path.startsWith('/guides/') ? 'on' : ''}>Guides</a>{' '}
+        <a href="/gear/" class={path.startsWith('/gear/') ? 'on' : ''}>Gear</a>{' '}
+        <a href="/checklists/" class={path.startsWith('/checklists/') ? 'on' : ''}>Checklists</a>{' '}
+        <a class="m-only" href="/about/">About</a>{' '}
+        <span class="m-only mlabel">Happening right now?</span>{' '}
+        <div class="m-only mquick">{PLAYBOOKS.slice(0, 4).map((p) => <Fragment><a href={p.href}>{p.pill}</a>{' '}</Fragment>)}<a href="/playbooks/">All 6 →</a></div>{' '}
+        <a class="m-only mplan" href="/guides/family-emergency-plan/#builder">Free family plan &amp; wallet card</a>
+      </nav>
+    </div>
+  </header>
+  {crumbs?.length && <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map((c, i) => i === crumbs.length - 1 ? <span> / {c.name}</span> : <span> / <a href={c.href}>{c.name}</a></span>)}</nav>}
+  <main id="main"><slot /></main>
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div><p class="logo small"><img src="/favicon.svg" alt="" width="26" height="26" /><span>Shelter<b>Playbook</b></span></p><p>Practical emergency preparedness for US households. Calm plans, real numbers, no fear-mongering.</p><p class="foot-sos">Life-threatening emergency? Call 911.</p></div>
+      <div><p class="fh">Playbooks</p>{PLAYBOOKS.map((p) => <a href={p.href}>{p.short}</a>)}<a href="/playbooks/">All playbooks →</a></div>
+      <div><p class="fh">Guides</p>{core.map((g) => <a href={g.href}>{g.short}</a>)}<a href="/guides/">All {GUIDES.length} guides →</a></div>
+      <div><p class="fh">Tools</p><a href="/calculator/">Water &amp; Food Calculator</a><a href="/power-calculator/">Blackout Power Calculator</a><a href="/checklists/">Printable Checklists</a><a href="/gear/">Recommended Gear</a><a href="/guides/family-emergency-plan/#builder">Family Plan &amp; Wallet Card</a></div>
+      <div><p class="fh">About &amp; legal</p><a href="/about/">About</a><a href="/disclosure/">Affiliate &amp; Editorial Disclosure</a><a href="/privacy/">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></div>
+    </div>
+    <nav class="wrap foot-cmp" aria-label="Buying comparisons"><p class="fh">Buying comparisons</p>{COMPARISONS.map((c) => <a href={c.href}>{c.h1.split(":")[0]}</a>)}<a href="/gear/">All recommended gear →</a></nav>
+    <p class="wrap fine">General information only, not professional or medical advice. Always follow instructions from local emergency services. © 2026 Shelter Playbook.</p>
+  </footer>
+  <script is:inline src="/ui.js" defer></script>
+</body>
+</html>

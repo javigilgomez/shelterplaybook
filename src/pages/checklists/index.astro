@@ -1,0 +1,27 @@
+---
+import { PRODUCTS, productUrl } from '../../data/products';
+const AMZ: [RegExp, string][] = [[/filter bottle|gravity filter/i, 'sawyer-squeeze'], [/purification tablets/i, 'aquatabs'], [/^headlamp/i, 'bd-spot-400'], [/power station/i, 'river-2'], [/power bank/i, 'anker-10k'], [/water brick/i, 'waterbrick'], [/weather radio|NOAA radio/i, 'midland-er310'], [/first aid kit/i, 'amk-backpacker'], [/N95/i, 'n95'], [/emergency blanket|bivy/i, 'sol-bivvy'], [/manual can opener/i, 'can-opener'], [/camp stove/i, 'gasone-stove'], [/LED lantern/i, 'led-lantern'], [/jump starter/i, 'noco-gb40'], [/waterproof bag|waterproof pouch/i, 'doc-pouch'], [/CO alarm|carbon monoxide/i, 'kidde-co'], [/collapsible bowls|bowls/i, 'pet-bowls'], [/water container|stackable/i, 'aquatainer']];
+const amz = (t: string) => { const m = AMZ.find(([re]) => re.test(t)); return m ? PRODUCTS.find((p) => p.id === m[1]) : undefined; };
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import { CHECKLISTS } from '../../data/checklists';
+import { PDFS, CHECKLIST_PDF } from '../../data/comparisons';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Printable emergency preparedness checklists', itemListElement: CHECKLISTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: SITE.url + '/checklists/#' + c.id })) }];
+const total = CHECKLISTS.reduce((a, c) => a + c.groups.reduce((b, g) => b + g.items.length, 0), 0);
+---
+<Base title="Printable Emergency Checklists: Go-Bag, 14-Day Supply, Car, Pet & Evacuation" description="Six free interactive emergency checklists plus 10 printable US Letter PDFs: 72-hour go-bag, 14-day home supply, car kit, pet kit, earthquake, wildfire evacuation, hurricane, winter storm, family plan and a blackout food safety chart." og="/og/checklists.png" schema={schema} crumbs={[{ name: 'Checklists', href: '/checklists/' }]}>
+  <div class="wrap cl-wrap" style="padding-bottom:60px">
+    <div class="cl-intro no-print">
+      <p class="kicker" style="margin-top:20px">Free printable tools</p>
+      <h1>Printable emergency checklists</h1>
+      <p class="lede" style="max-width:62ch">Six checklists, {total} items, and {PDFS.length} downloadable PDFs. Pick one, tick off what you already have (it saves on this device only), then print a clean one-page copy for the fridge or the kit.</p>
+    </div>
+    <section class="pdf-dl no-print" aria-labelledby="pdf-h"><h2 id="pdf-h" style="font-size:1.2rem;margin:18px 0 0">Download printable PDFs <small style="font:600 .85rem Inter,sans-serif;color:var(--muted)">US Letter · free</small></h2><div class="pdf-grid">{PDFS.map((p) => <a class="pdf-btn" href={p.href} download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{p.title} <small>PDF · {p.pages}</small></span></a>)}</div></section>
+    <div class="cl-tabs no-print" role="tablist" aria-label="Choose a checklist">
+      {CHECKLISTS.map((c, i) => <button type="button" role="tab" id={'tab-' + c.id} aria-controls={'cl-' + c.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-t={c.id}>{c.tab}<span class="tcount" data-c={c.id}></span></button>)}
+    </div>
+    {CHECKLISTS.map((c, i) => <section class="cl-panel" role="tabpanel" id={'cl-' + c.id} aria-labelledby={'tab-' + c.id} hidden={i !== 0} data-id={c.id}><div class="cl-top"><div><h2>{c.title}</h2><p>{c.intro} <a class="no-print" href={c.guide}>{c.guideLabel} →</a></p></div><p class="cl-brand print-only">shelterplaybook.com/checklists</p></div><div class="checkbar no-print"><span class="prog">0 checked</span><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label={c.title + ' progress'}><i></i></div> <button type="button" class="btn sm" data-a="print">Print this checklist</button>{CHECKLIST_PDF[c.id] && <a class="btn sm ghost2" href={CHECKLIST_PDF[c.id]} download>Download PDF</a>} <button type="button" class="btn sm ghost2" data-a="reset">Reset</button></div><div class="cl-groups">{c.groups.map((g) => <div class="cl-group"><h3>{g.h}</h3><ul class="check interactive">{g.items.map((it, j) => { const pr = amz(it); return <li role="checkbox" tabindex="0" aria-checked="false" data-k={g.h.slice(0, 12) + ':' + j}>{it}{pr && productUrl(pr) && <a class="amz" href={productUrl(pr)} rel="sponsored noopener noreferrer" target="_blank" aria-label={'Amazon: ' + pr.name}>Amazon ↗</a>}</li>; })}</ul></div>)}</div><p class="cl-foot print-only">Check twice a year. Notes: ______________________________________________</p></section>)}
+    <p class="aff-note no-print" style="margin-top:22px">“Amazon ↗” pills are affiliate links to gear we recommend; we may earn from qualifying purchases. See all picks on the <a href="/gear/">recommended gear page</a> or read our <a href="/disclosure/">disclosure</a>.</p>
+    <section class="pb-before no-print"><h2>Something happening right now?</h2><p>Checklists are for preparing. If an emergency is under way, open the step-by-step playbook instead.</p><p class="pb-before-l"><a class="btn coral" href="/playbooks/">Happening right now? →</a> <a class="btn ghost3" href="/calculator/">Water &amp; food calculator</a></p></section>
+  </div>
+</Base>

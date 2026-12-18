@@ -1,0 +1,86 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  {
+    "q": "What does Ready, Set, Go mean?",
+    "a": "Ready is what you do all year: create defensible space, harden the home and build a kit. Set is when a fire threatens: pack the car, stay informed and be prepared to leave. Go is when you are told to evacuate or feel unsafe: leave immediately and follow official routes."
+  },
+  {
+    "q": "Do N95 masks protect against wildfire smoke?",
+    "a": "A properly fitted NIOSH-approved N95 respirator filters out most fine smoke particles (PM2.5), but not gases like carbon monoxide. Cloth and surgical masks do not protect against smoke. N95s are not designed for small children."
+  },
+  {
+    "q": "What AQI is unsafe?",
+    "a": "AQI 101 to 150 is unhealthy for sensitive groups, 151 to 200 is unhealthy for everyone, and above 200 is very unhealthy. Check AirNow.gov or the Fire and Smoke Map, and limit outdoor activity when AQI is high."
+  },
+  {
+    "q": "How can I clean the air indoors?",
+    "a": "Close windows and doors, set HVAC to recirculate with a MERV 13 filter if possible, and run a HEPA purifier in one room. A box fan with a MERV 13 filter taped to it is an inexpensive stopgap. Do not use ozone generators."
+  },
+  {
+    "q": "What should I take if I have 10 minutes?",
+    "a": "People and pets, medications, phones and chargers, wallet and ID, cash, documents, N95 masks, water and a few clothes. Load the car facing out. Use the 10-minute grab list in this guide."
+  }
+];
+---
+<Guide title="Wildfire Evacuation Checklist & Smoke Prep: Ready, Set, Go" h1="Wildfire Evacuation Checklist & Smoke Prep: Ready, Set, Go" description="Prepare before wildfire season: harden your home, stage a 10-minute grab list, know the difference between a warning and an order, and keep indoor air clean with N95s and HEPA filtration when smoke arrives." og="/og/guides-wildfire-evacuation-checklist.png" read="10 min" faq={faq}>
+  <p>Wildfires move faster than most people expect, and embers can ignite homes a mile ahead of the flames. People who do best leave early and keep a ready kit. This guide follows the national <strong>Ready, Set, Go</strong> framework and adds what to do about smoke, which can affect people hundreds of miles from the fire.</p>
+  <div class="box warn"><p><strong>When officials say go, go.</strong> Leaving late traps people on roads. Do not wait to see flames, and never go back for belongings.</p></div>
+
+  <h2 id="rsg">Ready, Set, Go</h2>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>What it means</th><th>What to do</th></tr>
+    <tr><td>Ready <span class="badge essential">All year</span></td><td>Season is coming or it is already hot and dry</td><td>Defensible space, home hardening, kit, plan, two routes out, alerts set up</td></tr>
+    <tr><td>Set</td><td>A fire threatens your area, or you see an Evacuation Warning</td><td>Load the car, check alerts, fill the tank, charge devices, bring pets inside, consider leaving early</td></tr>
+    <tr><td>Go</td><td>Evacuation Order, or you feel unsafe</td><td>Leave at once by the designated route, tell your out-of-area contact, do not go back</td></tr>
+  </table></div>
+  <p>Terms differ by county: an <em>Evacuation Warning</em> usually means be ready, and an <em>Evacuation Order</em> means leave now. Learn your county's wording.</p>
+
+  <h2 id="home">Harden your home</h2>
+  <ul class="check">
+    <li><strong>Zone 0 (0 to 5 ft):</strong> remove dry leaves, mulch, wood piles and flammable furniture right next to the house</li>
+    <li><strong>To 30 ft:</strong> keep grass short, space and trim shrubs, remove ladder fuels under trees</li>
+    <li><strong>To 100 ft:</strong> thin vegetation and clear dead plants where local rules allow</li>
+    <li>Clean gutters and roofs of needles and leaves</li>
+    <li>Cover vents with 1/8 inch metal mesh to block embers</li>
+    <li>Use fire-resistant roof and siding when you replace them</li>
+    <li>Keep a hose and a shovel, and know how to turn off utilities</li>
+  </ul>
+
+  <h2 id="grab">The 10-minute grab list</h2>
+  <p>Keep this list on the door or fridge. Practice it once. The <a href="/checklists/">evacuation checklist</a> prints on one page.</p>
+  <div class="tbl"><table>
+    <tr><th>Minutes</th><th>Grab</th></tr>
+    <tr><td>0 to 3</td><td>People and pets (carriers, leashes), go-bags, medications, glasses, phones and chargers, wallet, keys, cash</td></tr>
+    <tr><td>3 to 7</td><td><a href="/guides/emergency-documents-grab-folder/">Documents folder</a>, laptop or hard drive, sturdy shoes, jacket, N95 masks, water, snacks</td></tr>
+    <tr><td>7 to 10</td><td>Close windows and inside doors, leave exterior lights on, text your out-of-area contact, leave by the official route</td></tr>
+  </table></div>
+  <div class="box"><p><strong>Pets:</strong> include carriers, 7 days of food and water, and records. See our <a href="/guides/pet-emergency-kit/">pet emergency kit guide</a>.</p></div>
+
+  <h2 id="smoke">Smoke: protect your air</h2>
+  <div class="tbl"><table>
+    <tr><th>AQI</th><th>Category</th><th>What to do</th></tr>
+    <tr><td>0 to 50</td><td>Good</td><td>Normal activity</td></tr>
+    <tr><td>51 to 100</td><td>Moderate</td><td>Sensitive people take it easier outdoors</td></tr>
+    <tr><td>101 to 150</td><td>Unhealthy for sensitive groups</td><td>Children, older adults, and people with asthma or heart disease limit time outside</td></tr>
+    <tr><td>151 to 200</td><td>Unhealthy</td><td>Everyone limit outdoor activity, wear an N95 if you must go out</td></tr>
+    <tr><td>201+</td><td>Very unhealthy</td><td>Stay indoors with filtered air, avoid exertion</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Create a clean room:</strong> pick an interior room, close windows and doors, and run a HEPA purifier sized for it.</li>
+    <li><strong>Upgrade your HVAC filter</strong> to MERV 13 if your system supports it, and run it on recirculate.</li>
+    <li><strong>Wear an N95</strong> outdoors, sealed to your face. Beards break the seal.</li>
+    <li><strong>Avoid adding indoor pollution:</strong> no candles, gas stoves, frying or vacuuming. Ozone generators are not safe.</li>
+    <li><strong>Plan for power shutoffs:</strong> in high fire-risk areas utilities may cut power. Keep batteries, a <a href="/guides/portable-power-stations/">power station</a> and a radio ready.</li>
+  </ul>
+
+  <h2 id="car">If you evacuate</h2>
+  <ul>
+    <li>Back the car into the driveway, windows closed, headlights on.</li>
+    <li>Keep the fuel tank above half and a go-bag per person, plus a stocked <a href="/guides/car-emergency-kit/">car emergency kit</a> (water, N95 masks, phone charger, first aid).</li>
+    <li>Use a battery radio for updates and check local official sources.</li>
+    <li>Know two routes and a meeting place outside the fire area.</li>
+    <li>If trapped in the car, park away from vegetation, close vents, get below window level and cover yourself with a wool blanket.</li>
+  </ul>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/wildfire-smoke/">Wildfire playbook</a>. Print the <a href="/checklists/">emergency checklists</a>, size your water and food with the <a href="/calculator/">calculator</a>, set up your <a href="/guides/family-emergency-plan/">family emergency plan</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

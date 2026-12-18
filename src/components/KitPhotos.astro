@@ -1,0 +1,17 @@
+---
+// Slot for 4-5 real photos of our basic kits. Renders nothing until photos are provided (props or src/data/kit-photos.ts).
+import { KIT_PHOTOS, type KitPhoto } from '../data/kit-photos';
+interface Props { photos?: KitPhoto[]; title?: string }
+const { photos = KIT_PHOTOS, title = 'Our own kits, photographed at home' } = Astro.props;
+---
+{photos.length > 0 && <section class="kit-photos" aria-label={title}>
+  <h2>{title}</h2>
+  <div class="kit-grid">{photos.map((p) => <figure><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}</div>
+</section>}
+<style>
+  .kit-photos { margin: 36px 0; }
+  .kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .kit-grid figure { margin: 0; }
+  .kit-grid img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .kit-grid figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+</style>

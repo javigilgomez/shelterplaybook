@@ -1,0 +1,86 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'What size power station do I need for a power outage?', a: 'For phones, lights, a router and a laptop over a day or two, 500–1,000 Wh is enough. To keep a fridge cold and a CPAP running, plan 1,500–3,000 Wh plus solar. Add up watts × hours for each device, then add about 20% for inverter losses.' },
+  { q: 'Can a portable power station run a refrigerator?', a: 'Yes, if its inverter handles the compressor start-up surge (often 3–5× running watts) and the battery is large enough. A typical modern fridge uses roughly 1–2 kWh a day, so a 2,000 Wh unit keeps it running about a day, longer if you run it in cycles.' },
+  { q: 'LiFePO4 or lithium-ion (NMC)?', a: 'LiFePO4 (lithium iron phosphate) is heavier but lasts much longer, typically 3,000+ charge cycles versus roughly 500–1,000 for NMC, and is more thermally stable. For home backup, LiFePO4 is the better choice.' },
+  { q: 'Can I use a power station indoors?', a: 'Yes. Battery power stations produce no fumes, unlike fuel generators, which must always run outdoors at least 20 ft / 6 m from doors, windows and vents.' },
+];
+---
+<Guide title="Power Station Sizing Guide: How Many Wh for a Power Outage?" h1="Portable Power Stations & Home Backup Power: Sizing Guide (Wh, Inverter & Solar)" description="How to size a portable power station for blackouts: watt-hours vs. watts, inverter and surge, LiFePO4 vs. NMC, solar recharging, real appliance numbers and safe backup power." og="/og/guides-portable-power-stations.png" read="10 min" faq={faq}>
+  <p>A portable power station is a big rechargeable battery with built-in outlets: AC sockets, USB-C, USB-A and a 12 V car socket. Unlike a fuel generator, it is silent, fume-free and safe indoors. The hard part is buying the right size. Too small and it dies before the outage ends; too big and you paid for capacity you will never use.</p>
+
+  <h2 id="basics">The three numbers that matter</h2>
+  <div class="tbl"><table>
+    <tr><th>Spec</th><th>What it means</th><th>What to look for</th></tr>
+    <tr><td><strong>Capacity (Wh)</strong></td><td>How much energy is stored: the fuel tank</td><td>Sized from your daily needs (below)</td></tr>
+    <tr><td><strong>Continuous output (W)</strong></td><td>The most it can power at once</td><td>Above the sum of devices you run together</td></tr>
+    <tr><td><strong>Surge / peak (W)</strong></td><td>Short burst for motors and compressors</td><td>At least 2–3× the running watts of a fridge or pump</td></tr>
+  </table></div>
+  <p>Also check: <strong>pure sine wave</strong> inverter (needed for medical devices and motors), <strong>battery chemistry</strong> (LiFePO4 lasts far longer), <strong>pass-through / UPS charging</strong> (powers devices while plugged in), <strong>solar input</strong> watts and voltage range, and the <strong>right AC outlets</strong>: 120 V in North America, 230 V in most other countries. Buy a model made for your grid.</p>
+
+  <h2 id="size">Size it in 3 steps</h2>
+  <ol>
+    <li><strong>List what you must power</strong> and each device's watts (label or charger: volts × amps = watts).</li>
+    <li><strong>Multiply by hours per day</strong>: that's watt-hours per day.</li>
+    <li><strong>Add 20%</strong> for inverter losses (AC loads), and multiply by the number of days you want without recharging.</li>
+  </ol>
+  <div class="box"><p><strong>Example:</strong> Wi-Fi router 10 W × 24 h = 240 Wh, 4 phone charges ≈ 60 Wh, 2 LED lamps 10 W × 5 h = 100 Wh, laptop 60 W × 3 h = 180 Wh, CPAP 40 W × 8 h = 320 Wh. Total 900 Wh, plus 20% = <strong>about 1,100 Wh per day</strong>.</p></div>
+
+  <h2 id="appliances">Typical appliance numbers</h2>
+  <div class="tbl"><table>
+    <tr><th>Device</th><th>Running watts</th><th>Energy (typical)</th></tr>
+    <tr><td>Smartphone charge</td><td>5–25 W</td><td>~10–20 Wh per full charge</td></tr>
+    <tr><td>Wi-Fi router / modem</td><td>6–15 W</td><td>150–350 Wh per day</td></tr>
+    <tr><td>LED bulb or lantern</td><td>3–10 W</td><td>15–50 Wh per evening</td></tr>
+    <tr><td>Laptop</td><td>30–90 W</td><td>~50–100 Wh per charge</td></tr>
+    <tr><td>CPAP (no heated humidifier)</td><td>30–60 W</td><td>250–500 Wh per night</td></tr>
+    <tr><td>Fridge (full size)</td><td>100–250 W, surge 3–5×</td><td>1–2 kWh per day</td></tr>
+    <tr><td>Chest freezer</td><td>50–100 W</td><td>0.5–1 kWh per day</td></tr>
+    <tr><td>Box / pedestal fan</td><td>30–75 W</td><td>~0.3–0.6 kWh per 8 h</td></tr>
+    <tr><td>Electric kettle / microwave</td><td>1,000–2,000 W</td><td>Short bursts only</td></tr>
+    <tr><td>Space heater</td><td>750–1,500 W</td><td>Not realistic on batteries</td></tr>
+  </table></div>
+  <p>Check your own devices: the label or a cheap plug-in watt meter is more reliable than any table. A power station's usable capacity is usually about 80–90% of the rated Wh for AC loads.</p>
+
+  <h2 id="tiers">Which size class fits you</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th>Capacity</th><th>Covers</th><th>Weight (typical)</th></tr>
+    <tr><td>Power bank <span class="badge essential">Essential</span></td><td>50–100 Wh (≈ 20,000 mAh)</td><td>Phones for 2–3 days</td><td>under 1 lb / 0.5 kg</td></tr>
+    <tr><td>Small station <span class="badge apt">Apartment-Friendly</span></td><td>250–500 Wh</td><td>Phones, lights, router, radio for a day</td><td>8–15 lb / 4–7 kg</td></tr>
+    <tr><td>Mid station <span class="badge value">Best Value</span></td><td>1,000–1,500 Wh</td><td>Plus laptop, CPAP, fans, short fridge cycles</td><td>25–35 lb / 11–16 kg</td></tr>
+    <tr><td>Large / expandable</td><td>2,000–5,000 Wh+</td><td>Fridge, freezer, medical devices for days with solar</td><td>45–110 lb / 20–50 kg</td></tr>
+  </table></div>
+  <p>Converting power banks: Wh = mAh × 3.7 V ÷ 1,000. A 20,000 mAh bank holds about 74 Wh.</p>
+
+  <h2 id="solar">Recharging with solar</h2>
+  <p>Rule of thumb: <strong>daily Wh ≈ panel watts × peak sun hours × 0.7</strong>. Peak sun hours range from about 2 in a northern winter to 6 in a sunny summer. A 200 W panel in 4 peak sun hours delivers roughly 560 Wh a day: enough to cover phones, lights, a router and a CPAP, but not a fridge on its own.</p>
+  <ul>
+    <li>Match the panel's voltage (Voc) and wattage to the station's solar input limits.</li>
+    <li>Angle panels toward the sun (south in the Northern Hemisphere, north in the Southern) and move them as the sun moves.</li>
+    <li>Partial shade on one cell can cut output dramatically.</li>
+    <li>Other recharge options: car 12 V socket (slow, about 100 W, engine running, outdoors only) and wall outlet whenever grid power returns.</li>
+  </ul>
+
+  <h2 id="generators">Power stations vs. generators vs. home batteries</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Power station</th><th>Fuel generator</th><th>Installed home battery</th></tr>
+    <tr><td>Indoor use</td><td>Yes</td><td><strong>Never</strong> (carbon monoxide)</td><td>Yes</td></tr>
+    <tr><td>Runtime</td><td>Hours to days; solar extends</td><td>As long as you have fuel</td><td>Hours to days; solar extends</td></tr>
+    <tr><td>Noise / upkeep</td><td>Silent, almost none</td><td>Loud; fuel storage and maintenance</td><td>Silent; professional install</td></tr>
+    <tr><td>Cost</td><td>Low–mid</td><td>Low–mid plus fuel</td><td>High</td></tr>
+  </table></div>
+  <div class="box warn"><p><strong>Safety:</strong> run generators outdoors at least 20 ft / 6 m from doors, windows and vents, with a battery CO alarm inside. Never plug a generator into a wall outlet ("backfeeding"). It can kill utility workers and neighbors. Use a transfer switch or inlet installed by a licensed electrician.</p></div>
+
+  <h2 id="care">Care and storage</h2>
+  <ul class="check">
+    <li>Store at 50–80% charge somewhere cool; top up every 3 months</li>
+    <li>Run a real test: power your outage devices for an evening once a year</li>
+    <li>Keep the cables, car charger and solar adapter with the unit</li>
+    <li>Label which devices are priority (medical first, then fridge, then comfort)</li>
+    <li>Keep away from heat sources and out of hot cars in summer</li>
+  </ul>
+  <div class="box"><p><strong>Do the math for your home:</strong> pick your devices and outage length in the <a href="/power-calculator/">blackout power calculator</a> to get running watts, surge watts and the Wh you need. Also see <a href="/gear/best-portable-generators/">portable generators</a> for loads a battery cannot cover.</p></div>
+  <p>Related: the <a href="/guides/home-blackout-guide/">home blackout guide</a> covers what to power first, and the <a href="/guides/emergency-radios-comms/">radios &amp; comms guide</a> covers devices that run for days on AA batteries.</p>
+  <p>Charged power is the best answer to a space-weather warning: when NOAA posts a geomagnetic storm watch you have 1–3 days to top up. See the <a href="/playbooks/solar-storm/">Solar Flare &amp; Geomagnetic Storm playbook</a>.</p>
+</Guide>

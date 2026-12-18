@@ -1,0 +1,32 @@
+export interface Checklist { id: string; tab: string; title: string; intro: string; guide: string; guideLabel: string; groups: { h: string; items: string[] }[] }
+export const CHECKLISTS: Checklist[] = [
+{ id: 'go-bag', tab: '72-Hour Go-Bag', title: '72-Hour Go-Bag Checklist', intro: 'One bag per person, ideally under ~25 lb / 11 kg, ready by the door.', guide: '/guides/72-hour-emergency-kit/', guideLabel: '72-hour kit guide', groups: [
+  { h: 'Water & food', items: ['Water: 1–2 L to carry, plus a filter bottle or purification tablets', 'No-cook food for 3 days (about 6,000 kcal): bars, nut butter, jerky, trail mix', 'Spork and collapsible cup'] },
+  { h: 'Light, power & info', items: ['Headlamp plus spare batteries', 'Power bank (10,000 mAh+) and charging cables', 'Battery or hand-crank AM/FM/NOAA radio', 'Whistle'] },
+  { h: 'Health', items: ['First aid kit you know how to use', '7 days of prescription medications plus a written med list', 'Spare glasses or contacts', 'N95 masks (2–3 per person)', 'Hygiene kit: toothbrush, wipes, sanitizer, period supplies'] },
+  { h: 'Documents & money', items: ['Copies of IDs, insurance and medical cards in a waterproof bag', 'Cash in small bills', 'Family emergency plan and wallet card', 'Paper map with two evacuation routes marked'] },
+  { h: 'Clothing & shelter', items: ['Rain jacket and a warm layer', 'Change of socks and underwear', 'Sturdy shoes', 'Emergency blanket or bivy', 'Multi-tool and duct tape'] } ] },
+{ id: 'home-14-day', tab: '14-Day Home Supply', title: '14-Day Home Supply Checklist', intro: 'Two weeks at home without stores, power or tap water, using food you already eat.', guide: '/guides/emergency-food-pantry/', guideLabel: '14-day pantry guide', groups: [
+  { h: 'Water', items: ['14 gal / 53 L of water per person (1 gal per day)', 'Extra water for pets', 'Unscented bleach and a dropper, or a gravity filter'] },
+  { h: 'Food & cooking', items: ['About 28,000 kcal per adult of shelf-stable food', 'Manual can opener', 'Camp stove and fuel (outdoor use only)', 'Cooler and frozen gel packs'] },
+  { h: 'Power & light', items: ['LED lantern for each main room', 'Headlamp per person', 'Batteries in every size you use', 'Power station or large power banks', 'Battery AM/FM/NOAA weather radio'] },
+  { h: 'Safety & health', items: ['Battery CO alarm on every sleeping level', 'Smoke alarms tested this month', 'Fire extinguisher (ABC)', 'Full first aid kit', 'Extra supply of medications where your plan allows'] },
+  { h: 'Sanitation & money', items: ['Toilet paper, wipes and heavy trash bags', 'Bucket toilet kit or waste bags', 'Cash in small bills', 'Documents in a grab-and-go folder'] } ] },
+{ id: 'apartment', tab: 'Apartment & Renter', title: 'Apartment & Renter Kit Checklist', intro: 'Compact, renter-friendly preparedness for small spaces and shared buildings.', guide: '/guides/apartment-emergency-kit/', guideLabel: 'Apartment guide', groups: [
+  { h: 'Building & exits', items: ['Know two exit stairwells (never elevators in a fire or quake)', 'Building manager and maintenance after-hours number saved', 'Know where your unit\'s water shut-off and breaker panel are', 'Renters insurance with a photo inventory of belongings'] },
+  { h: 'Compact supplies', items: ['Stackable water bricks under the bed or in a closet', 'No-cook food for at least 3 days', 'Go-bag by the door', 'Headlamp and LED lantern', 'Power bank and battery radio'] },
+  { h: 'Safety', items: ['Battery smoke and CO alarms (check whose job they are)', 'Small fire extinguisher by the kitchen', 'Renter-friendly furniture straps for tall shelves', 'Door stop alarm and whistle'] },
+  { h: 'People', items: ['Phone numbers of two neighbors', 'Plan for pets if you must leave quickly', 'Out-of-area contact on your family plan'] } ] },
+{ id: 'car', tab: 'Car & Highway', title: 'Car & Highway Kit Checklist', intro: 'For breakdowns, closed highways and winter strandings.', guide: '/guides/car-emergency-kit/', guideLabel: 'Car kit guide', groups: [
+  { h: 'Vehicle', items: ['Keep the tank at least half full', 'Jumper cables or a lithium jump starter', '12V tire inflator and a checked spare', 'Reflective triangles or LED flares', 'Ice scraper and snow brush (winter)', 'Small shovel and traction mats or kitty litter (winter)'] },
+  { h: 'People', items: ['1 gal / 3.8 L of water per person', 'High-calorie snacks', 'Wool blanket or sleeping bag', 'Hats, gloves and spare socks', 'First aid kit and personal meds'] },
+  { h: 'Tools & comms', items: ['Flashlight or headlamp', 'Phone charger cable and power bank', 'Paper road map', 'Seatbelt cutter and window breaker', 'Rain poncho and work gloves', 'Some cash'] } ] },
+{ id: 'pet', tab: 'Pet Emergency Kit', title: 'Pet Emergency Kit Checklist', intro: 'A 7-day kit for dogs and cats so no one gets left behind.', guide: '/guides/pet-emergency-kit/', guideLabel: 'Pet kit guide', groups: [
+  { h: 'Food & water', items: ['7 days of food in an airtight container', '7 days of water for each pet', 'Collapsible bowls', 'Can opener or pull-tab cans'] },
+  { h: 'Health & ID', items: ['Medications plus a written dosage list', 'Vaccination and medical records (copies)', 'Microchip registered with your current phone number', 'Collar with ID tag', 'Recent photo of you with your pet'] },
+  { h: 'Transport & care', items: ['Labeled carrier or crate per pet', 'Leash and harness', 'Litter, pan and scoop, or poop bags', 'Comfort item: blanket or toy', 'List of pet-friendly hotels, shelters and boarding'] } ] },
+{ id: 'evacuation', tab: '10-Minute Evacuation', title: '10-Minute Evacuation Grab List', intro: 'When officials say go: grab these in this order and leave.', guide: '/playbooks/wildfire-smoke/', guideLabel: 'Wildfire playbook', groups: [
+  { h: 'Minutes 0–3', items: ['People and pets (carriers, leashes)', 'Go-bags', 'Medications, glasses and hearing aids', 'Phones, chargers and power banks', 'Wallet, ID, keys and cash'] },
+  { h: 'Minutes 3–7', items: ['Documents folder (passports, insurance, deeds, birth certificates)', 'Laptop or backup hard drive', 'Sturdy shoes, jacket and N95 masks', 'Water bottles and snacks'] },
+  { h: 'Minutes 7–10', items: ['Close all windows and inside doors', 'Follow official instructions on gas and utilities', 'Leave exterior lights on', 'Lock up and text your out-of-area contact your route', 'Take the official evacuation route'] } ] },
+];

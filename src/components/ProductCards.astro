@@ -1,0 +1,19 @@
+---
+import { byId, productUrl, type Product } from '../data/products';
+interface Props { ids?: string[]; items?: Product[]; title?: string; intro?: string; kicker?: string; more?: string }
+const { ids = [], items, title = 'Gear we recommend for this', intro, kicker = 'Recommended gear', more = '/gear/' } = Astro.props;
+const list = items ?? byId(ids);
+---
+<section class="pcards-wrap no-print" aria-label={title}>
+  <div class="pc-head"><div><p class="kicker">{kicker}</p><h2 class="pc-title">{title}</h2>{intro && <p class="pc-intro">{intro}</p>}</div>{more && <a class="more" href={more}>All recommended gear →</a>}</div>
+  <div class="pcards">
+    {list.map((p) => <article class="pcard" data-cat={p.cat}>
+      <div class="pc-top">{p.badge && <span class={'pbadge ' + p.badge.toLowerCase().replace(/[^a-z]+/g, '-')}>{p.badge}</span>}<span class="pspec">{p.spec}</span></div>
+      <h3 class="pc-name">{p.name}</h3>
+      <p class="pc-why">{p.why}</p>
+      {p.note && <p class="pc-note">{p.note}</p>}
+      {productUrl(p) ? <a class="pc-btn" href={productUrl(p)} rel="sponsored noopener noreferrer" target="_blank">{p.asin ? 'Check price on Amazon →' : 'See options on Amazon →'}</a> : <p class="pc-local">No special brand needed: buy it at any pharmacy or grocery store.</p>}
+    </article>)}
+  </div>
+  <p class="pc-disc">Affiliate links: we may earn from qualifying purchases at no extra cost to you. Prices and availability change, so check Amazon for current details. <a href="/disclosure/">Disclosure</a></p>
+</section>

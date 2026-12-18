@@ -1,0 +1,88 @@
+---
+import { fileDates, fmtDate } from '../../data/dates';
+const d = fileDates('src/pages/power-calculator/index.astro', 'public/power-calc.js');
+import Base from '../../layouts/Base.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import { SITE } from '../../data/site';
+import { cmpProduct } from '../../data/comparisons';
+const LOADS = [
+  { id: 'fridge', name: 'Refrigerator', w: 150, s: 600, h: 8, on: false, hint: 'Compressor runs about a third of the day: 8 h at 150 W ≈ 1.2 kWh/day. Surge ~600 W.' },
+  { id: 'router', name: 'Wi-Fi router + modem', w: 15, s: 15, h: 24, on: true, hint: '10–20 W, always on.' },
+  { id: 'devices', name: '2 phones + laptop', w: 65, s: 65, h: 4, on: true, hint: 'About 65 W while charging.' },
+  { id: 'cpap', name: 'CPAP machine (humidifier off)', w: 40, s: 40, h: 8, on: false, hint: '30–60 W without a heated humidifier. Medical use: ask your doctor.' },
+  { id: 'lights', name: 'LED lights (4–5 bulbs)', w: 30, s: 30, h: 6, on: true, hint: 'About 6 W per LED bulb.' },
+  { id: 'fan', name: 'Box fan', w: 75, s: 100, h: 8, on: false, hint: '50–100 W depending on speed.' },
+  { id: 'coffee', name: 'Coffee maker / kettle', w: 1200, s: 1200, h: 0.25, on: false, hint: 'High watts, short time. Fine for a generator, hard on small batteries.' },
+  { id: 'sump', name: 'Sump pump (1/3 hp)', w: 800, s: 1800, h: 2, on: false, hint: 'About 800 W running with a 1,300–2,000 W start-up surge.' },
+  { id: 'well', name: 'Well pump (1/2 hp)', w: 1000, s: 2500, h: 1, on: false, hint: 'About 1,000 W running with a 2,000–3,000 W start-up surge.' },
+];
+const OUTAGES = [12, 24, 48, 72];
+const tiers = {
+  compact: { label: '300 Wh compact power station', ids: ['jackery-300', 'river-2'] },
+  family: { label: '1,000 Wh family power station', ids: ['jackery-1000', 'delta-2', 'anker-solix-c1000'] },
+  xl: { label: '2,000 Wh+ station or dual-fuel generator', ids: ['big-station', 'champion-dual-3500', 'dual-fuel-7500'] },
+};
+const faq = [
+  { q: 'How do I calculate what size power station I need?', a: 'Multiply each device’s watts by the hours you will run it per day to get watt-hours (Wh), add them up, multiply by the days of outage, then divide by 0.85 to cover inverter losses. This calculator does all of that and also checks your peak start-up watts.' },
+  { q: 'What is the difference between running watts and surge watts?', a: 'Running watts are what a device uses continuously. Surge (or starting) watts are the short burst motors such as refrigerators, sump pumps and well pumps draw when they start, often 2–3 times the running number. Your power station or generator must handle the total surge, not just the running watts.' },
+  { q: 'Why does the calculator divide by 0.85?', a: 'Converting battery power to AC through an inverter wastes about 15% as heat, so you need roughly 18% more battery capacity than your devices use. The result is the battery capacity (Wh) to look for.' },
+  { q: 'Can a power station run a refrigerator during an outage?', a: 'Yes, if its output covers the compressor surge and it has enough Wh. A typical fridge uses about 1–2 kWh per day, so a ~1,000 Wh station keeps one cold for most of a day, and a 2,000 Wh+ station for longer, especially with solar recharge.' },
+  { q: 'When should I choose a generator instead of a battery?', a: 'If your total running load is above about 1,500 W, you need a well pump, window AC or sump pump through a long outage, or you need multi-day power without sun, a dual-fuel generator is the better tool. Run it outdoors only, at least 20 ft / 6 m from the house, with a CO alarm inside.' },
+  { q: 'Is this calculator accurate for medical devices?', a: 'It gives an estimate using typical wattages. Check your device’s label, add a safety margin, and ask your doctor and equipment supplier about backup power. Call 911 in an emergency.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Blackout Power Station & Generator Sizing Calculator', url: SITE.url + '/power-calculator/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Add up the watts and hours of your home devices to size a portable power station or generator for a blackout.' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base modified={d.modified} title="Blackout Power Station & Generator Sizing Calculator (Watts & Wh)" description="Free power outage calculator: pick your devices and outage length to get running watts, surge watts, watt-hours needed and whether you need a 300 Wh, 1,000 Wh or 2,000 Wh+ power station or a dual-fuel generator." og="/og/power-calculator.png" schema={schema} crumbs={[{ name: 'Power calculator', href: '/power-calculator/' }]}>
+  <div class="wrap" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px">Free tool · Updated <time datetime={d.modified}>{fmtDate(d.modified)}</time></p>
+    <h1>Blackout Power Station &amp; Generator Sizing Calculator</h1>
+    <p class="lede" style="max-width:66ch">Tick the devices you need to keep running, adjust the watts and hours if yours differ, and pick how long the outage may last. You get the watts and watt-hours to look for, and the size of power station (or generator) that fits.</p>
+    <div class="pcalc">
+      <form class="panel pcalc-form" id="pcalc" onsubmit="return false" aria-label="Devices and outage length">
+        <h2 class="pcalc-h">1. Pick your devices</h2>
+        <div class="pc-loads">
+          {LOADS.map((l) => <div class="pc-load" data-id={l.id} data-s={l.s}>
+            <label class="pc-chk"><input type="checkbox" class="ld-on" checked={l.on} /><span class="pc-ln">{l.name}</span></label>
+            <div class="pc-inp"><label><span class="pc-lab">Watts</span><input class="ld-w" type="number" inputmode="decimal" min="0" max="10000" step="any" value={l.w} aria-label={l.name + ' watts'} /></label><label><span class="pc-lab">Hours/day</span><input class="ld-h" type="number" inputmode="decimal" min="0" max="24" step="any" value={l.h} aria-label={l.name + ' hours per day'} /></label></div>
+            <p class="pc-hint">{l.hint}</p>
+          </div>)}
+        </div>
+        <h2 class="pcalc-h">2. How long is the outage?</h2>
+        <div class="pc-outage" role="radiogroup" aria-label="Outage length">
+          {OUTAGES.map((h) => <label class="pc-opt"><input type="radio" name="outage" value={h} checked={h === 24} /><span>{h} hours</span></label>)}
+        </div>
+        <p class="pc-small">Hours/day applies per 24 hours; a 12-hour outage uses half a day. Estimates use typical wattages: check your labels.</p>
+      </form>
+      <section class="panel pcalc-out" aria-live="polite" aria-labelledby="pc-res-h">
+        <h2 id="pc-res-h" class="pcalc-h" style="margin-top:0">Your result</h2>
+        <div class="stats pc-stats">
+          <div class="stat"><span class="n" id="o-run">0</span><span class="u">Total running watts</span></div>
+          <div class="stat"><span class="n" id="o-peak">0</span><span class="u">Peak / surge watts</span></div>
+          <div class="stat"><span class="n" id="o-day">0</span><span class="u">Daily Wh needed</span></div>
+          <div class="stat"><span class="n" id="o-tot">0</span><span class="u">Total Wh needed (÷ 0.85 inverter)</span></div>
+        </div>
+        <div class="pc-tier" id="o-tier" data-tier="family"><p class="pc-tier-k">Recommended tier</p><p class="pc-tier-t" id="o-tier-t">1,000 Wh family power station</p><p class="pc-tier-w" id="o-tier-w"></p></div>
+        <p class="pc-small" style="margin-top:12px"><strong>How it works:</strong> total Wh = (sum of watts × hours/day) × outage hours ÷ 24 ÷ 0.85. Peak watts = all running watts + the largest start-up surge. We assume every ticked device can run at once: untick a device you can run later to lower the peak.</p>
+        <div class="box warn" id="o-gen" hidden><p><strong>Generator safety:</strong> run a generator outdoors only, at least 20 ft / 6 m from doors, windows and vents, with a battery CO alarm indoors. Never in a garage. See the <a href="/guides/generator-safety-transfer-switch/">generator safety guide</a>.</p></div>
+        <p class="pc-links"><a class="btn" href="/gear/best-portable-power-stations/">Compare power stations →</a> <a class="btn ghost3" href="/gear/best-portable-generators/">Compare generators →</a></p>
+      </section>
+    </div>
+    {Object.entries(tiers).map(([k, t]) => <div class="pc-cards" data-tier={k} hidden={k !== 'family'}><ProductCards items={t.ids.map(cmpProduct)} kicker={'Matches your result'} title={'Picks for: ' + t.label} intro="Check the listing for the exact model, output and ports. Prices change daily, so we do not show them." more="/gear/best-portable-power-stations/" /></div>)}
+    <div class="prose article" style="margin-top:30px">
+      <h2>How to use your result</h2>
+      <p>The <strong>Total Wh</strong> number is the battery capacity to look for. The <strong>Peak watts</strong> number must be below the station’s surge rating, and the <strong>Running watts</strong> below its continuous AC output. If you need more than a single battery can supply for the whole outage, add <a href="/gear/best-solar-panels-for-power-stations/">solar panels</a> or step up to a generator.</p>
+      <ul class="check">
+        <li><strong>Under about 300 Wh:</strong> a compact station for a router, phones, lights and a laptop, plus a CPAP for part of a night.</li>
+        <li><strong>About 300–1,000 Wh:</strong> a family station for a day of essentials, or a fridge in cycles for part of a day. See the <a href="/gear/best-portable-power-stations/">power station comparison</a>.</li>
+        <li><strong>Above 1,000 Wh, or over about 1,500 W:</strong> a 2,000 Wh+ expandable station or a dual-fuel generator. See the <a href="/gear/best-portable-generators/">portable generator comparison</a>.</li>
+      </ul>
+      <p>Related: the <a href="/guides/portable-power-stations/">power station sizing guide</a>, the <a href="/guides/home-blackout-guide/">home blackout guide</a>, the <a href="/guides/cpap-medical-power-outage/">CPAP and medical power guide</a>, <a href="/gear/best-flashlights-lanterns/">flashlights and lanterns</a> and the <a href="/calculator/">water and food calculator</a>.</p>
+      <section class="faq"><h2 id="faq">FAQ</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+      <p class="aff-note">Product links go to Amazon.com and we may earn from qualifying purchases at no extra cost to you. <a href="/disclosure/">Disclosure</a></p>
+    </div>
+  </div>
+  <script is:inline src="/power-calc.js" defer></script>
+</Base>

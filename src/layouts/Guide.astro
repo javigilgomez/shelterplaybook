@@ -1,0 +1,52 @@
+---
+import Base from './Base.astro';
+import { SITE, GUIDES } from '../data/site';
+import { PLAYBOOKS } from '../data/playbooks';
+import { fileDates, fmtDate } from '../data/dates';
+import ProductCards from '../components/ProductCards.astro';
+import { GUIDE_PRODUCTS } from '../data/products';
+import { COMPARISONS, GUIDE_COMPARISONS, PDFS, GUIDE_PDFS } from '../data/comparisons';
+const cmps = (GUIDE_COMPARISONS[Astro.url.pathname] ?? []).map((s) => COMPARISONS.find((c) => c.slug === s)!);
+const pdfs = (GUIDE_PDFS[Astro.url.pathname] ?? []).map((h) => PDFS.find((p) => p.href === h)!);
+const pb = PLAYBOOKS.find((p) => p.guides[0] === Astro.url.pathname);
+interface Props { title: string; h1: string; description: string; og: string; read: string; faq?: { q: string; a: string }[]; howto?: { name: string; description?: string; steps: { name: string; text: string; url?: string }[] } }
+const { title, h1, description, og, read, faq = [], howto } = Astro.props;
+const url = new URL(Astro.url.pathname, SITE.url).toString();
+const d = fileDates('src/pages' + Astro.url.pathname + 'index.astro');
+const g = GUIDES.find((x) => x.href === Astro.url.pathname)!;
+const schema: Record<string, unknown>[] = [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, image: new URL(og, SITE.url).toString(), datePublished: d.published, dateModified: d.modified, mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png' } } }];
+if (howto) schema.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: howto.name, ...(howto.description ? { description: howto.description } : {}), step: howto.steps.map((st, n) => ({ '@type': 'HowToStep', position: n + 1, name: st.name, text: st.text, ...(st.url ? { url: url + st.url } : {}) })) });
+if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const i = GUIDES.findIndex((x) => x.href === Astro.url.pathname);
+const picks = GUIDE_PRODUCTS[Astro.url.pathname] ?? [];
+const next = [1, 2, 3].map((n) => GUIDES[(i + n) % GUIDES.length]);
+---
+<Base title={title} description={description} og={og} type="article" schema={schema} published={d.published} modified={d.modified} preload={g.img} crumbs={[{ name: 'Guides', href: '/guides/' }, { name: h1.split(':')[0], href: Astro.url.pathname }]}>
+  <div class="wrap art-wrap">
+    <header class="art-head">
+      <p class="kicker"><span class="catpill">{g.cat}</span> {read} read · Updated <time datetime={d.modified}>{fmtDate(d.modified)}</time></p>
+      <h1>{h1}</h1>
+      <p class="lede">{description}</p>
+      {picks.length > 0 && <p class="aff-note no-print">This guide includes Amazon.com affiliate links to gear we recommend; we may earn from qualifying purchases. <a href="/disclosure/">Disclosure</a></p>}
+    </header>
+    <figure class="art-photo"><img src={g.img} alt={g.imgAlt} width="1200" height="675" fetchpriority="high" /><figcaption>{g.caption}</figcaption></figure>
+    <div class="art-grid">
+      <aside class="toc no-print" aria-label="On this page"><details id="toc"><summary>On this page</summary><ol></ol></details></aside>
+      <div class="art-main">
+        {pb && <a class="pb-flag no-print" href={pb.href}><span class="nowpill">Happening now?</span> Open the {pb.short} playbook: step-by-step, first 15 minutes →</a>}
+        <section class="takeaways" aria-label="Key takeaways">
+          <p class="tk-h"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg> In 30 seconds: key takeaways</p>
+          <ul>{g.takeaways.map((t) => <li>{t}</li>)}</ul>
+        </section>
+        {pdfs.length > 0 && <div class="pdf-box no-print"><p>Free printable PDF (US Letter)</p>{pdfs.map((p) => <a class="pdf-btn" href={p.href} download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF: {p.title}</a>)}</div>}
+        <div class="prose"><slot /></div>
+        {cmps.length > 0 && <aside class="cmp-callout no-print"><p>In-depth buying comparison{cmps.length > 1 ? "s" : ""}</p>{cmps.map((c) => <a href={c.href}>{c.h1.split(":")[0]} →</a>)}</aside>}
+        {picks.length > 0 && <ProductCards ids={picks} title={'Recommended gear: ' + g.short} />}
+        {faq.length > 0 && <section class="prose faq"><h2 id="faq">FAQ</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
+        <aside class="cta"><div><p class="kicker">Free tool</p><p class="cta-t">How much water and food does your household need?</p><p>Enter people, pets, days and climate. Get gallons, liters, pounds and kilos, plus a printable checklist.</p></div><a class="btn" href="/calculator/">Open the calculator</a></aside>
+      </div>
+    </div>
+    <section class="related"><p class="kicker">Read next</p><h2 style="margin-top:.2em">Keep going</h2><div class="gcards">{next.map((n) => <a class="gcard" href={n.href}><span class="gimg"><img src={n.img} alt="" width="1200" height="675" loading="lazy" /><span class="catpill">{n.cat}</span></span><span class="gbody"><span class="card-t">{n.title}</span><span class="gmeta">{n.read} read</span></span></a>)}</div></section>
+  </div>
+  <script is:inline src="/checklist.js" defer></script>
+</Base>

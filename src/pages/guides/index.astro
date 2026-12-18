@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES, CATS } from '../../data/site';
+const count = (c: string) => GUIDES.filter((g) => g.cat === c).length;
+---
+<Base title="Emergency Preparedness Guides" description="23 practical emergency preparedness guides: 72-hour kit, blackout, hurricane prep and evacuation checklist, flood, earthquake, wildfire, tornado, heat wave and winter storm plans, water, pantry, backup power and generator safety, CPAP and medical power, fridge and freezer food safety, first aid, documents, car, apartment and pet kits, plus a printable family emergency plan." og="/og/guides.png" crumbs={[{ name: 'Guides', href: '/guides/' }]}>
+  <div class="wrap" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px">Guides</p>
+    <h1>Emergency preparedness guides</h1>
+    <p class="lede" style="max-width:62ch">Start with the 72-hour kit and a family plan, then make your home blackout-proof, lock down water and food for two weeks, and prepare for the disasters in your region: hurricanes, floods, earthquakes, wildfires, tornadoes, heat and winter storms. Every guide uses US and metric units.</p>
+    <a class="plan-promo" href="/guides/family-emergency-plan/#builder"><span class="pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg></span><span><b>New free tool: printable Family Emergency Plan &amp; Wallet Card</b><span>Fill it in once, print one page plus cut-out cards for every wallet and backpack.</span></span><span class="pp-go">Build yours →</span></a>
+    <div class="filters" role="group" aria-label="Filter guides by category"><button type="button" data-cat="all" aria-pressed="true">All ({GUIDES.length})</button>{CATS.map((c) => <button type="button" data-cat={c} aria-pressed="false">{c} ({count(c)})</button>)}</div>
+    {CATS.map((c) => <section class="gsec" data-cat={c} aria-labelledby={'cat-' + c.toLowerCase().replace(/[^a-z]+/g, '-')}><h2 class="gsec-h" id={'cat-' + c.toLowerCase().replace(/[^a-z]+/g, '-')}>{c} <span>{count(c)} guides</span></h2><div class="gcards">{GUIDES.filter((g) => g.cat === c).map((g) => <a class="gcard" href={g.href} data-cat={g.cat}><span class="gimg"><img src={g.img} alt={g.imgAlt} width="1200" height="675" loading="lazy" /><span class="catpill">{g.cat}</span></span><span class="gbody"><span class="card-t">{g.title}</span><span class="blurb">{g.blurb}</span><span class="gmeta">{g.read} read →</span></span></a>)}</div></section>)}
+  </div>
+</Base>

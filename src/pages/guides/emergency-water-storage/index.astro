@@ -1,0 +1,76 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'How much water should I store for an emergency?', a: 'At least 1 gallon / 3.8 liters per person per day: roughly half for drinking and half for basic hygiene. Store 3 days minimum and aim for 14 days. Double it for hot climates, nursing mothers and people who are ill, and add water for pets.' },
+  { q: 'How long does stored tap water last?', a: 'Tap water stored in clean, food-grade containers away from heat and light stays safe indefinitely in principle, but replace self-filled water every 6 months to be safe and for taste. Commercially bottled water can be kept to its best-by date.' },
+  { q: 'How much bleach do I add to purify a gallon of water?', a: 'For clear water, use plain, unscented household bleach: about 8 drops of 6% bleach or 6 drops of 8.25% bleach per gallon (about 2 drops per liter). Stir and wait 30 minutes. It should have a slight chlorine smell. Double the dose for cloudy or very cold water, ideally after filtering it.' },
+  { q: 'Can I drink water from my water heater in an emergency?', a: 'Yes, a tank water heater holds 30–80 gal / 110–300 L of usable water. Turn off the power or gas first, close the cold-water inlet, open a hot faucet to let air in, then drain from the valve at the bottom. Let it cool and treat it if in doubt.' },
+];
+---
+<Guide title="Emergency Water Storage: How Much You Need & How to Keep It Safe" h1="Emergency Water Storage & Filtration: How Much You Need & How to Keep It Safe" description="How much emergency water to store, which containers to use, how long it lasts, and how to filter, boil or disinfect water when the taps stop: practical steps with gallons and liters." og="/og/guides-emergency-water-storage.png" read="9 min" faq={faq}>
+  <p><a href="https://www.ready.gov/water">Ready.gov recommends</a> storing at least one gallon (3.8 L) of water per person per day for several days; we suggest building toward two weeks at home. Safe water is the first thing to go in blackouts, pipe breaks, floods and boil-water notices, and the hardest to buy once everyone wants it. Here is how much to store, in what, and how to keep it safe.</p>
+
+  <h2 id="how-much">How much water to store</h2>
+  <div class="box"><p><strong>Baseline:</strong> 1 gallon / 3.8 L per person per day. About half for drinking, the rest for cooking and basic hygiene.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Household</th><th>3 days</th><th>14 days</th></tr>
+    <tr><td>1 adult</td><td>3 gal / 11 L</td><td>14 gal / 53 L</td></tr>
+    <tr><td>2 adults</td><td>6 gal / 23 L</td><td>28 gal / 106 L</td></tr>
+    <tr><td>Family of 4</td><td>12 gal / 45 L</td><td>56 gal / 212 L</td></tr>
+    <tr><td>Medium dog</td><td>~1.5 gal / 6 L</td><td>~7 gal / 26 L</td></tr>
+  </table></div>
+  <p>Increase it for hot weather (up to double), pregnancy and breastfeeding, illness, and physical work. Get your exact figure with the <a href="/calculator/">water &amp; food calculator</a>.</p>
+
+  <h2 id="containers">Containers that work (and ones that don't)</h2>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>Commercial bottled water (cases)</td><td>Sealed, dated, zero effort</td><td>Bulky, more plastic, costs more per gallon</td></tr>
+    <tr><td>5–7 gal / 19–26 L food-grade jugs (HDPE #2, BPA-free) <span class="badge value">Best Value</span></td><td>Cheap per gallon, stackable, refillable</td><td>~40–60 lb / 18–26 kg when full: hard to move</td></tr>
+    <tr><td>Water bricks (3.5 gal / 13 L stackable) <span class="badge apt">Apartment-Friendly</span></td><td>Fit under beds and in closets, handle-friendly</td><td>Higher cost per gallon</td></tr>
+    <tr><td>55 gal / 208 L barrels</td><td>Best cost per gallon for big supplies</td><td>Needs a pump and a solid floor; not portable</td></tr>
+    <tr><td>Bathtub liner bladder</td><td>Captures ~100 gal / 380 L when a storm is forecast</td><td>Only works with warning</td></tr>
+  </table></div>
+  <p><strong>Avoid:</strong> milk and juice jugs (they break down and are hard to clean), containers that held chemicals, and anything not labeled food-grade. Never store water containers directly on concrete in hot garages or next to gasoline, solvents or pesticides; plastic can absorb fumes.</p>
+
+  <h2 id="fill">How to fill and store your own</h2>
+  <ol>
+    <li>Wash containers with dish soap and rinse.</li>
+    <li>Sanitize: 1 teaspoon (5 mL) unscented bleach per quart / liter of water, swish over all surfaces, wait 30 seconds, empty, air-dry.</li>
+    <li>Fill with treated tap water. If your water comes from a well or untreated source, add 2 drops of 6% bleach per liter (8 per gallon).</li>
+    <li>Cap tightly, label with the date and store somewhere cool and dark.</li>
+    <li><strong>Rotate every 6 months.</strong> Use old water for plants and laundry, then refill.</li>
+  </ol>
+
+  <h2 id="hidden">Hidden water already in your home</h2>
+  <ul>
+    <li><strong>Water heater tank:</strong> 30–80 gal / 110–300 L. Turn off power or gas first; drain from the bottom valve.</li>
+    <li><strong>Pipes:</strong> open the highest faucet, then drain from the lowest one (after shutting the main if the supply may be contaminated).</li>
+    <li><strong>Ice cubes</strong> and the freezer's ice maker.</li>
+    <li><strong>Toilet tank</strong> (not the bowl), if no chemical cleaners are used: for flushing and washing, or treat before drinking.</li>
+    <li>Canned fruit and vegetable liquid.</li>
+  </ul>
+  <p>Not drinkable: water from radiators, hot-water heating systems, waterbeds, pools and spas (use for flushing only).</p>
+
+  <h2 id="treat">Making questionable water safe</h2>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>Kills / removes</th><th>How</th></tr>
+    <tr><td>Boiling <span class="badge essential">Essential</span></td><td>Bacteria, viruses, protozoa</td><td>Rolling boil for 1 minute (3 minutes above 6,500 ft / 2,000 m). Most reliable.</td></tr>
+    <tr><td>Unscented bleach</td><td>Bacteria, viruses (weaker vs. Cryptosporidium)</td><td>8 drops of 6% per gallon / 2 per liter, wait 30 min. Double for cloudy water (<a href="https://www.cdc.gov/water-emergency/about/index.html">CDC</a>).</td></tr>
+    <tr><td>Purification tablets (chlorine dioxide)</td><td>Bacteria, viruses, protozoa incl. Crypto (with longer contact time)</td><td>Follow label; often 30 min to 4 h</td></tr>
+    <tr><td>Hollow-fiber filter (0.1–0.2 micron)</td><td>Bacteria, protozoa</td><td>Most do <em>not</em> remove viruses; combine with chemical treatment for unknown sources</td></tr>
+    <tr><td>Gravity filter with certified elements</td><td>Depends on certification</td><td>Look for NSF/ANSI 53, 401 or P231/P248 claims rather than marketing</td></tr>
+  </table></div>
+  <p><strong>Order matters:</strong> let cloudy water settle, pour it through a clean cloth or coffee filter, then filter and/or disinfect. No household method removes chemicals, fuel or heavy metals reliably: never drink floodwater or water that smells of fuel or chemicals.</p>
+
+  <h2 id="checklist">Water readiness checklist</h2>
+  <ul class="check">
+    <li>3 days of water per person stored (then build to 14 days)</li>
+    <li>Several containers in two or more locations</li>
+    <li>Everything labeled with the fill date; rotation reminder in your calendar</li>
+    <li>Unscented household bleach (check the date; it weakens after about a year) and a dropper</li>
+    <li>A portable filter for each go-bag</li>
+    <li>Know how to shut off your main water valve and drain your water heater</li>
+    <li>Pet water included</li>
+  </ul>
+  <p>Pair this with the <a href="/guides/72-hour-emergency-kit/">72-hour emergency kit</a> and the <a href="/guides/home-blackout-guide/">home blackout guide</a>.</p>
+</Guide>

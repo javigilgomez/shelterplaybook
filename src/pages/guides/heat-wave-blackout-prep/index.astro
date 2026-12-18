@@ -1,0 +1,89 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  {
+    "q": "How hot is too hot for the body?",
+    "a": "Heat illness can happen when the heat index reaches the 90s, especially with humidity. Risk rises quickly above 100 °F / 38 °C. Older adults, infants, outdoor workers and people with chronic illness are at higher risk, even indoors."
+  },
+  {
+    "q": "What are the signs of heat stroke?",
+    "a": "A body temperature of 103 °F / 39.4 °C or higher, hot red skin that may be dry or damp, a fast strong pulse, confusion, slurred speech, nausea or loss of consciousness. This is a medical emergency: call 911, move the person to a cooler place and cool them with water or cold packs while waiting."
+  },
+  {
+    "q": "Do fans help in extreme heat?",
+    "a": "Fans help sweat evaporate and feel cooler, but when temperatures are above about 95 °F / 35 °C they may not prevent heat-related illness. Pair fans with wet skin, cool showers and shade, or go to a cooling center."
+  },
+  {
+    "q": "How can I cool down without AC?",
+    "a": "Close blinds and curtains by day, move to the lowest floor or a basement, open windows at night when it is cooler, take cool showers, use wet towels and avoid the oven. In very hot conditions go to a library, mall or cooling center."
+  },
+  {
+    "q": "How do I find a cooling center?",
+    "a": "Call 211 or check your city or county website. Many libraries, community centers and malls open as cooling centers during heat waves and power outages."
+  }
+];
+---
+<Guide title="Extreme Heat & Summer Blackout Guide: Cooling Without AC, Hydration & Safety" h1="Extreme Heat & Summer Blackout Guide: Cooling Without AC, Hydration & Safety" description="How to stay safe in a heat wave or summer blackout: cooling without AC, hydration, medications, heat illness signs, checking on older relatives and keeping fans and medical devices powered." og="/og/guides-heat-wave-blackout-prep.png" read="9 min" faq={faq}>
+  <p>Heat is one of the deadliest weather hazards in the US, and it often arrives with the grid under strain. Summer blackouts can cut off air conditioning for hours or days. This guide shows how to stay cool without AC, what to drink, how medications and age change the risk, and how to keep a fan or medical device running.</p>
+  <div class="box warn"><p><strong>Call 911 for heat stroke:</strong> confusion, a very high body temperature, hot skin and fainting. Cool the person with water or ice while you wait.</p></div>
+
+  <h2 id="signs">Heat illness: know the signs</h2>
+  <div class="tbl"><table>
+    <tr><th>Condition</th><th>Signs</th><th>What to do</th></tr>
+    <tr><td>Heat cramps</td><td>Muscle pain or spasms, heavy sweating</td><td>Rest in a cool place, sip water or an electrolyte drink</td></tr>
+    <tr><td>Heat exhaustion</td><td>Heavy sweating, cold clammy skin, fast weak pulse, nausea, dizziness, headache</td><td>Move to a cool place, loosen clothing, apply cool wet cloths, sip water. Seek help if vomiting or no improvement in an hour</td></tr>
+    <tr><td>Heat stroke <span class="badge essential">Emergency</span></td><td>Body temperature of 103 °F or higher, hot skin, confusion, passing out</td><td>Call 911 and cool the person immediately with water, ice or wet cloths. Do not give fluids if unconscious</td></tr>
+  </table></div>
+
+  <h2 id="cooling">Cooling without AC</h2>
+  <ol class="steps">
+    <li><strong>Block the sun.</strong> Close blinds and curtains on sunny windows by day.</li>
+    <li><strong>Go low.</strong> Heat rises: use the ground floor or basement.</li>
+    <li><strong>Vent at night.</strong> Open windows when the outside air is cooler, and close them in the morning.</li>
+    <li><strong>Cool the body directly.</strong> Take a cool shower, wear damp clothing or use cooling towels on neck and wrists.</li>
+    <li><strong>Use fans smartly.</strong> Point a fan at your wet skin. Above about 95 °F, fans alone may not be enough.</li>
+    <li><strong>Avoid heat sources.</strong> Skip the oven and stove and eat cold meals.</li>
+    <li><strong>Leave if you must.</strong> A cooling center, library or air-conditioned store is better than staying in a dangerous home.</li>
+  </ol>
+
+  <h2 id="hydration">Hydration</h2>
+  <ul>
+    <li>Drink water steadily through the day instead of waiting for thirst. Urine should be pale yellow.</li>
+    <li>Use oral rehydration salts or electrolyte drinks after heavy sweating.</li>
+    <li>Limit alcohol, very sugary drinks and large caffeine doses.</li>
+    <li>If you have kidney, heart or liver disease or limits on fluids, ask your doctor about what is safe.</li>
+    <li>Store extra water for heat waves and outages. Use the <a href="/calculator/">calculator</a>, adding extra for heat and pets.</li>
+  </ul>
+
+  <h2 id="people">Who needs extra attention</h2>
+  <div class="tbl"><table>
+    <tr><th>Group</th><th>Why</th><th>Action</th></tr>
+    <tr><td>Older adults</td><td>Sense thirst and heat less, often take medications that affect heat</td><td>Check twice a day, call or visit, help with cooling and water</td></tr>
+    <tr><td>Infants and children</td><td>Overheat faster</td><td>Dress lightly, offer fluids, never leave in a car (interiors can rise about 20 °F in 10 minutes)</td></tr>
+    <tr><td>Pets</td><td>Cannot sweat like people</td><td>Shade, water, no walks at midday, never in a parked car (<a href="/guides/pet-emergency-kit/">pet kit guide</a>)</td></tr>
+    <tr><td>Outdoor workers</td><td>Exertion plus sun</td><td>Water, breaks, shade, acclimatize over a week</td></tr>
+    <tr><td>People on certain medications</td><td>Diuretics, some blood pressure, antihistamine and psychiatric drugs can raise heat risk</td><td>Ask your doctor or pharmacist about heat precautions and how to store medications if the fridge loses power</td></tr>
+  </table></div>
+
+  <h2 id="power">Summer blackouts: keep key things running</h2>
+  <p>In a long outage your fridge will keep food safe for about 4 hours if the door stays closed (see the <a href="/guides/home-blackout-guide/">blackout guide</a>). A battery power station can run fans, a router, a CPAP and phones. Size it by watts times hours:</p>
+  <div class="tbl"><table>
+    <tr><th>Device</th><th>Typical watts</th><th>Wh for 8 hours</th></tr>
+    <tr><td>Rechargeable or plug-in fan</td><td>20 to 50 W</td><td>160 to 400 Wh</td></tr>
+    <tr><td>Phones, router, LED lights</td><td>about 30 W combined</td><td>about 240 Wh</td></tr>
+    <tr><td>CPAP (no heated humidifier)</td><td>30 to 60 W</td><td>240 to 480 Wh</td></tr>
+  </table></div>
+  <p>Compare options in our <a href="/gear/best-portable-power-stations/">power station buying guide</a> and add a <a href="/gear/best-solar-panels-for-power-stations/">solar panel</a> for multi-day recharge. Never run a generator indoors: see <a href="/guides/generator-safety-transfer-switch/">generator safety</a>.</p>
+
+  <h2 id="checklist">Heat wave checklist</h2>
+  <ul class="check">
+    <li>Water and electrolytes stocked for every person and pet</li>
+    <li>Battery fan, cooling towels and a thermometer</li>
+    <li>List of cooling centers and 211 saved on your phone</li>
+    <li>Plan to check on older neighbors and relatives</li>
+    <li>Power bank, LED lantern and radio for outages</li>
+    <li>Medications stored per label with a plan if refrigeration fails</li>
+    <li>Car kit with water and sun shade (<a href="/guides/car-emergency-kit/">car kit guide</a>)</li>
+  </ul>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/power-outage/">Power Outage playbook</a>. Print the <a href="/checklists/">emergency checklists</a>, size your water and food with the <a href="/calculator/">calculator</a>, set up your <a href="/guides/family-emergency-plan/">family emergency plan</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

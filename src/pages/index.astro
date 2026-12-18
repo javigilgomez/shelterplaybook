@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, GUIDES } from '../data/site';
+import { PLAYBOOKS, PB_ICONS } from '../data/playbooks';
+import { COMPARISONS } from '../data/comparisons';
+const topBuy = [{ href: '/guides/car-emergency-kit/', t: 'Car Emergency Kit: winter, summer & stranded checklist' }, ...['best-portable-power-stations', 'best-car-jump-starters', 'best-emergency-water-filters', 'best-noaa-weather-radios', 'best-emergency-food-kits', 'best-first-aid-kits', 'best-flashlights-lanterns'].map((sl) => { const c = COMPARISONS.find((x) => x.slug === sl)!; return { href: c.href, t: c.h1.split(':')[0] }; })];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', description: SITE.description, inLanguage: 'en' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/icon-512.png' },
+];
+const featured = ['/guides/72-hour-emergency-kit/', '/guides/home-blackout-guide/', '/guides/hurricane-prep-guide/', '/guides/emergency-water-storage/', '/guides/winter-storm-power-outage/', '/guides/car-emergency-kit/'].map((href) => GUIDES.find((g) => g.href === href)!);
+const gear = [["power","Portable power","Power stations & power banks",["LiFePO4 chemistry for long cycle life","Pure sine wave inverter, outputs above your biggest load","Pass-through charging and solar input"],"/guides/portable-power-stations/","Sizing guide","/gear/#power"],["water","Water storage & treatment","Containers, filters & tablets",["Food-grade HDPE #2, BPA-free containers","Filters with NSF/ANSI 53, 401 or P231 claims","1 gal / 3.8 L per person per day as your baseline"],"/guides/emergency-water-storage/","Water guide","/gear/#water"],["light","Light","Headlamps & lanterns",["A headlamp per person, hands free","LED lanterns for each main room, no candles","Rechargeable plus AA/AAA backup"],"/guides/home-blackout-guide/","Blackout guide","/gear/#power"],["radio","Radios & comms","Weather radio & walkie-talkies",["AM/FM plus NOAA weather band with alerts (US/Canada)","AA batteries or USB-C as main power; crank as backup","License-free walkie-talkies for your neighborhood"],"/guides/emergency-radios-comms/","Radio guide","/gear/#comms"],["bag","Go-bag & first aid","Packs, kits & documents",["Comfortable pack, under ~25 lb / 11 kg loaded","A first aid kit you know how to use","Copies of documents and cash in small bills"],"/guides/72-hour-emergency-kit/","Go-bag checklist","/gear/#firstaid"],["food","Food & cooking","Shelf-stable staples & stove",["Foods you already eat, mostly no-cook","Manual can opener and a rotation habit","Camp stove and fuel: outdoor use only"],"/guides/emergency-food-pantry/","Pantry guide","/gear/#food"]];
+const icons: Record<string, string> = {"power":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h6l-1 8 9-12h-6z\"/></svg>","water":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/></svg>","light":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z\"/></svg>","radio":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8 17 3M8 14h4M16 14h.01\"/></svg>","bag":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7V5a4 4 0 0 1 8 0v2M5 7h14l1 13H4L5 7zM9 12h6\"/></svg>","food":"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 8c0-2 3-3 7-3s7 1 7 3v9c0 2-3 3-7 3s-7-1-7-3V8zM5 8c0 2 3 3 7 3s7-1 7-3M5 13c0 2 3 3 7 3s7-1 7-3\"/></svg>"};
+---
+<Base title="Shelter Playbook: Practical Emergency Preparedness for Real Homes" og="/og/home.png" schema={schema} preload="/images/hero-home.webp">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">Emergency preparedness, minus the panic</p>
+        <h1>Be the calm household when the lights go out.</h1>
+        <p class="lede">Clear playbooks for blackouts, storms and evacuations. Real numbers, nothing you need a bunker for.</p>
+        <p class="hero-cta"><a class="btn" href="/calculator/">Calculate your water &amp; food</a><a class="btn coral" href="/playbooks/"><span class="dot" aria-hidden="true"></span>Happening right now?</a></p>
+        <nav class="qpills" aria-label="Emergency playbooks">{PLAYBOOKS.slice(0, 5).map((p) => <a href={p.href}><span set:html={PB_ICONS[p.icon]} />{p.pill}</a>)}</nav>
+        <ul class="trust" aria-label="Why trust this site"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <a href="/about/#sources">Ready.gov-aligned</a></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Free calculator</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> US &amp; metric</li></ul>
+      </div>
+      <figure class="hero-photo"><img src="/images/hero-home.webp" alt="Sunlit American entryway with a shelf of emergency gear: portable power station, water jug, LED lantern and a rugged backpack" width="1200" height="675" fetchpriority="high" /><figcaption>Your 30-minute starter setup</figcaption></figure>
+    </div>
+  </section>
+  <section class="metrics" aria-label="What's on Shelter Playbook"><div class="wrap metrics-in">
+    <a class="metric" href="/playbooks/"><b>8 playbooks</b><span>for when it is happening right now</span></a>
+    <a class="metric" href="/guides/"><b>{GUIDES.length} guides</b><span>to prepare ahead, US &amp; metric units</span></a>
+    <a class="metric" href="/checklists/"><b>6 checklists</b><span>interactive, plus 10 printable PDFs</span></a>
+    <a class="metric" href="/guides/family-emergency-plan/"><b>1 family plan</b><span>free printable plan &amp; wallet card</span></a>
+  </div></section>
+  <div class="wrap"><section class="teaser" aria-labelledby="tz-h">
+    <div><p class="kicker">Free calculator</p><h2 id="tz-h">How much water do you need?</h2><p>Pick your household and how long to cover. Get the number now, then open the full calculator for food, pets and climate.</p><p style="margin-top:12px"><a class="btn ghost3" href="/power-calculator/">Backup power for a blackout? Try the power calculator →</a></p></div>
+    <form class="tz-form" onsubmit="return false">
+      <div><label for="tz-people">People</label><select id="tz-people">{[1,2,3,4,5,6].map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></div>
+      <div><label for="tz-days">Days to cover</label><select id="tz-days"><option value="3">3 days</option><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></div>
+      <div class="tz-out" aria-live="polite"><div><b id="tz-gal">42</b><span>gallons of water <span id="tz-l"></span></span></div><div><b id="tz-kcal">84k</b><span>calories of food (2,000 per adult per day)</span></div></div>
+      <a class="btn" id="tz-go" href="/calculator/?adults=3&days=14">Open the full calculator →</a>
+    </form>
+  </section></div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><p class="kicker">Start here</p><h2>Twenty-two guides that cover almost every emergency</h2></div><a class="more" href="/guides/">All {GUIDES.length} guides →</a></div>
+    <a class="plan-promo" href="/guides/family-emergency-plan/#builder" style="margin:0 0 22px"><span class="pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg></span><span><b>Free printable: Family Emergency Plan &amp; Wallet Card</b><span>Meeting spots, out-of-state contact and key numbers on one page, with cut-out cards.</span></span><span class="pp-go">Build yours →</span></a>
+    <div class="gcards">
+      {featured.map((g) => <a class="gcard" href={g.href}><span class="gimg"><img src={g.img} alt={g.imgAlt} width="1200" height="675" loading="lazy" /><span class="catpill">{g.cat}</span></span><span class="gbody"><span class="card-t">{g.title}</span><span class="blurb">{g.blurb}</span><span class="gmeta">{g.read} read →</span></span></a>)}
+    </div>
+    <nav class="home-all" aria-label="All guides">{GUIDES.map((g) => <a href={g.href}>{g.short}</a>)}</nav>
+  </div></section>
+  <section class="section band"><div class="wrap">
+    <div class="sec-head"><div><p class="kicker">Gear, without the guesswork</p><h2>Core gear categories &amp; what to look for</h2></div><a class="more" href="/gear/">All recommended gear →</a></div>
+    <div class="gear">
+      {gear.map((c) => <div class="gear-card"><span class="ic" set:html={icons[c[0] as string]} /><h3>{c[1]}</h3><p style="margin:0;font-size:.86rem;color:var(--muted)">{c[2]}</p><ul>{(c[3] as string[]).map((x) => <li>{x}</li>)}</ul><div class="gear-links"><a href={c[6] as string}>Our picks →</a><a href={c[4] as string}>{c[5]} →</a></div></div>)}
+    </div>
+    <h3 style="margin:26px 0 10px">Most-read buying guides</h3>
+    <nav class="home-all" aria-label="Buying guides">{topBuy.map((b) => <a href={b.href}>{b.t}</a>)}</nav>
+    <p style="font-size:.88rem;color:var(--muted);margin-top:18px">We explain what to look for before you buy, then list the specific products we recommend on the <a href="/gear/">recommended gear page</a>. Product links go to Amazon.com and may earn us a commission; see our <a href="/disclosure/">disclosure</a>.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <p class="kicker">How we approach preparedness</p>
+    <h2 style="margin-top:.3em">Universal basics first</h2>
+    <div class="pillars">
+      <div><b>Water before gear:</b> 1 gallon / 3.8 L per person per day is the floor. Most kits fail here, not on gadgets.</div>
+      <div><b>72 hours, then 2 weeks:</b> Cover three days fast, then build toward a 14-day home supply at your own pace.</div>
+      <div><b>Built for US homes:</b> Gallons and °F first, US hazards and seasons, metric alongside. Follow 911 and your county emergency management for alerts and orders.</div>
+      <div><b>No fear, no fluff:</b> Checklists and tables you can act on this weekend. Honest about what is worth buying and what is not.</div>
+    </div>
+    <div class="trust-block" style="margin-top:22px;padding:18px 20px;border:1px solid rgba(20,53,47,.15);border-radius:14px;background:rgba(20,53,47,.04)"><p style="margin:0"><b>Where our numbers come from.</b> Our guides follow official US guidance from <a href="https://www.ready.gov/kit">Ready.gov</a>, FEMA, the CDC and NOAA's National Weather Service, link to the official page for key safety rules, and show the date they were last updated. <a href="/about/#sources">Read our editorial method and how the calculators work →</a></p></div>
+  </div></section>
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <h2 style="margin-top:0">This weekend: a 30-minute starter plan</h2>
+    <ol class="steps">
+      <li>Run the <a href="/calculator/">calculator</a> for your household and write the water number on the fridge.</li>
+      <li>Find two flashlights and check the batteries. Put one where you can reach it in the dark.</li>
+      <li>Buy or fill water for 3 days, then work through the <a href="/guides/emergency-water-storage/">water storage guide</a>.</li>
+      <li>Charge every power bank you own (then size real backup power with the <a href="/guides/portable-power-stations/">power station guide</a>) and note where your main breaker / fuse box and water shut-off are.</li>
+      <li>Agree on a meeting point and an out-of-area contact, then print them with the free <a href="/guides/family-emergency-plan/">family emergency plan builder</a> (radios and walkie-talkies in the <a href="/guides/emergency-radios-comms/">comms guide</a>).</li>
+      <li>Add one extra can or box of a staple to every shopping trip and you'll have a <a href="/guides/emergency-food-pantry/">14-day pantry</a> within a month.</li>
+    </ol>
+  </div></section>
+</Base>

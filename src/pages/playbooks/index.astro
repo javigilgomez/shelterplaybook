@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, GUIDES } from '../../data/site';
+import { PLAYBOOKS, PB_ICONS } from '../../data/playbooks';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Immediate-action emergency playbooks', itemListElement: PLAYBOOKS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: SITE.url + p.href })) }];
+---
+<Base title="Happening Right Now? Emergency Action Playbooks" description="What is happening right now? Fast, step-by-step playbooks for a power outage, hurricane, winter storm, wildfire or smoke, boil water advisory, earthquake, nuclear emergency and solar storm. Built to scan in seconds on a phone." og="/og/playbooks.png" schema={schema} crumbs={[{ name: 'Playbooks', href: '/playbooks/' }]}>
+  <div class="wrap pb-wrap" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px"><span class="nowpill">Happening now</span> Immediate-action playbooks</p>
+    <h1>What is happening right now?</h1>
+    <p class="lede" style="max-width:60ch">Tap your situation. Each playbook gives you the first 15 minutes, the next hours and what comes after, in short numbered steps you can check off.</p>
+    <div class="sos" role="note"><b>Life-threatening emergency? Call 911 now.</b> <span>Fire, serious injury, someone trapped, trouble breathing or a gas leak: call first, read later. Always follow instructions from local officials.</span></div>
+    <div class="triage">
+      {PLAYBOOKS.map((p) => <a class={'tri tone-' + p.tone} href={p.href}><span class="pb-ic" set:html={PB_ICONS[p.icon]} /><span class="tri-b"><span class="tri-t">{p.short}</span><span class="tri-s">{p.sit}</span><span class="tri-p">{p.phases.map((ph) => ph.label).join(' · ')}</span></span><span class="tri-go" aria-hidden="true">→</span></a>)}
+    </div>
+    <section class="pb-before"><h2>Not an emergency yet?</h2><p>Playbooks are for the moment it happens. Prepare ahead with the guides, printable checklists and the family plan so those first 15 minutes are easy.</p>
+      <p class="pb-before-l"><a class="btn" href="/checklists/">Printable checklists</a> <a class="btn ghost3" href="/guides/">All {GUIDES.length} guides</a> <a class="btn ghost3" href="/guides/family-emergency-plan/#builder">Family plan</a></p></section>
+  </div>
+</Base>

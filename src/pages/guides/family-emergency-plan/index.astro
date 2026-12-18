@@ -1,0 +1,125 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'What should a family emergency plan include?', a: 'Who is in the household, a meeting spot near home, a meeting spot outside the neighborhood, an out-of-state contact everyone checks in with, key local numbers (doctor, school, utilities, insurance), and medical, allergy and pet notes. Keep it on paper and in every phone.' },
+  { q: 'Why choose an out-of-state emergency contact?', a: 'After a local disaster, local phone lines and cell towers are often overloaded, while long-distance calls and texts may still get through. One person outside the area can relay messages so everyone knows who is safe.' },
+  { q: 'Is it better to call or text in an emergency?', a: 'Text first. Text messages use less network capacity and can queue until they are delivered, while calls fail when the network is busy. Keep calls short and leave lines free for emergency services.' },
+  { q: 'Does this planner store my information online?', a: 'No. The builder saves what you type only in your own browser (localStorage) on this device. Nothing is sent to our servers. Use Reset to clear it, for example on a shared computer.' },
+  { q: 'How often should we update and practice the plan?', a: 'Review it twice a year, for example when the clocks change, and whenever phone numbers, schools or jobs change. Practice the meeting spots with kids so they know the way.' },
+];
+---
+<Guide title="Family Emergency Plan Template: Free Printable Plan & Wallet Card" h1="Family Emergency Communication Plan + Free Printable Plan & Wallet Card" description="Make a family emergency communication plan in 10 minutes: meeting spots, an out-of-state contact, key numbers and medical notes. Fill in the free builder and print a one-page plan with cut-out wallet cards." og="/og/guides-family-emergency-plan.png" read="7 min" faq={faq}>
+  <p>A family emergency plan answers three questions before a disaster splits you up: where you meet, who everyone calls, and how you get news when phones are down. Fill in the free builder below (based on <a href="https://www.ready.gov/plan">Ready.gov's Make A Plan</a>), print the plan and wallet cards, and go over it with everyone once. It takes about ten minutes.</p>
+  <div class="box"><p><strong>Quick start:</strong> fill in the builder below. It saves automatically on this device only. Then press <em>Print Plan &amp; Wallet Card</em> to get one page with your plan and cut-out cards for every wallet and backpack.</p></div>
+
+  <h2 id="builder">Build your plan</h2>
+  <p class="no-print"><a class="pdf-btn" href="/pdf/family-emergency-plan-blank.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF: blank plan to fill in by hand</a></p>
+  <div class="planner" id="planner">
+    <form class="plan-form no-print" onsubmit="return false" autocomplete="off">
+      <div class="pf full"><label for="p-household">Household name</label><input id="p-household" data-k="household" placeholder="e.g. The Garcia household" /></div>
+      <div class="pf full"><label for="p-members">Household members</label><textarea id="p-members" data-k="members" rows="3" placeholder="Name · mobile · school or work (one per line)"></textarea></div>
+      <div class="pf"><label for="p-local">Local meeting spot</label><input id="p-local" data-k="local" placeholder="e.g. Mailbox at the end of our driveway" /><small>Right outside your home, for fires and sudden emergencies.</small></div>
+      <div class="pf"><label for="p-out">Out-of-area meeting spot</label><input id="p-out" data-k="outarea" placeholder="e.g. Grandma's house, 12 Oak St" /><small>Outside your neighborhood, if you can't get home.</small></div>
+      <div class="pf"><label for="p-cname">Out-of-state contact: name</label><input id="p-cname" data-k="cname" placeholder="e.g. Aunt Maria (Denver)" /></div>
+      <div class="pf"><label for="p-cphone">Out-of-state contact: phone</label><input id="p-cphone" data-k="cphone" type="tel" placeholder="e.g. (303) 555-0123" /></div>
+      <div class="pf full"><label for="p-numbers">Local emergency &amp; utility numbers</label><textarea id="p-numbers" data-k="numbers" rows="4" placeholder="Doctor · School · Power company outage line · Gas leak line · Water utility · Insurance policy # · Landlord · Vet"></textarea><small>Emergencies: 911. Poison Control (US): 1-800-222-1222.</small></div>
+      <div class="pf full"><label for="p-medical">Medical, allergy &amp; pet notes</label><textarea id="p-medical" data-k="medical" rows="3" placeholder="Medications, allergies, blood type, devices · Pets: names, microchip #, vet"></textarea></div>
+      <div class="pf-actions full"><button type="button" class="btn" id="p-print">Print Plan &amp; Wallet Card</button><button type="button" class="btn sm ghost2" id="p-reset">Reset</button><span class="p-status" id="p-status" aria-live="polite">Saved on this device only</span></div>
+    </form>
+
+    <div class="plan-sheet" id="plan-sheet" aria-label="Plan preview">
+      <p class="ps-tag no-print">Live preview</p>
+      <div class="ps-head"><div><p class="ps-k">Family Emergency Plan</p><p class="ps-h" data-out="household">Our household</p></div><p class="ps-911">Emergency<b>911</b></p></div>
+      <div class="ps-grid">
+        <div class="ps-box"><p class="ps-l">Household members</p><p class="ps-v" data-out="members">–</p></div>
+        <div class="ps-box"><p class="ps-l">Out-of-state contact</p><p class="ps-v"><span data-out="cname">–</span><br /><b data-out="cphone"></b></p><p class="ps-n">Everyone texts or calls this person to say where they are.</p></div>
+        <div class="ps-box"><p class="ps-l">1 · Local meeting spot</p><p class="ps-v" data-out="local">–</p></div>
+        <div class="ps-box"><p class="ps-l">2 · Out-of-area meeting spot</p><p class="ps-v" data-out="outarea">–</p></div>
+        <div class="ps-box"><p class="ps-l">Local emergency &amp; utility numbers</p><p class="ps-v" data-out="numbers">–</p><p class="ps-n">Poison Control (US): 1-800-222-1222</p></div>
+        <div class="ps-box"><p class="ps-l">Medical, allergy &amp; pet notes</p><p class="ps-v" data-out="medical">–</p></div>
+      </div>
+      <p class="ps-rules"><b>If something happens:</b> 1) Get safe. 2) Text first, call second. 3) Check in with the out-of-state contact. 4) Go to the meeting spot. 5) Follow instructions from local officials.</p>
+      <p class="ps-cut">✂ Cut out and keep in every wallet, backpack and car</p>
+      <div class="ps-cards">
+        {[0, 1].map(() => <div class="wcard"><p class="wc-h">EMERGENCY CARD · <span data-out="household">Our household</span></p><p><span class="wc-l">Meet near home:</span> <span data-out="local">–</span></p><p><span class="wc-l">Meet away:</span> <span data-out="outarea">–</span></p><p><span class="wc-l">Out-of-state contact:</span> <span data-out="cname">–</span> <b data-out="cphone"></b></p><p class="wc-f">Emergency 911 · Text first, call second</p></div>)}
+      </div>
+    </div>
+  </div>
+
+  <h2 id="meeting">Choose two meeting spots</h2>
+  <ul>
+    <li><strong>Near home:</strong> a fixed spot outside, like a neighbor's mailbox or a big tree. Used for fires or gas leaks, when you leave the house fast.</li>
+    <li><strong>Outside the neighborhood:</strong> a library, a relative's house, a place of worship. Used when you can't get home or the area is closed.</li>
+    <li>Walk kids to both spots once, so they know the route without a phone.</li>
+  </ul>
+
+  <h2 id="contact">The out-of-state contact</h2>
+  <p>Pick one relative or friend who lives far enough away not to be hit by the same disaster. Everyone in the family checks in with that person. It sounds old-fashioned, but it works: after big local events, out-of-area calls and texts often go through when local ones don't, and one person keeping track beats six people calling each other.</p>
+  <div class="tbl"><table>
+    <tr><th>Channel</th><th>When it works</th><th>Tip</th></tr>
+    <tr><td>Text message <span class="badge essential">Use first</span></td><td>Busy networks, weak signal</td><td>Short and specific: "Safe at school, going to meeting spot 2."</td></tr>
+    <tr><td>Phone call</td><td>When the network is not overloaded</td><td>Keep it short; leave lines free for 911</td></tr>
+    <tr><td>Social "check-in" / messaging apps</td><td>When data works</td><td>Agree on one family group chat in advance</td></tr>
+    <tr><td>Radio &amp; walkie-talkies</td><td>No cell service at all</td><td>See the <a href="/guides/emergency-radios-comms/">radio &amp; comms guide</a></td></tr>
+  </table></div>
+
+  <h2 id="kids">Kids, school and work</h2>
+  <ul>
+    <li>Ask your kids' schools and daycare how they handle emergencies and who can pick up. Add a backup adult to the pickup list.</li>
+    <li>Put the plan card in every child's backpack, and teach younger kids to memorize at least one phone number.</li>
+    <li>Save an "ICE" (in case of emergency) contact in every phone and turn on emergency info on the lock screen.</li>
+    <li>Know your workplace's evacuation plan and how long it would take to walk home.</li>
+  </ul>
+
+  <h2 id="practice">Practice and update</h2>
+  <ul>
+    <li>Run a 10-minute drill: everyone texts the out-of-state contact and walks to meeting spot 1.</li>
+    <li>Review the plan twice a year, the same day you check your <a href="/guides/72-hour-emergency-kit/">72-hour kit</a> and swap smoke alarm batteries.</li>
+    <li>Add the plan to your household binder alongside the <a href="/guides/pet-emergency-kit/">pet kit</a> and <a href="/guides/car-emergency-kit/">car kit</a> checklists.</li>
+  </ul>
+  <script is:inline src="/plan.js" defer></script>
+</Guide>
+<style is:global>
+.planner{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:1em 0 1.5em}
+.plan-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.plan-form .full{grid-column:1/-1}
+.pf label{display:block;font-weight:700;font-size:.9rem;color:var(--pine);margin-bottom:4px}
+.pf input,.pf textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.95rem;background:var(--sand);color:var(--ink);resize:vertical}
+.pf input:focus,.pf textarea:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.pf small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px;line-height:1.4}
+.pf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.p-status{font-size:.82rem;color:var(--muted)}
+.plan-sheet{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;font-size:.88rem;line-height:1.45;position:relative}
+.ps-tag{position:absolute;top:-11px;left:16px;margin:0;background:var(--amber);color:var(--pine);font:800 .66rem/1 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.ps-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid var(--pine);padding-bottom:8px;margin-bottom:10px}
+.ps-k{margin:0;font:800 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d)}
+.ps-h{margin:0;font:700 1.35rem/1.2 Bricolage,sans-serif;color:var(--pine);overflow-wrap:anywhere}
+.ps-911{margin:0;text-align:center;font:800 .62rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--signal);border:2px solid var(--signal);border-radius:8px;padding:4px 8px}.ps-911 b{display:block;font-size:1.3rem;line-height:1}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps-box{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:52px}
+.ps-l{margin:0 0 2px;font:800 .66rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--pine2)}
+.ps-v{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.ps-n{margin:4px 0 0;font-size:.74rem;color:var(--muted)}
+.ps-rules{margin:10px 0 0;font-size:.8rem;background:var(--pine-l);border-radius:8px;padding:8px 10px}
+.ps-cut{margin:14px 0 6px;border-top:2px dashed #9AA59F;padding-top:4px;font-size:.72rem;color:var(--muted);text-align:center}
+.ps-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.wcard{width:3.375in;max-width:100%;min-height:2.125in;box-sizing:border-box;border:1.5px dashed #6B7A73;border-radius:8px;padding:8px 10px;font-size:.72rem;line-height:1.35;overflow:hidden}
+.wcard p{margin:0 0 3px;overflow-wrap:anywhere}
+.wc-h{font:800 .66rem Inter,sans-serif;letter-spacing:.05em;color:#fff;background:var(--pine);margin:-8px -10px 6px!important;padding:5px 10px}
+.wc-l{font-weight:800;color:var(--pine2)}
+.wc-f{margin-top:5px!important;font-weight:800;color:var(--signal)}
+@media (max-width:760px){.plan-form{grid-template-columns:1fr;padding:16px}.ps-grid{grid-template-columns:1fr}.plan-sheet{padding:16px 12px}}
+@media print{
+  @page{margin:12mm}
+  .art-head,.art-photo,.toc,.takeaways,.faq,.cta,.related,.crumbs,.cookiebar,.site-head,.site-foot{display:none!important}
+  .art-grid{display:block!important}
+  .prose > :not(.planner){display:none!important}
+  .planner > :not(.plan-sheet),.ps-tag{display:none!important}
+  .planner{display:block;margin:0}
+  .plan-sheet{border:0;padding:0;font-size:10pt;box-shadow:none}
+  .ps-grid{grid-template-columns:1fr 1fr}
+  .ps-box,.wcard,.ps-rules{break-inside:avoid}
+  .ps-cards{flex-wrap:nowrap}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>

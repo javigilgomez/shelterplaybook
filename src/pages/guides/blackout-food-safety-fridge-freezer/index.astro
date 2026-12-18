@@ -1,0 +1,84 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'How long does food last in a fridge without power?', a: 'About 4 hours if the door stays closed (USDA). After 4 hours, perishable food above 40 °F (4 °C) for more than 2 hours should be thrown out. Use an appliance thermometer to check.' },
+  { q: 'How long does a freezer keep food frozen in an outage?', a: 'A full freezer holds its temperature for about 48 hours if you keep the door closed. A half-full freezer holds for about 24 hours. Chest freezers and tightly packed freezers do better.' },
+  { q: 'Can I refreeze food that thawed?', a: 'You can safely refreeze food that still has ice crystals or that is at 40 °F (4 °C) or below. Throw out perishable food that was above 40 °F for 2 hours or more. Refrozen food may lose quality.' },
+  { q: 'Should I put food in a cooler or leave it in the fridge?', a: 'Keep the fridge closed for the first 4 hours. After that, move perishables into coolers with ice or gel packs, and keep a thermometer inside. Keep the freezer closed as long as you can.' },
+  { q: 'Can I use dry ice in an outage?', a: 'Yes, carefully. USDA says 50 lb of dry ice should keep a full 18 cubic foot freezer cold for about 2 days. Wear gloves, never touch it bare-handed, and use it only in a ventilated area, never in a closed car or room.' },
+  { q: 'Can I trust smell or taste to know if food is safe?', a: 'No. Dangerous bacteria usually do not change the smell, taste or look of food. When in doubt, throw it out.' },
+];
+---
+<Guide title="Fridge & Freezer Food Safety in a Power Outage: USDA 4-Hour Rule & Keep-vs-Toss Chart" h1="Fridge & Freezer Food Safety During a Power Outage" description="USDA outage rules in plain English: 4 hours for the fridge, 48 hours for a full freezer, 24 hours for half full, with a keep-vs-toss table, appliance thermometer tips, cooler and dry ice use, and a printable chart." og="/og/guides-blackout-food-safety-fridge-freezer.png" read="9 min" faq={faq}>
+  <p>Throwing out a fridge of food is expensive, and eating spoiled food can make you seriously ill. The rules are simple, and they are the same whether the outage lasts an hour or a week. Print the <a href="/pdf/blackout-food-safety-chart.pdf" download>one-page food safety chart</a> and stick it on the fridge.</p>
+  <div class="box"><p><strong>The USDA numbers to remember:</strong> a closed <strong>fridge</strong> keeps food safe for about <strong>4 hours</strong>. A <strong>full freezer</strong> holds about <strong>48 hours</strong>, and a <strong>half-full freezer</strong> about <strong>24 hours</strong>, if you keep the doors closed. Perishable food above <strong>40 °F (4 °C)</strong> for <strong>2 hours or more</strong> should be thrown out.</p></div>
+
+  <h2 id="rules">The rules at a glance</h2>
+  <div class="tbl"><table>
+    <tr><th>Appliance</th><th>Safe time (door closed)</th><th>What to do</th></tr>
+    <tr><td>Refrigerator</td><td>About 4 hours</td><td>Keep closed. After 4 hours, move perishables to a cooler with ice, or toss what has been above 40 °F for 2+ hours</td></tr>
+    <tr><td>Full freezer</td><td>About 48 hours</td><td>Keep closed. Group items together. Add dry ice or ice if the outage will last</td></tr>
+    <tr><td>Half-full freezer</td><td>About 24 hours</td><td>Group food tightly and fill gaps with ice or frozen water bottles</td></tr>
+  </table></div>
+
+  <h2 id="before">Before an outage: 6 things that save your food</h2>
+  <ul class="check">
+    <li><strong>Put an appliance thermometer in the fridge and freezer.</strong> Fridge at 40 °F (4 °C) or below, freezer at 0 °F (-18 °C) or below. It is the only reliable test.</li>
+    <li><strong>Freeze water in containers</strong> and gel packs. They keep the freezer cold and give you ice and drinking water.</li>
+    <li><strong>Keep the freezer full.</strong> A full freezer stays cold longer than a half-empty one.</li>
+    <li><strong>Know where to buy ice</strong> and dry ice, and have coolers ready.</li>
+    <li><strong>Group foods</strong> together so they hold the cold. Put meat and poultry on trays so juices do not drip.</li>
+    <li><strong>Charge a backup:</strong> a power station or generator can run a fridge in cycles. Use the <a href="/power-calculator/">power calculator</a> to size it.</li>
+  </ul>
+
+  <h2 id="during">During the outage</h2>
+  <ol class="steps">
+    <li><strong>Keep doors closed.</strong> Every opening lets cold out.</li>
+    <li><strong>Note the time the power went out</strong> and check the thermometer.</li>
+    <li><strong>At 4 hours,</strong> move milk, meat, eggs, leftovers and other perishables into a cooler with ice or gel packs. Keep a thermometer in the cooler (40 °F / 4 °C or below).</li>
+    <li><strong>Eat perishable food first,</strong> then the freezer, then shelf-stable food.</li>
+    <li><strong>Use dry ice carefully:</strong> 50 lb should hold an 18 cubic foot full freezer for about 2 days. Wear gloves, ventilate the room and never put it in a sealed space or vehicle.</li>
+    <li><strong>Cook on safe equipment only.</strong> Camp stoves, grills and generators stay outdoors. Read the <a href="/guides/generator-safety-transfer-switch/">generator safety guide</a>.</li>
+  </ol>
+
+  <h2 id="chart">Keep vs toss: what to do with each food</h2>
+  <p>Use this after an outage longer than 4 hours, or if the thermometer shows food was above 40 °F (4 °C) for 2 hours or more.</p>
+  <h3>Throw it out (perishable)</h3>
+  <div class="tbl"><table>
+    <tr><th>Category</th><th>Examples</th></tr>
+    <tr><td>Meat, poultry, seafood</td><td>Raw or cooked meat, chicken, fish, hot dogs, deli meat, lunch meat</td></tr>
+    <tr><td>Dairy and eggs</td><td>Milk, cream, yogurt, soft cheeses, eggs, egg dishes, custard, puddings</td></tr>
+    <tr><td>Cooked foods</td><td>Leftovers, casseroles, soups, stews, cooked pasta, rice and potatoes, pizza</td></tr>
+    <tr><td>Cut produce</td><td>Cut fruit, cut melon, pre-cut vegetables, bagged salad, cooked vegetables</td></tr>
+    <tr><td>Prepared items</td><td>Cream-filled pies, cheesecake, fresh pasta, refrigerated dough, opened baby formula</td></tr>
+  </table></div>
+  <h3>Usually safe to keep (check for spoilage)</h3>
+  <div class="tbl"><table>
+    <tr><th>Category</th><th>Examples</th></tr>
+    <tr><td>Hard and processed cheese</td><td>Cheddar, Swiss, Parmesan, processed cheese</td></tr>
+    <tr><td>Fats and spreads</td><td>Butter, margarine, peanut butter, jelly</td></tr>
+    <tr><td>Fruits and vegetables</td><td>Whole fresh fruit and vegetables, fruit juices, dried fruit, olives, pickles</td></tr>
+    <tr><td>Condiments</td><td>Ketchup, mustard, vinegar-based dressings, soy sauce, jarred salsa and sauces (opened mayonnaise: toss if above 50 °F for more than 8 hours)</td></tr>
+    <tr><td>Bakery</td><td>Bread, rolls, muffins, cakes without cream fillings, fruit pies</td></tr>
+  </table></div>
+  <div class="box warn"><p><strong>When in doubt, throw it out.</strong> Never taste food to find out if it is safe. Harmful bacteria often cannot be seen, smelled or tasted.</p></div>
+
+  <h2 id="freezer">What about the freezer?</h2>
+  <ul class="check">
+    <li>Food that still has <strong>ice crystals</strong> or is at <strong>40 °F (4 °C) or below</strong> can be refrozen or cooked. Quality may drop.</li>
+    <li>If food in the freezer was above 40 °F for 2 hours or more, throw out perishables such as meat, poultry, fish and dairy.</li>
+    <li>Throw out ice cream, frozen yogurt and cream desserts that melted.</li>
+    <li>Use an instant-read food thermometer to check frozen food that has thawed.</li>
+  </ul>
+
+  <h2 id="after">When the power comes back</h2>
+  <ol class="steps">
+    <li>Check the thermometer in the fridge and freezer.</li>
+    <li>Sort food with the keep vs toss table. Label, date and refreeze what is safe.</li>
+    <li>Let the fridge get back to 40 °F (4 °C) or below before restocking.</li>
+    <li>Wipe shelves and drawers with hot soapy water if food leaked.</li>
+    <li>Replace any medications that were stored in the fridge only after asking your pharmacist. See the <a href="/guides/cpap-medical-power-outage/">medical power outage guide</a>.</li>
+  </ol>
+  <p>Food touched by floodwater is never safe. See the <a href="/guides/flood-preparation-checklist/">flood preparation guide</a>. Looking for ideas for what to eat? Read the <a href="/guides/emergency-food-pantry/">14-day pantry guide</a>.</p>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/power-outage/">Power Outage playbook</a>. Read the <a href="/guides/home-blackout-guide/">home blackout guide</a> and size backup power with the <a href="/power-calculator/">power calculator</a>.</p></div>
+</Guide>

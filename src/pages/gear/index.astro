@@ -1,0 +1,34 @@
+---
+import KitPhotos from '../../components/KitPhotos.astro';
+import Base from '../../layouts/Base.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import { SITE } from '../../data/site';
+import { PRODUCTS, GEAR_CATS, productUrl } from '../../data/products';
+import { COMPARISONS } from '../../data/comparisons';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Recommended Emergency Gear', url: SITE.url + '/gear/', description: 'Recommended emergency preparedness gear for US homes.', inLanguage: 'en' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Recommended emergency gear', itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, ...(productUrl(p) ? { url: productUrl(p) } : {}) })) },
+];
+---
+<Base title="Recommended Emergency Gear: Water, Power, Radios, Food & First Aid" description={'Our short list of ' + PRODUCTS.length + ' emergency preparedness picks for US homes: water filters and containers, power stations, NOAA weather radios, emergency food, CO alarms, car and first aid gear.'} og="/og/gear.png" schema={schema} crumbs={[{ name: 'Gear', href: '/gear/' }]}>
+  <div class="wrap" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px">Gear, without the guesswork</p>
+    <h1>Recommended emergency gear</h1>
+    <p class="lede" style="max-width:64ch">{PRODUCTS.length} picks we would put in our own homes, sorted the way you prepare: water first, then power and light, news, food, warmth and first aid. Each card tells you why and the one spec that matters.</p>
+    <p class="aff-note">Affiliate disclosure: links go to Amazon.com and we may earn from qualifying purchases, at no extra cost to you. We never show prices because they change daily. <a href="/disclosure/">How we choose →</a></p>
+    <section class="cmp-hub" aria-labelledby="cmp-hub-h"><p class="kicker">Side-by-side, with pros &amp; cons</p><h2 id="cmp-hub-h" style="margin:.2em 0 0">{COMPARISONS.length} in-depth buying comparisons</h2><div class="cmp-cards">{COMPARISONS.map((c) => <a class="cmp-card" href={c.href}><span class="kicker">{c.kicker}</span><b>{c.h1.split(":")[0]}</b><span class="go">Compare top picks →</span></a>)}</div></section>
+    <div class="filters gear-filters" role="group" aria-label="Filter gear by category"><button type="button" data-g="all" aria-pressed="true">All ({PRODUCTS.length})</button>{GEAR_CATS.map((c) => <button type="button" data-g={c.id} aria-pressed="false">{c.label} ({PRODUCTS.filter((p) => p.cat === c.id).length})</button>)}</div>
+    {GEAR_CATS.map((c) => <section class="gear-sec" id={c.id} data-g={c.id}>
+      <ProductCards items={PRODUCTS.filter((p) => p.cat === c.id)} kicker={c.label} title={c.title} intro={c.intro} more="" />
+      <p class="gear-guide"><a href={c.guide}>{c.guideLabel}: what to look for before you buy →</a></p>
+    </section>)}
+    <KitPhotos />
+    <section class="pb-before"><h2>Before you buy anything</h2><p>Fill water containers and run the free calculator first: most kits fail on water, not gadgets. Then use the printable checklists to see what you already own.</p><p class="pb-before-l"><a class="btn" href="/calculator/">Water &amp; food calculator</a> <a class="btn ghost3" href="/checklists/">Printable checklists</a></p></section>
+  </div>
+  <script is:inline>
+  (function(){var bs=[].slice.call(document.querySelectorAll('.gear-filters button')),ss=[].slice.call(document.querySelectorAll('.gear-sec'));
+  function set(g){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false')});ss.forEach(function(s){s.hidden=g!=='all'&&s.dataset.g!==g})}
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.g);if(history.replaceState)history.replaceState(null,'',b.dataset.g==='all'?location.pathname:'#'+b.dataset.g)})});
+  var h=location.hash.slice(1);if(h&&ss.some(function(s){return s.dataset.g===h})){set(h)}})();
+  </script>
+</Base>

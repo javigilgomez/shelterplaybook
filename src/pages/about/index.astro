@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { fileDates, fmtDate } from '../../data/dates';
+const d = fileDates('src/pages/about/index.astro');
+---
+<Base title="About Shelter Playbook: Editorial Method, Sources & How Our Calculators Work" description="Who runs Shelter Playbook, which official US sources (Ready.gov, FEMA, CDC, NOAA/NWS) our emergency preparedness guides follow, and exactly how our water, food and power calculators compute their numbers." og="/og/about.png" modified={d.modified} crumbs={[{ name: 'About Shelter Playbook', href: '/about/' }]}>
+  <article class="wrap article prose" style="padding-bottom:60px">
+    <h1 style="margin-top:20px">About Shelter Playbook &amp; our editorial method</h1>
+    <p class="kicker">Updated <time datetime={d.modified}>{fmtDate(d.modified)}</time></p>
+    <p class="lede">Shelter Playbook helps American households get through blackouts, hurricanes, winter storms, floods and evacuations calmly, with plans that fit a normal home and a normal budget.</p>
+    <h2>What we believe</h2>
+    <ul>
+      <li><strong>Basics beat gadgets.</strong> Water, light, food that needs no cooking, a way to get information and a plan your family has actually talked through.</li>
+      <li><strong>Written for US homes.</strong> Gallons, pounds and °F first (with metric alongside), US hazards and seasons, and 911 plus your county emergency management for alerts, evacuation orders and local hazards.</li>
+      <li><strong>No fear-mongering.</strong> Preparedness is insurance, not a lifestyle. We aim for steady, sensible readiness.</li>
+    </ul>
+    <h2 id="sources">The official sources we follow</h2>
+    <p>Every recommendation that involves safety, quantities or rules starts from US government guidance. When a guide cites one, it links straight to the official page so you can check it yourself.</p>
+    <ul>
+      <li><a href="https://www.ready.gov/kit">Ready.gov (FEMA)</a>: the baseline for kits, <a href="https://www.ready.gov/water">water</a> (at least one gallon per person per day), <a href="https://www.ready.gov/food">food</a>, <a href="https://www.ready.gov/plan">family plans</a>, <a href="https://www.ready.gov/power-outages">power outages</a> and each hazard (<a href="https://www.ready.gov/hurricanes">hurricanes</a>, <a href="https://www.ready.gov/winter-weather">winter weather</a>, <a href="https://www.ready.gov/floods">floods</a>, <a href="https://www.ready.gov/tornadoes">tornadoes</a>, <a href="https://www.ready.gov/earthquakes">earthquakes</a>, <a href="https://www.ready.gov/wildfires">wildfires</a>, <a href="https://www.ready.gov/heat">extreme heat</a>).</li>
+      <li><a href="https://www.fema.gov/flood-maps">FEMA</a>: flood maps through the <a href="https://msc.fema.gov/portal/home">Flood Map Service Center</a>, and disaster aid via <a href="https://www.disasterassistance.gov/">DisasterAssistance.gov</a>.</li>
+      <li>CDC: <a href="https://www.cdc.gov/carbon-monoxide/about/index.html">carbon monoxide safety</a> (generators outdoors, more than 20 feet from windows, doors and vents) and <a href="https://www.cdc.gov/water-emergency/about/index.html">making water safe in an emergency</a> (bleach doses and wait times).</li>
+      <li>FDA: <a href="https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods">food and water safety during power outages and floods</a> (the 40 °F / 4 °C rule and fridge and freezer hold times).</li>
+      <li>NOAA and the National Weather Service: <a href="https://www.weather.gov/nwr/">NOAA Weather Radio</a>, the <a href="https://www.nhc.noaa.gov/">National Hurricane Center</a>, and NWS safety pages for <a href="https://www.weather.gov/safety/tornado">tornadoes</a>, <a href="https://www.weather.gov/safety/flood">floods</a>, <a href="https://www.weather.gov/safety/heat">heat</a> and <a href="https://www.weather.gov/safety/winter">winter storms</a>.</li>
+    </ul>
+    <h2 id="process">How we write and update guides</h2>
+    <ol>
+      <li><strong>Start from the official page.</strong> Quantities and safety rules come from the sources above, not from forums or product listings.</li>
+      <li><strong>Turn it into actions.</strong> We rewrite the guidance as checklists, tables and step-by-step playbooks you can use with the lights out.</li>
+      <li><strong>Check the gear separately.</strong> Product specs come from the maker's listing; we only recommend gear that does what the guide needs, and we say when the cheap option is fine. Affiliate links never decide what we recommend (see our <a href="/disclosure/">Affiliate &amp; Editorial Disclosure</a>).</li>
+      <li><strong>Date every change.</strong> Each guide shows the date it was last actually changed. When official guidance or a product changes, we update the page and its date.</li>
+    </ol>
+    <h2 id="calculators">How our calculators work</h2>
+    <h3>Water &amp; food calculator</h3>
+    <ul>
+      <li><strong>Water:</strong> 1 gallon per adult per day and 0.75 gallon per child, the Ready.gov baseline. In the hot-climate setting we double the people figure, because Ready.gov notes that in very hot temperatures water needs can double. Pets add 0.1 gallon per day for a small pet and 0.5 gallon for a large dog (×1.5 in heat). The total is multiplied by the days you pick and converted at 3.785 liters per gallon.</li>
+      <li><strong>Packaging:</strong> one case of 24 × 16.9 oz bottles holds about 3.17 gallons; jugs are counted at 5 gallons each.</li>
+      <li><strong>Food:</strong> 2,000 kcal per adult and 1,400 kcal per child per day, plus 15% in the cold-climate setting. Food weight assumes about 1,600 kcal per pound of typical shelf-stable food (kcal ÷ 2,000 × 1.25 lb). Pet food is estimated at 0.15 lb per day for a small pet and 0.9 lb for a large dog.</li>
+    </ul>
+    <h3>Blackout power calculator</h3>
+    <ul>
+      <li><strong>Energy:</strong> for each device you tick, watts × hours per day gives watt-hours; we add them up, scale to your outage length (12–72 hours) and divide by 0.85 to cover roughly 15% inverter losses.</li>
+      <li><strong>Peak load:</strong> total running watts plus the largest single start-up surge (fridges and pumps), because motors rarely start at exactly the same moment.</li>
+      <li><strong>Recommendation:</strong> up to 300 Wh and 300 W peak suggests a compact station; up to 1,000 Wh and 1,500 W peak a ~1,000 Wh family station; anything above that a 2,000 Wh+ station or a dual-fuel generator, which must run outdoors only.</li>
+    </ul>
+    <p>Both tools give planning estimates from typical wattages and consumption. Check device labels, add a margin, and for medical equipment ask your doctor and supplier.</p>
+    <h2>Who runs Shelter Playbook</h2>
+    <p>Shelter Playbook is an independent project run by Javier, who researches and writes the guides and builds the tools. We are not affiliated with FEMA or any government agency; we simply link to their guidance so you can verify it. Read how we handle product recommendations in our <a href="/disclosure/">Affiliate &amp; Editorial Disclosure</a>.</p>
+    <h2>Start here</h2>
+    <p><a href="/guides/72-hour-emergency-kit/">72-hour emergency kit</a> · <a href="/guides/home-blackout-guide/">Home blackout guide</a> · <a href="/guides/emergency-water-storage/">Emergency water storage</a> · <a href="/calculator/">Water &amp; food calculator</a> · <a href="/power-calculator/">Power calculator</a></p>
+  </article>
+</Base>

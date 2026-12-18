@@ -1,0 +1,86 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  {
+    "q": "What should be in a home first aid kit?",
+    "a": "Adhesive bandages, sterile gauze, medical tape, antiseptic wipes, antibiotic ointment, gloves, tweezers, scissors, a thermometer, instant cold packs, pain relievers, an antihistamine, oral rehydration salts, plus a trauma pouch with a pressure bandage and a tourniquet. Add family-specific prescriptions and allergy items."
+  },
+  {
+    "q": "How do I stop severe bleeding?",
+    "a": "Call 911, then press firmly on the wound with gauze or clean cloth. If bleeding from an arm or leg is life-threatening and does not stop, apply a tourniquet 2 to 3 inches above the wound (not on a joint) and tighten until bleeding stops. Note the time. Take a Stop the Bleed class to learn the techniques."
+  },
+  {
+    "q": "How do I treat a minor burn?",
+    "a": "Cool the burn under cool (not ice-cold) running water for 10 to 20 minutes, remove rings and tight items, cover loosely with a clean non-stick dressing, and do not pop blisters. Seek care for burns on the face, hands, genitals, or burns larger than the palm of your hand."
+  },
+  {
+    "q": "How often should I check my first aid kit?",
+    "a": "Every six months. Replace expired medications and used items, and update prescriptions, allergy information and emergency contacts."
+  },
+  {
+    "q": "Do I need CPR training?",
+    "a": "Yes, if you can. Hands-only CPR is simple: call 911, push hard and fast in the center of the chest at 100 to 120 compressions a minute. A class from the Red Cross or American Heart Association builds confidence."
+  }
+];
+---
+<Guide title="Home & Emergency First Aid Kit Guide: Essential Medications & Trauma Basics" h1="Home & Emergency First Aid Kit Guide: Essential Medications & Trauma Basics" description="What to put in a home first aid kit: wound care, over-the-counter medications, a trauma pouch for severe bleeding, burn and CPR basics, and when to call 911. General information, not medical advice." og="/og/guides-home-first-aid-kit-guide.png" read="11 min" faq={faq}>
+  <p>A first aid kit is for the first minutes: stopping bleeding, cooling a burn, treating a fever, or keeping someone comfortable until help arrives. In a major disaster, ambulances can be delayed for hours, so the first responder is often you. This guide shows what to stock, which over-the-counter medications make sense, and the trauma basics to learn.</p>
+  <div class="box warn"><p><strong>General information, not medical advice.</strong> Ask your doctor or pharmacist what is right for your household, and call 911 for any life-threatening emergency.</p></div>
+
+  <h2 id="layers">Build the kit in three layers</h2>
+  <div class="tbl"><table>
+    <tr><th>Layer</th><th>For</th><th>Contents</th></tr>
+    <tr><td>1. Everyday <span class="badge value">Start here</span></td><td>Cuts, scrapes, burns, sprains, splinters</td><td>Bandages in assorted sizes, gauze pads, roller gauze, tape, antiseptic wipes, antibiotic ointment, burn gel, tweezers, scissors, cold packs, elastic wrap, thermometer</td></tr>
+    <tr><td>2. Medications</td><td>Pain, fever, allergies, stomach issues</td><td>See the table below, plus any prescriptions and epinephrine if prescribed</td></tr>
+    <tr><td>3. Trauma <span class="badge essential">Essential</span></td><td>Severe bleeding</td><td>Tourniquet, pressure (Israeli) bandage, hemostatic or plain gauze, trauma shears, nitrile gloves, chest seals, mylar blanket</td></tr>
+  </table></div>
+  <p>Compare options in our <a href="/gear/best-first-aid-kits/">best first aid kits comparison</a>, then add what your household needs.</p>
+
+  <h2 id="meds">Essential over-the-counter medications</h2>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>Use</th><th>Notes</th></tr>
+    <tr><td>Acetaminophen</td><td>Pain and fever</td><td>Follow label doses; do not combine with other acetaminophen products</td></tr>
+    <tr><td>Ibuprofen</td><td>Pain, inflammation, fever</td><td>Not for everyone: ask your doctor, especially with kidney, stomach or heart conditions or pregnancy</td></tr>
+    <tr><td>Antihistamine</td><td>Allergic reactions, hives</td><td>Not a substitute for epinephrine in a severe reaction; call 911</td></tr>
+    <tr><td>Oral rehydration salts</td><td>Dehydration from heat, vomiting, diarrhea</td><td>Powder packets last long and weigh little</td></tr>
+    <tr><td>Antidiarrheal</td><td>Short-term diarrhea in adults</td><td>Ask a pharmacist, and do not use for children or bloody diarrhea</td></tr>
+    <tr><td>Hydrocortisone cream</td><td>Itching, mild rashes</td><td>Not for open wounds</td></tr>
+    <tr><td>Naloxone nasal spray</td><td>Opioid overdose</td><td>Now available over the counter in the US; call 911 as well</td></tr>
+  </table></div>
+  <ul>
+    <li>Never give aspirin to children or teens. For a suspected heart attack, call 911 first and ask your doctor whether aspirin belongs in your plan.</li>
+    <li>Add a two-week supply of each family member's prescriptions if your pharmacy and insurer allow, plus a card listing doses and allergies.</li>
+    <li>Keep medications in their original containers, away from heat and humidity.</li>
+  </ul>
+
+  <h2 id="bleeding">Severe bleeding: the first-aid skill that saves lives</h2>
+  <ol class="steps">
+    <li><strong>Call 911</strong> and put your phone on speaker.</li>
+    <li><strong>Apply firm, direct pressure</strong> with gauze or clean cloth, pressing hard on the wound.</li>
+    <li><strong>Pack deep wounds</strong> with gauze and keep pressing.</li>
+    <li><strong>Use a tourniquet</strong> on an arm or leg if bleeding is life-threatening and pressure does not stop it: 2 to 3 inches above the wound, not on a joint. Tighten until bleeding stops and note the time.</li>
+    <li><strong>Keep the person warm</strong> and lying down with a mylar blanket until help arrives.</li>
+  </ol>
+  <p>Take a free or low-cost <em>Stop the Bleed</em> class. Counterfeit tourniquets exist, so buy from the manufacturer or an authorized seller.</p>
+
+  <h2 id="quick">Quick reference</h2>
+  <div class="tbl"><table>
+    <tr><th>Problem</th><th>What to do</th><th>Get help if</th></tr>
+    <tr><td>Minor burn</td><td>Cool running water 10 to 20 minutes, loose clean dressing</td><td>Larger than your palm, or on face, hands or genitals</td></tr>
+    <tr><td>Cut</td><td>Rinse, press until bleeding stops, cover</td><td>Won't stop, deep, or from an animal bite</td></tr>
+    <tr><td>Sprain</td><td>Rest, ice (wrapped) 20 minutes, compress and elevate</td><td>Cannot bear weight or looks deformed</td></tr>
+    <tr><td>Fever</td><td>Fluids, rest, fever reducer per label</td><td>Infant under 3 months with 100.4 °F / 38 °C or higher, or fever with stiff neck or confusion</td></tr>
+    <tr><td>Choking adult</td><td>Back blows and abdominal thrusts</td><td>Call 911 if the object does not come out</td></tr>
+    <tr><td>Cardiac arrest</td><td>Call 911, start hands-only CPR: push hard and fast in the center of the chest at 100 to 120 per minute</td><td>Always</td></tr>
+  </table></div>
+
+  <h2 id="kit-care">Keep it ready</h2>
+  <ul class="check">
+    <li>One main kit at home, one small kit in each car and go-bag (<a href="/guides/car-emergency-kit/">car kit guide</a>)</li>
+    <li>Everyone in the house knows where it is</li>
+    <li>Check expiry dates every six months</li>
+    <li>Printed first aid guide and emergency contacts on top</li>
+    <li>Take a first aid, CPR and Stop the Bleed class</li>
+  </ul>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/power-outage/">Power Outage playbook</a>. Print the <a href="/checklists/">emergency checklists</a>, size your water and food with the <a href="/calculator/">calculator</a>, set up your <a href="/guides/family-emergency-plan/">family emergency plan</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

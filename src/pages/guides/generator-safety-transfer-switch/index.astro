@@ -1,0 +1,86 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  {
+    "q": "How far from the house should a portable generator be?",
+    "a": "At least 20 feet (6 m) from your home, with the exhaust pointing away from doors, windows and vents. Never run it in a garage, basement, carport, porch or near open windows, even with the door open. Keep a battery CO alarm inside."
+  },
+  {
+    "q": "Can I plug a generator into a wall outlet?",
+    "a": "No. Backfeeding can send electricity into utility lines, endangering line workers, and can cause fires. Use heavy-duty outdoor extension cords, or have a licensed electrician install a transfer switch or interlock kit."
+  },
+  {
+    "q": "What is the difference between a transfer switch and an interlock?",
+    "a": "A transfer switch is a separate small panel that powers selected circuits from the generator and isolates them from the grid. An interlock kit is a mechanical device on your main panel that prevents the main breaker and generator breaker from being on together. Both need a generator inlet and a licensed electrician, and a permit where required."
+  },
+  {
+    "q": "What size generator do I need?",
+    "a": "Add up running watts of everything you will power, then add the largest starting (surge) watts. A 3,000 to 5,000 W unit often covers a fridge, lights, a sump pump and electronics. A well pump or air conditioner needs more."
+  },
+  {
+    "q": "How long can I store gasoline for my generator?",
+    "a": "Untreated gasoline can degrade in about 3 to 6 months. Stabilizer can extend that to a year or more depending on the product. Store fuel in approved containers away from living spaces and rotate it."
+  }
+];
+---
+<Guide title="Portable Generator Safety, Sizing & CO Prevention: Transfer Switch vs Interlock" h1="Portable Generator Safety, Sizing & CO Prevention: Transfer Switch vs Interlock" description="How to use a portable generator safely: the 20-ft outdoor rule, carbon monoxide prevention, sizing by running and starting watts, transfer switch vs interlock and fuel storage with stabilizer." og="/og/guides-generator-safety-transfer-switch.png" read="11 min" faq={faq}>
+  <p>Portable generators keep homes running when the grid is down, and they also cause dozens of preventable carbon monoxide deaths and many electrocutions and fires each year. If you own one (or plan to), the rules are simple and non-negotiable: outdoors, 20 feet away, correct wiring, and a CO alarm inside.</p>
+  <div class="box warn"><p><strong>Carbon monoxide is odorless and kills in minutes.</strong> Symptoms: headache, dizziness, nausea, confusion. If anyone feels these while a generator runs, move everyone to fresh air and call 911.</p></div>
+
+  <h2 id="rules">The non-negotiable rules</h2>
+  <ul class="check">
+    <li><strong>Outdoors only</strong>, never in a garage, basement, shed, carport or near open windows</li>
+    <li><strong>At least 20 ft / 6 m from the house</strong>, exhaust pointed away from doors, windows and vents</li>
+    <li><strong>Battery CO alarm</strong> on every sleeping level, tested before you start the generator (<a href="/gear/best-carbon-monoxide-detectors/">CO detector comparison</a>)</li>
+    <li><strong>Keep it dry:</strong> use a purpose-built generator tent or canopy in rain, never a tarp that traps exhaust</li>
+    <li><strong>Never backfeed</strong> through a wall outlet</li>
+    <li><strong>Turn it off and let it cool</strong> before refueling, and store fuel away from the generator</li>
+    <li><strong>Ground it</strong> as the manual says, and use cords rated for the load</li>
+    <li>Look for a model with a built-in CO shutoff feature</li>
+  </ul>
+
+  <h2 id="size">Sizing: running vs starting watts</h2>
+  <p>Motors (fridge, pumps, AC) need extra watts for a second or two when they start. Size the generator for the total running watts, plus the largest single starting surge. Always check the label on your appliances.</p>
+  <div class="tbl"><table>
+    <tr><th>Appliance</th><th>Typical running watts</th><th>Typical starting watts</th></tr>
+    <tr><td>Refrigerator</td><td>100 to 200 W</td><td>600 to 1,200 W</td></tr>
+    <tr><td>Sump pump (1/3 hp)</td><td>about 800 W</td><td>1,300 to 2,000 W</td></tr>
+    <tr><td>Furnace blower</td><td>300 to 800 W</td><td>up to 1,400 W</td></tr>
+    <tr><td>Window AC (10,000 BTU)</td><td>about 1,000 W</td><td>about 2,000 W+</td></tr>
+    <tr><td>Well pump (1/2 hp)</td><td>about 1,000 W</td><td>2,000 to 3,000 W</td></tr>
+    <tr><td>Microwave</td><td>1,000 to 1,500 W</td><td>same</td></tr>
+    <tr><td>LED lights, phones, router</td><td>under 200 W total</td><td>same</td></tr>
+  </table></div>
+  <p>Use the <a href="/gear/best-portable-power-stations/">battery power station comparison</a> if your needs are small: no fuel, no fumes, and safe indoors. You can also pair one with <a href="/gear/best-solar-panels-for-power-stations/">solar panels</a>.</p>
+
+  <h2 id="connect">Connecting to the house: cords, transfer switch or interlock</h2>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>How it works</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>Heavy-duty extension cords</td><td>Run cords from outside to appliances</td><td>No installation, cheapest</td><td>Cords through windows or doors, limited circuits, trip hazards</td></tr>
+    <tr><td>Manual transfer switch <span class="badge essential">Safest</span></td><td>Separate subpanel powers selected circuits and isolates them from the grid</td><td>Powers hardwired items, prevents backfeed, easy to use</td><td>Installed cost, only selected circuits</td></tr>
+    <tr><td>Interlock kit</td><td>Mechanical slide on the main panel blocks the main and generator breakers from both being on</td><td>Lower cost, powers any circuit within your generator's capacity</td><td>You must manage load, needs a compatible panel and a licensed electrician</td></tr>
+  </table></div>
+  <div class="box warn"><p><strong>Hire a licensed electrician.</strong> Inlet boxes, interlocks and transfer switches must be installed and permitted correctly. Never make your own "suicide cord" with two male plugs.</p></div>
+
+  <h2 id="fuel">Fuel: storage, stabilizer and rotation</h2>
+  <ul>
+    <li>Store gasoline in approved containers outdoors, in a detached shed or well-ventilated area, away from ignition sources.</li>
+    <li>Add <strong>fuel stabilizer</strong> to fresh gasoline when storing it for more than a month, and follow the label for dose.</li>
+    <li>Rotate fuel: use older fuel in the car and refill with fresh fuel.</li>
+    <li>Propane and dual-fuel generators can store fuel longer. Never store propane cylinders indoors.</li>
+    <li>Do not store more fuel than local rules allow.</li>
+    <li>Run the generator for 15 to 20 minutes a month and check oil and fuel so it starts when you need it.</li>
+  </ul>
+
+  <h2 id="steps">Using it during an outage</h2>
+  <ol class="steps">
+    <li><strong>Place it outdoors,</strong> 20 ft from the house, on a flat, dry surface.</li>
+    <li><strong>Check oil and fuel</strong> before starting, and make sure nothing is plugged in.</li>
+    <li><strong>Start it,</strong> let it run for a minute, then connect loads one at a time.</li>
+    <li><strong>Run only what you need.</strong> Prioritize fridge, freezer, heat or cooling for one room, lights and phone charging.</li>
+    <li><strong>Refuel safely:</strong> shut off, let it cool, fill outdoors.</li>
+    <li><strong>Check your CO alarm</strong> and never leave it running while asleep without a working alarm.</li>
+  </ol>
+  <p>Neighbors can share one generator, but keep the 20 ft rule for everyone's windows. See also the <a href="/guides/home-blackout-guide/">home blackout guide</a> and <a href="/guides/winter-storm-power-outage/">winter storm outage guide</a>.</p>
+  <div class="box"><p><strong>Keep going:</strong> Happening right now? Open the <a href="/playbooks/power-outage/">Power Outage playbook</a>. Print the <a href="/checklists/">emergency checklists</a>, size your water and food with the <a href="/calculator/">calculator</a>, set up your <a href="/guides/family-emergency-plan/">family emergency plan</a> and browse our <a href="/gear/">recommended gear and buying comparisons</a>.</p></div>
+</Guide>

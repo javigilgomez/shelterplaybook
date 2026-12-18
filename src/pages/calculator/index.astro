@@ -1,0 +1,44 @@
+---
+import { fileDates, fmtDate } from '../../data/dates';
+const d = fileDates('src/pages/calculator/index.astro', 'public/calc.js');
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import ProductCards from '../../components/ProductCards.astro';
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Emergency Water & Food Calculator', url: SITE.url + '/calculator/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Calculate emergency water and food for your household in gallons, liters, pounds and kilograms.' }];
+---
+<Base modified={d.modified} title="Emergency Water & Food Calculator (Gallons, Liters, lbs, kg)" description="Free emergency water and food calculator: enter people, pets, days and climate to get gallons and liters of water, calories, pounds and kilos of food, plus a printable checklist." og="/og/calculator.png" schema={schema} crumbs={[{ name: 'Calculator', href: '/calculator/' }]}>
+  <div class="wrap" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px">Free tool · Updated <time datetime={d.modified}>{fmtDate(d.modified)}</time></p>
+    <h1>Emergency Water &amp; Food Calculator</h1>
+    <p class="lede" style="max-width:64ch">How much water and food does your household need for an emergency? Adjust the inputs; results update instantly in US and metric units. Hit print for a checklist to take shopping.</p>
+    <p class="no-print"><a class="btn ghost3" href="/power-calculator/">Planning backup power? Try the blackout power calculator →</a></p>
+    <div class="calc">
+      <form class="panel no-print" id="calc" onsubmit="return false">
+        <div class="field"><label for="adults">Adults &amp; teens</label><input id="adults" type="number" min="0" max="30" value="2" /></div>
+        <div class="field"><label for="kids">Children (under 12)</label><input id="kids" type="number" min="0" max="30" value="1" /></div>
+        <div class="field"><label for="days">Days to cover</label><select id="days"><option value="3">3 days (72-hour kit)</option><option value="7">7 days</option><option value="14" selected>14 days (recommended home supply)</option><option value="30">30 days</option></select></div>
+        <div class="field"><label for="small">Cats &amp; small dogs</label><input id="small" type="number" min="0" max="20" value="0" /><small>Under ~25 lb / 11 kg</small></div>
+        <div class="field"><label for="large">Medium &amp; large dogs</label><input id="large" type="number" min="0" max="20" value="0" /></div>
+        <div class="field"><label for="climate">Climate / season</label><select id="climate"><option value="normal">Temperate</option><option value="hot">Hot (above 80 °F / 27 °C)</option><option value="cold">Cold (below 32 °F / 0 °C)</option></select><small>Heat roughly doubles drinking needs. Cold raises calorie needs.</small></div>
+      </form>
+      <section class="panel" aria-live="polite">
+        <h2 style="margin-top:0">Your household needs</h2>
+        <div class="stats">
+          <div class="stat"><span class="n" id="wGal">0</span><span class="u">US gallons of water</span><br /><span class="u" id="wL"></span></div>
+          <div class="stat"><span class="n" id="kcal">0</span><span class="u">calories of food</span><br /><span class="u" id="fW"></span></div>
+        </div>
+        <p id="summary" style="font-weight:600"></p>
+        <h3>Shopping &amp; storage checklist</h3>
+        <ul class="check" id="list"></ul>
+        <p style="font-size:.85rem;color:var(--muted)">Assumptions: 1 gal / 3.8 L per person per day (drinking plus basic hygiene), 0.75 gal for children, ×2 in hot weather. Food: 2,000 kcal per adult, 1,400 per child, +15% in cold weather, about 1.25 lb / 0.57 kg of mixed shelf-stable food per 2,000 kcal. Pet figures are averages; check with your vet. Estimates only.</p>
+        <p class="no-print"><button class="btn" type="button" onclick="window.print()">Print checklist</button></p>
+      </section>
+    </div>
+    <ProductCards ids={['aquatainer', 'waterbrick', 'sawyer-squeeze', 'mh-3day', 'datrex-3600', 'can-opener']} kicker="Stock up" title="Containers and food that match your numbers" intro="Store water in several containers rather than one big tank, and back it up with a filter. Long shelf-life food fills the gaps in your everyday pantry." />
+    <div class="prose article" style="margin-top:30px">
+      <h2>How to use these numbers</h2>
+      <p>Cover <strong>3 days</strong> first with water you can grab and go, then build to <strong>14 days</strong> at home. Store water in several containers rather than one big tank so a leak or contamination does not wipe out your supply. Read the <a href="/guides/emergency-water-storage/">water storage guide</a> for containers, rotation and treatment, the <a href="/guides/emergency-food-pantry/">14-day pantry guide</a> for what food to buy and how to rotate it, and the <a href="/guides/72-hour-emergency-kit/">72-hour kit checklist</a> for what goes with it.</p>
+    </div>
+  </div>
+  <script is:inline src="/calc.js" defer></script>
+</Base>

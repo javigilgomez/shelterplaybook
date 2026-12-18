@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE, GUIDES } from '../../../data/site';
+import { PLAYBOOKS, PB_ICONS } from '../../../data/playbooks';
+import { productUrl } from '../../../data/products';
+import { COMPARISONS, cmpProduct, CMP_BASELINE, CMP_UPDATED } from '../../../data/comparisons';
+import { fileDates, fmtDate } from '../../../data/dates';
+import KitPhotos from '../../../components/KitPhotos.astro';
+export function getStaticPaths() { return COMPARISONS.map((c) => ({ params: { slug: c.slug } })); }
+const c = COMPARISONS.find((x) => x.slug === Astro.params.slug)!;
+const d0 = fileDates('src/data/comparisons.ts');
+const d = { published: d0.published, modified: CMP_UPDATED[c.slug] ?? CMP_BASELINE };
+const url = SITE.url + c.href;
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const items = c.picks.map((p) => ({ ...p, prod: cmpProduct(p.id) }));
+const bcls = (b: string) => 'cbadge b-' + b.toLowerCase().replace(/[^a-z]+/g, '-');
+const schema: Record<string, unknown>[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.desc, image: SITE.url + c.og, datePublished: d.published, dateModified: d.modified, mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png' } } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.prod.name, url: url + '#pick-' + p.id })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
+];
+const rel = c.guides.map((h) => GUIDES.find((g) => g.href === h)!).filter(Boolean);
+const pbs = c.playbooks.map((s) => PLAYBOOKS.find((p) => p.slug === s)!).filter(Boolean);
+const others = COMPARISONS.filter((x) => x.slug !== c.slug);
+---
+<Base title={c.title} description={c.desc} og={c.og} type="article" schema={schema} published={d.published} modified={d.modified} crumbs={[{ name: 'Gear', href: '/gear/' }, { name: c.short, href: c.href }]}>
+  <div class="wrap cmp-wrap">
+    <header class="cmp-head">
+      <p class="kicker">{c.kicker} · Buying comparison · Updated <time datetime={d.modified}>{fmtDate(d.modified)}</time></p>
+      <h1>{c.h1}</h1>
+      {c.intro.map((t) => <p class="lede" set:html={t} />)}
+      <p class="aff-note">Affiliate disclosure: product links go to Amazon.com and we may earn from qualifying purchases, at no extra cost to you. We never show prices because they change daily. <a href="/disclosure/">How we choose →</a></p>
+    </header>
+    <section class="toppicks" aria-labelledby="top-h">
+      <h2 id="top-h">Our Top Picks</h2>
+      <ol class="tp-list">{items.map((p) => <li><span class={bcls(p.badge)}>{p.badge}</span><a class="tp-name" href={'#pick-' + p.id}>{p.prod.name}</a><span class="tp-why">{p.bestFor}</span>{productUrl(p.prod) ? <a class="tp-btn" href={productUrl(p.prod)} rel="sponsored noopener noreferrer" target="_blank">Check price on Amazon →</a> : <span class="pc-local">Any pharmacy or grocery store</span>}</li>)}</ol>
+    </section>
+    <section class="cmp-table" aria-labelledby="cmp-h">
+      <h2 id="cmp-h">Side-by-side comparison</h2>
+      <div class="tbl"><table><thead><tr><th scope="col">Product</th>{c.cols.map((h) => <th scope="col">{h}</th>)}<th scope="col">Amazon</th></tr></thead>
+        <tbody>{items.map((p) => <tr><th scope="row"><span class={bcls(p.badge)}>{p.badge}</span><a href={'#pick-' + p.id}>{p.prod.name}</a></th>{p.specs.map((s) => <td>{s}</td>)}<td>{productUrl(p.prod) ? <a class="tbl-btn" href={productUrl(p.prod)} rel="sponsored noopener noreferrer" target="_blank">Check price on Amazon →</a> : <span class="pc-local">Any pharmacy or grocery store</span>}</td></tr>)}</tbody></table></div>
+      <p class="tbl-hint">Swipe the table sideways on mobile. Specs from maker listings; confirm current details on Amazon.</p>
+    </section>
+    <section class="cmp-picks" aria-labelledby="picks-h">
+      <h2 id="picks-h">Detailed breakdowns</h2>
+      {items.map((p, i) => <article class="cpick" id={'pick-' + p.id}>
+        <div class="cp-top"><span class="cp-n">{i + 1}</span><span class={bcls(p.badge)}>{p.badge}</span><span class="pspec">{p.prod.spec}</span></div>
+        <h3>{p.prod.name}</h3>
+        <p class="cp-verdict">{p.verdict}</p>
+        {p.prod.note && <p class="pc-note">{p.prod.note}</p>}
+        <div class="cp-pc"><div class="cp-pros"><p class="cp-l">Pros</p><ul>{p.pros.map((x) => <li>{x}</li>)}</ul></div><div class="cp-cons"><p class="cp-l">Cons</p><ul>{p.cons.map((x) => <li>{x}</li>)}</ul></div></div>
+        <p class="cp-best"><b>Best for:</b> {p.bestFor}</p>
+        {productUrl(p.prod) ? <a class="pc-btn cp-btn" href={productUrl(p.prod)} rel="sponsored noopener noreferrer" target="_blank">Check price on Amazon →</a> : <span class="pc-local">Any pharmacy or grocery store</span>}
+      </article>)}
+    </section>
+    {c.table && <section class="cmp-size"><h2>{c.table.caption}</h2><div class="tbl"><table><thead><tr>{c.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{c.table.rows.map((r) => <tr>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody></table></div>{c.table.note && <p class="pb-note" set:html={c.table.note} />}</section>}
+    {c.sections && <section class="prose cmp-guide">{c.sections.map((x) => <><h2>{x.h}</h2><Fragment set:html={x.html} /></>)}</section>}
+    <section class="cmp-how" aria-labelledby="how-h"><h2 id="how-h">How to choose</h2><div class="how-grid">{c.criteria.map((k, i) => <div class="how-c"><p class="how-n">{i + 1}</p><h3>{k.h}</h3><p set:html={k.p} /></div>)}</div></section>
+    {c.safety && <div class="box cmp-safe"><p set:html={c.safety} /></div>}
+    <KitPhotos />
+    <section class="prose faq"><h2 id="faq">FAQ</h2>{c.faq.map((f) => <details><summary>{f.q}</summary><p set:html={f.a} /></details>)}</section>
+    <p class="aff-note">We may earn a commission from qualifying Amazon purchases. This never changes which products we recommend. Read our <a href="/disclosure/">affiliate &amp; editorial disclosure</a>.</p>
+    <section class="related no-print">
+      <p class="kicker">Keep going</p><h2 style="margin-top:.2em">Related guides</h2>
+      <div class="gcards">{rel.map((g) => <a class="gcard" href={g.href}><span class="gimg"><img src={g.img} alt="" width="1200" height="675" loading="lazy" /><span class="catpill">{g.cat}</span></span><span class="gbody"><span class="card-t">{g.title}</span><span class="gmeta">{g.read} read →</span></span></a>)}</div>
+      <p class="kicker" style="margin-top:30px">Happening right now?</p><nav class="qpills light" aria-label="Related playbooks">{pbs.map((o) => <a href={o.href}><span set:html={PB_ICONS[o.icon]} />{o.short}</a>)}</nav>
+      <p class="kicker" style="margin-top:30px">More buying comparisons</p><ul class="cmp-more">{others.map((o) => <li><a href={o.href}>{o.short} →</a></li>)}</ul>
+      <p style="margin-top:22px"><a class="btn ghost3" href="/gear/">← All recommended gear</a> <a class="btn ghost3" href="/checklists/">Printable checklists</a></p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,81 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'How much food do I need for a 14-day emergency supply?', a: 'Plan about 2,000 calories per adult per day and 1,200–1,600 for children, so roughly 28,000 kcal per adult for two weeks. In normal canned and dry groceries that is about 15–20 lb / 7–9 kg of food per adult.' },
+  { q: 'Is food safe after the best-by date?', a: 'Best-by dates are about quality, not safety. Canned food in good condition is usually safe well past the date, though taste and nutrients slowly decline. Discard any can that is bulging, leaking, deeply dented on a seam, rusted through or spurts when opened.' },
+  { q: 'Do I need freeze-dried survival food?', a: 'No. Normal groceries you already eat, rotated through your kitchen, are cheaper and easier to live with. Freeze-dried meals are useful for very long storage or go-bags because they are light, but they need hot water and cost much more per calorie.' },
+  { q: 'Where should I store an emergency pantry?', a: 'Somewhere cool, dry and dark: ideally below 70 °F / 21 °C. Avoid attics, garages, sheds and spots near the stove or water heater. Heat is the main enemy of shelf life.' },
+];
+---
+<Guide title="14-Day Emergency Food Supply: No-Cook Pantry List & Shelf Life" h1="14-Day Emergency Pantry: No-Cook Meals, Shelf Life & Rotation" description="Build a two-week emergency food supply from normal groceries: how much to buy, a no-cook menu, shelf-life table, storage tips and a rotation system that wastes nothing." og="/og/guides-emergency-food-pantry.png" read="9 min" faq={faq}>
+  <p>Build your emergency food supply from what you already eat, and make most of it <strong>no-cook</strong>. <a href="https://www.ready.gov/food">Ready.gov</a> warns outages can last several days; we aim for two weeks, which covers most storms, blackouts, illness at home and supply disruptions, fits in a closet and comes from the grocery store you already use.</p>
+  <div class="box"><p><strong>Target per adult for 14 days:</strong> about 28,000 kcal, roughly 15–20 lb / 7–9 kg of canned and dry food, plus 14 gal / 53 L of water (see the <a href="/guides/emergency-water-storage/">water guide</a>). Get your household numbers with the <a href="/calculator/">calculator</a>.</p></div>
+
+  <h2 id="what">What to stock: the 5 building blocks</h2>
+  <div class="tbl"><table>
+    <tr><th>Block</th><th>Good choices</th><th>Per adult, 14 days (approx.)</th></tr>
+    <tr><td>Protein <span class="badge essential">Essential</span></td><td>Canned tuna, salmon, chicken, beans, chili; peanut butter; nuts</td><td>14 cans + 1 large jar peanut butter</td></tr>
+    <tr><td>Carbs</td><td>Crackers, oats, granola, ready-to-eat cereal, rice cakes, tortillas (short life), pasta and rice if you can cook</td><td>4–5 lb / 2 kg</td></tr>
+    <tr><td>Fruit &amp; veg</td><td>Canned fruit in juice, applesauce, canned veg, dried fruit, vegetable soups</td><td>14–20 cans or pouches</td></tr>
+    <tr><td>Fats &amp; energy</td><td>Nuts, trail mix, olive oil, chocolate, energy bars</td><td>2–3 lb / 1–1.5 kg</td></tr>
+    <tr><td>Drinks &amp; extras</td><td>Shelf-stable (UHT) milk or powdered milk, coffee/tea, electrolyte packets, salt, sugar, honey, multivitamins</td><td>As you normally use</td></tr>
+  </table></div>
+
+  <h2 id="no-cook">No-cook meal ideas</h2>
+  <ul>
+    <li><strong>Breakfast:</strong> granola or cereal with UHT milk; oats soaked overnight in milk; peanut butter on crackers with dried fruit.</li>
+    <li><strong>Lunch:</strong> tuna or chicken salad (pouch + mayo packets) on crackers; bean salad (canned beans, corn, oil, salt); canned soup eaten cold or warmed in the sun.</li>
+    <li><strong>Dinner:</strong> canned chili or ravioli; tortillas with canned chicken and salsa; salmon with canned potatoes and green beans.</li>
+    <li><strong>Snacks:</strong> trail mix, applesauce pouches, energy bars, chocolate. Morale food matters, especially for kids.</li>
+  </ul>
+  <div class="box warn"><p><strong>Cooking in an emergency:</strong> camp stoves, grills and propane heaters only outdoors, away from windows. Indoors, use only appliances designed for it, or eat no-cook. Carbon monoxide is invisible and deadly (<a href="https://www.cdc.gov/carbon-monoxide/about/index.html">CDC carbon monoxide guidance</a>).</p></div>
+
+  <h2 id="shelf-life">Shelf life at a glance</h2>
+  <p>Approximate best-quality periods for unopened products stored cool and dry. Always check the label.</p>
+  <div class="tbl"><table>
+    <tr><th>Food</th><th>Best quality</th><th>Notes</th></tr>
+    <tr><td>Low-acid canned goods (meat, fish, beans, veg, soup) <span class="badge long">Long Shelf Life</span></td><td>2–5 years</td><td>Safe longer if the can is intact</td></tr>
+    <tr><td>High-acid canned goods (tomatoes, fruit, pickles)</td><td>12–18 months</td><td>Acid slowly attacks the can</td></tr>
+    <tr><td>White rice, dry pasta <span class="badge long">Long Shelf Life</span></td><td>2 years+</td><td>Much longer in sealed buckets or Mylar with oxygen absorbers</td></tr>
+    <tr><td>Rolled oats</td><td>1–2 years</td><td>Keep sealed against pests</td></tr>
+    <tr><td>Dried beans and lentils</td><td>1–2 years</td><td>Older beans stay safe but cook much slower</td></tr>
+    <tr><td>Peanut butter</td><td>6–12 months</td><td>Natural styles go rancid sooner</td></tr>
+    <tr><td>Crackers, cereal, granola</td><td>6–12 months</td><td>Rotate fastest</td></tr>
+    <tr><td>UHT / shelf-stable milk</td><td>6–9 months</td><td>Check date</td></tr>
+    <tr><td>Honey, salt, sugar <span class="badge long">Long Shelf Life</span></td><td>Indefinite</td><td>Keep dry</td></tr>
+    <tr><td>Freeze-dried pouch meals <span class="badge long">Long Shelf Life</span></td><td>Per label (often 10–25+ years)</td><td>Need hot water</td></tr>
+  </table></div>
+  <p>Discard any can that is <strong>bulging, leaking, deeply dented on a seam or rusted through</strong>, or that spurts or smells off when opened.</p>
+
+  <h2 id="storage">Storage that makes food last</h2>
+  <ul>
+    <li><strong>Cool:</strong> every 10–15 °F / 5–8 °C of extra heat roughly halves quality life. Below 70 °F / 21 °C is ideal.</li>
+    <li><strong>Dry and dark:</strong> off concrete floors, away from pipes, windows and appliances.</li>
+    <li><strong>Pest-proof:</strong> move bags of rice, oats and flour into airtight food-grade buckets or jars.</li>
+    <li><strong>Spread out:</strong> a few days' worth in the car and at work if you commute far.</li>
+  </ul>
+
+  <h2 id="rotation">Rotation without the headache</h2>
+  <ol>
+    <li><strong>Buy one, add one:</strong> each shopping trip, buy one extra of a staple you already use. In a month you are at two weeks.</li>
+    <li><strong>First in, first out:</strong> new items go at the back, cook from the front.</li>
+    <li><strong>Mark it:</strong> write the purchase month on lids with a marker.</li>
+    <li><strong>Twice a year:</strong> pull what expires in the next 6 months into regular meals, then restock. Same day you rotate water.</li>
+  </ol>
+
+  <h2 id="checklist">14-day pantry checklist</h2>
+  <ul class="check">
+    <li>Protein: 14+ cans or pouches per adult, peanut butter, nuts</li>
+    <li>Carbs: crackers, cereal, oats, rice cakes</li>
+    <li>Fruit and vegetables: 14–20 cans or pouches per adult</li>
+    <li>Shelf-stable milk, coffee/tea, electrolyte packets</li>
+    <li>Comfort food and treats</li>
+    <li>Baby food or formula, special diets, allergy-safe items</li>
+    <li>Pet food for 14 days</li>
+    <li>Manual can opener (plus a spare), utensils, paper plates</li>
+    <li>Camp stove and fuel for outdoor use, lighter and matches</li>
+    <li>Cooler and ice packs for blackout leftovers</li>
+    <li>Trash bags and wet wipes (dishwater may be scarce)</li>
+  </ul>
+  <p>Next: make sure the lights stay on with the <a href="/guides/portable-power-stations/">power station sizing guide</a> and read the <a href="/guides/home-blackout-guide/">blackout guide</a> for fridge and freezer food safety.</p>
+</Guide>

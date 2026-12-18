@@ -1,0 +1,62 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'Where do I store emergency water in a small apartment?', a: 'Use flat, stackable containers in a closet floor, under the bed or behind the couch. A 14-day supply for one person is about 14 gal / 53 L, which fits in four 3.5-gal stackable containers, a footprint smaller than a carry-on bag.' },
+  { q: 'Can I use a generator on my apartment balcony?', a: 'No. Fuel generators produce carbon monoxide that can enter your unit and neighbors\' units, and most leases and fire codes ban them on balconies. Use a battery power station indoors instead.' },
+  { q: 'Is a portable power station safe to use indoors?', a: 'Yes. Battery power stations produce no fumes, so they are indoor-safe. Prefer LiFePO4 chemistry, keep them off carpets and away from heat, and use the manufacturer\'s charger.' },
+  { q: 'Does my landlord\'s insurance cover my belongings?', a: 'Generally no. The landlord\'s policy covers the building. Renters insurance covers your belongings and liability, and often temporary housing if your unit becomes unlivable. It is usually inexpensive. Check whether floods need separate coverage.' },
+];
+---
+<Guide title="Apartment Emergency Kit: Small-Space Prepping for Renters" h1="Apartment & Renter Emergency Preparedness: Small-Space Kit, Power & Insurance" description="How to prepare for emergencies in an apartment: a closet-sized kit, stackable water, indoor-safe battery power instead of generators, high-rise outages, balconies and renters insurance." og="/og/guides-apartment-emergency-kit.png" read="8 min" faq={faq}>
+  <p>Most preparedness advice assumes a garage, a basement and a yard. Renters get none of those, plus a lease, shared walls and sometimes ten flights of stairs. The good news: a solid two-week setup fits in one closet, and the biggest apartment risks are easy to plan around.</p>
+  <div class="box warn"><p><strong>No fuel-burning equipment indoors or on balconies.</strong> Generators, propane heaters and grills produce carbon monoxide that drifts into your unit and your neighbors'. In an apartment, backup power means batteries.</p></div>
+
+  <h2 id="closet">The one-closet kit</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Space</th><th>Where it goes</th></tr>
+    <tr><td>Water, 14 days for 1 person (14 gal / 53 L) <span class="badge essential">Essential</span></td><td>4 stackable 3.5-gal containers</td><td>Closet floor, under bed</td></tr>
+    <tr><td>14-day pantry</td><td>2 lidded bins</td><td>Kitchen shelf or closet shelf</td></tr>
+    <tr><td>Go-bag per person</td><td>1 backpack each</td><td>By the door or front closet</td></tr>
+    <tr><td>Battery power station <span class="badge apt">Apartment-Friendly</span></td><td>Size of a lunchbox to a small cooler</td><td>Charged, on a shelf</td></tr>
+    <tr><td>Lights, radio, first aid, tools</td><td>1 bin</td><td>Top shelf</td></tr>
+  </table></div>
+  <p>Water is heavy (8.3 lb per gallon / 1 kg per liter) but spread across a closet floor it is well within normal floor loads. Use food-grade containers and rotate them yearly (<a href="/guides/emergency-water-storage/">water storage guide</a>). Build the pantry from food you already eat (<a href="/guides/emergency-food-pantry/">pantry guide</a>).</p>
+
+  <h2 id="checklist">Apartment kit checklist</h2>
+  <ul class="check">
+    <li>Water for 14 days in stackable food-grade containers, plus a filter or tablets</li>
+    <li>14 days of no-cook food and a manual can opener</li>
+    <li>Headlamp per person and one LED lantern per room</li>
+    <li>LiFePO4 power station and power banks, charged</li>
+    <li>Battery or hand-crank radio</li>
+    <li>First aid kit and 2 weeks of medications</li>
+    <li>Battery CO alarm and a working smoke alarm (tell your landlord if one is missing)</li>
+    <li>Small fire extinguisher (ABC) by the kitchen exit</li>
+    <li>Toilet backup: heavy trash bags, a bucket and kitty litter</li>
+    <li>Go-bag per person with copies of IDs, lease and insurance</li>
+    <li>Sturdy shoes and a whistle by the bed</li>
+  </ul>
+
+  <h2 id="power">Indoor-safe backup power</h2>
+  <p>A battery power station is the apartment generator: silent, fume-free and allowed in any lease. For most renters, 300–1,000 Wh covers phones, a router, lights and a fan for a few days. Add a CPAP or a mini fridge and look at 1,000–2,000 Wh. Prefer LiFePO4 chemistry for safety and long life, and a pure sine wave inverter. If you have a sunny balcony or window, a folding solar panel can recharge it. Full sizing math: <a href="/guides/portable-power-stations/">power station guide</a>.</p>
+
+  <h2 id="high-rise">High-rise and building issues</h2>
+  <ul>
+    <li><strong>Elevators stop.</strong> Plan for the stairs, especially for older family members, strollers and wheelchairs. Tell building management about anyone who needs help evacuating.</li>
+    <li><strong>Water pressure can fail</strong> above the first few floors when building pumps lose power. Fill the bathtub for flushing as soon as an outage starts.</li>
+    <li><strong>Know two ways out</strong>: both stairwells, and where they exit. Never use elevators in a fire.</li>
+    <li><strong>Fire escapes and balconies</strong> must stay clear. Don't store bins, bikes or plants where they block an exit.</li>
+    <li><strong>Talk to neighbors.</strong> Swap numbers with the units around you. In an outage, a floor that shares a power station and checks on each other does far better.</li>
+  </ul>
+
+  <h2 id="insurance">Renters insurance and documents</h2>
+  <ul>
+    <li>Your landlord's insurance covers the building, not your belongings or your liability.</li>
+    <li>Renters insurance typically covers belongings, liability and additional living expenses if your unit becomes unlivable. Flood and earthquake usually need separate coverage.</li>
+    <li>Make a quick video inventory of every room and closet, and save it to the cloud with your policy, lease and IDs.</li>
+    <li>Keep the landlord's and building's emergency numbers in your phone and on paper (the <a href="/guides/family-emergency-plan/">family plan builder</a> prints them on a card).</li>
+  </ul>
+
+  <h2 id="lease">Lease-friendly prep</h2>
+  <p>Everything in this guide is removable: no drilling, no fuel storage, no modifications. Check your lease before storing propane cylinders (many prohibit them), and ask your landlord where the building's water shut-off and breaker panel are. For outage days, follow the <a href="/guides/home-blackout-guide/">blackout playbook</a>.</p>
+</Guide>

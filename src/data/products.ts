@@ -1,0 +1,135 @@
+import { amazonUrl } from './site';
+export type GearCat = 'water' | 'power' | 'comms' | 'food' | 'weather' | 'car' | 'firstaid';
+export type Badge = 'Essential' | 'Best Value' | 'Apartment-Friendly';
+export interface Product { id: string; name: string; cat: GearCat; why: string; spec: string; badge?: Badge; asin?: string; amazonQuery?: string; local?: boolean; note?: string; }
+export const GEAR_CATS: { id: GearCat; label: string; title: string; intro: string; guide: string; guideLabel: string }[] = [
+  { id: 'water', label: 'Water', title: 'Water storage & filtration', intro: 'Store 1 gal / 3.8 L per person per day, then add a filter or tablets as backup treatment.', guide: '/guides/emergency-water-storage/', guideLabel: 'Water storage guide' },
+  { id: 'power', label: 'Power & Light', title: 'Backup power & lighting', intro: 'LiFePO4 power stations, power banks and hands-free light. Batteries, not fuel, for indoor use.', guide: '/guides/portable-power-stations/', guideLabel: 'Power station sizing guide' },
+  { id: 'comms', label: 'Comms', title: 'Weather radios & comms', intro: 'NOAA weather alerts and AM/FM news when cell networks fail, plus license-free walkie-talkies.', guide: '/guides/emergency-radios-comms/', guideLabel: 'Radios & comms guide' },
+  { id: 'food', label: 'Food & Cooking', title: 'Emergency food & off-grid cooking', intro: 'Long shelf-life backups for your everyday pantry, and a stove for outdoor cooking only.', guide: '/guides/emergency-food-pantry/', guideLabel: '14-day pantry guide' },
+  { id: 'weather', label: 'Heat & Weather', title: 'Heat, cold & weather', intro: 'Stay warm and safe in winter outages and cool in summer ones. A CO alarm comes before any heater.', guide: '/guides/winter-storm-power-outage/', guideLabel: 'Winter storm guide' },
+  { id: 'car', label: 'Car & Roadside', title: 'Car emergency kit & roadside gear', intro: 'Jump starters, tire inflators, triangles, escape tools and winter recovery gear for the trunk.', guide: '/guides/car-emergency-kit/', guideLabel: 'Car emergency kit guide' },
+  { id: 'firstaid', label: 'First Aid & Home', title: 'First aid, go-bag, documents & pets', intro: 'The kit you grab on the way out: first aid, a pack, waterproof documents and pet basics.', guide: '/guides/72-hour-emergency-kit/', guideLabel: '72-hour kit guide' },
+];
+// Every asin below was verified against a live amazon.com product page in search results (Dec 12, 2026).
+// Items without a cleanly verifiable listing use amazonQuery (a plain amazon.com search) instead. Never add an unverified ASIN.
+// Dec 17, 2026 (wave 5): last search links removed: lantern -> LUXPRO B0DRDRLY92, ER310 slot -> Kaito KA500 B003A21DQA, WR120B (no offer) -> WR400 B071HFV836, unverifiable WaterBrick -> Scepter 5 gal B0D74164PZ; all titles checked on live amazon.com/dp with tag.
+// Dec 17, 2026 (wave 2): most search links replaced by verified /dp/ ASINs (titles checked on the live amazon.com page); generic staples (ORS, cooling towels, thermometers, pet bowls...) are local: true and get NO affiliate link.
+export const PRODUCTS: Product[] = [
+  // Water
+  { id: 'sawyer-squeeze', name: 'Sawyer Squeeze Water Filtration System (SP129)', cat: 'water', why: 'The go-to backup filter: fast, light and easy to backflush clean.', spec: '0.1-micron filter · 2 × 32 oz pouches', badge: 'Essential', asin: 'B00B1OSU4W' },
+  { id: 'sawyer-mini', name: 'Sawyer MINI Water Filter (SP128)', cat: 'water', why: 'Pocket-size version of the Squeeze for every go-bag.', spec: '0.1-micron filter · 2 oz', badge: 'Best Value', asin: 'B0DVH55V81' },
+  { id: 'lifestraw', name: 'LifeStraw Personal Water Filter', cat: 'water', why: 'No parts to lose: sip straight from a container in a pinch.', spec: 'Up to 4,000 L / 1,000 gal (maker rating)', asin: 'B006QF3TW4' },
+  { id: 'aquatainer', name: 'Reliance Aqua-Tainer 7-Gallon Water Container', cat: 'water', why: 'Rigid, stackable home water storage with a spigot.', spec: '7 gal / 26 L · food-grade HDPE', badge: 'Essential', asin: 'B001QC31G6' },
+  { id: 'waterbrick', name: 'Scepter Flow Control 5 Gal Water Jug with Spigot', cat: 'water', why: 'Leak-proof 5-gallon jug with a spigot that fits a closet floor, pantry shelf or car trunk.', spec: '5 gal / 18.8 L · spigot · leak-proof', badge: 'Apartment-Friendly', asin: 'B0D74164PZ' },
+  { id: 'aquatabs', name: 'Aquatabs Water Purification Tablets (60)', cat: 'water', why: 'Tiny, cheap and lasts years in a kit.', spec: '60 tablets · chlorine (NaDCC)', badge: 'Best Value', asin: 'B005E7W0RU' },
+  { id: 'potable-aqua', name: 'Potable Aqua Tablets with PA Plus', cat: 'water', why: 'Iodine tablets plus taste neutralizer for questionable water.', spec: '2 × 50-count bottles', asin: 'B0009I3T3S' },
+  // Power & light
+  { id: 'jackery-300', name: 'Jackery Explorer 240 v2 Portable Power Station (256 Wh)', cat: 'power', why: 'Runs a router, phones and lamps through a typical outage.', spec: '256 Wh · 300 W · LiFePO4', badge: 'Apartment-Friendly', asin: 'B082TMBYR6' },
+  { id: 'river-2', name: 'EcoFlow RIVER 2 Portable Power Station', cat: 'power', why: 'Compact LiFePO4 station that recharges in about an hour.', spec: '256 Wh · 300 W · LiFePO4', badge: 'Best Value', asin: 'B0HV2WWHZZ' },
+  { id: 'jackery-1000', name: 'Jackery Explorer 1000 v2 Power Station', cat: 'power', why: 'Enough for a fridge in cycles, CPAP and devices for a day or more.', spec: '1,070 Wh · 1,500 W · LiFePO4', asin: 'B0D7PPG25F' },
+  { id: 'delta-2', name: 'EcoFlow DELTA 2 Portable Power Station', cat: 'power', why: 'Whole-room backup with lots of outlets; expandable.', spec: '1,024 Wh · 1,800 W · LiFePO4', asin: 'B0B9XB57XM' },
+  { id: 'anker-737', name: 'Anker Zolo Power Bank (24,000 mAh, 140 W)', cat: 'power', why: 'Charges a laptop and phones several times over.', spec: '24,000 mAh · 140 W USB-C', asin: 'B09VPHVT2Z' },
+  { id: 'anker-10k', name: 'Anker PowerCore 10K Power Bank', cat: 'power', why: 'One per person for go-bags: about two phone charges.', spec: '10,000 mAh · pocket size', badge: 'Best Value', asin: 'B0D5CLSMFB' },
+  { id: 'bd-spot-400', name: 'Black Diamond Spot 400 Headlamp', cat: 'power', why: 'Hands-free light with red mode; runs on standard AAA.', spec: '400 lumens · 3 × AAA', badge: 'Essential', asin: 'B0H1R7G7VN' },
+  { id: 'led-lantern', name: 'LUXPRO Mini USB-C Rechargeable LED Lantern', cat: 'power', why: 'Safe room light instead of candles: one per main room, recharged from a power bank or station.', spec: 'USB-C rechargeable · 4 color modes', badge: 'Essential', asin: 'B0DRDRLY92' },
+  // Comms
+  { id: 'midland-er310', name: 'Kaito KA500 Solar/Crank AM/FM/SW NOAA Weather Alert Radio', cat: 'comms', why: 'AM/FM/shortwave plus NOAA alerts, powered by solar, crank, AA batteries or USB, with a flashlight and phone charging.', spec: 'NOAA alerts · solar / crank / AA / USB', badge: 'Essential', asin: 'B003A21DQA' },
+  { id: 'midland-wr120', name: 'Midland WR400 Deluxe NOAA Weather Alert Radio (S.A.M.E.)', cat: 'comms', why: 'Sits on the nightstand and wakes you for warnings in your county, with battery backup.', spec: 'NOAA + S.A.M.E. county alerts · battery backup', badge: 'Best Value', asin: 'B071HFV836' },
+  { id: 'frs-radios', name: 'Midland T71VP3 X-Talker FRS Walkie-Talkies (2-pack)', cat: 'comms', why: 'License-free family walkie-talkies for the neighborhood.', spec: 'FRS · 36 channels · rechargeable · pair', asin: 'B00SLHM6HY' },
+  // Food & cooking
+  { id: 'mh-3day', name: 'Mountain House 3-Day Emergency Food Supply', cat: 'food', why: 'Real meals with just hot water; very long shelf life.', spec: 'Freeze-dried · 3-day kit', badge: 'Essential', asin: 'B014ER40MS' },
+  { id: 'datrex-3600', name: 'Datrex 3600 Emergency Food Bar', cat: 'food', why: 'No-cook, compact calories for go-bags and the car.', spec: '3,600 kcal · 5-year shelf life', badge: 'Best Value', asin: 'B001CSAHW0' },
+  { id: 'gasone-stove', name: 'Gas ONE GS-3000 Portable Butane Stove', cat: 'food', why: 'Simple outdoor burner for hot meals in a long outage.', spec: '9,000 BTU · CSA · outdoor use only', asin: 'B09DS3SL7F' },
+  { id: 'butane', name: 'Gas ONE Butane Fuel Canisters (8 oz, 4-pack)', cat: 'food', why: 'Spare fuel for the stove. Store cool, away from living space.', spec: '1 canister ≈ 1–2 hours on high', asin: 'B000JORB2M' },
+  { id: 'can-opener', name: 'Swing-A-Way Manual Can Opener', cat: 'food', why: 'The most forgotten item in every pantry kit.', spec: 'Manual · no power needed', badge: 'Best Value', asin: 'B01L7Q8W8M' },
+  // Heat, weather & car
+  { id: 'kidde-co', name: 'Kidde Battery-Operated CO Alarm with Display', cat: 'weather', why: 'Works when the power is out. One per sleeping level.', spec: 'Battery powered · digital ppm display', badge: 'Essential', asin: 'B0007ZYU7C' },
+  { id: 'noco-gb40', name: 'NOCO Boost Plus GB40 Jump Starter', cat: 'car', why: 'Starts a dead battery without another car; doubles as a power bank.', spec: '1,000 A · up to 6.0 L gas / 3.0 L diesel · USB', badge: 'Essential', asin: 'B015TKUPIC' },
+  { id: 'mylar', name: 'Swiss Safe Mylar Emergency Blankets (4-pack)', cat: 'weather', why: 'Weightless warmth for the car, go-bag and first aid kit.', spec: '4 blankets · reflects body heat', badge: 'Best Value', asin: 'B01LYNWRLA' },
+  { id: 'sol-bivvy', name: 'SOL Emergency Bivvy', cat: 'weather', why: 'A reflective sleeping sack: far warmer than a flat blanket.', spec: 'Reflective · reusable · pocket size', asin: 'B000WXX0JS' },
+  { id: 'mr-heater', name: 'Mr. Heater Little Buddy Propane Heater', cat: 'weather', why: 'Rated for indoor use with low-oxygen shutoff, for one small room.', spec: '3,800 BTU · ODS · tip-over shutoff', asin: 'B07PH358Q6', note: 'Indoor-rated, not indoor-safe by default: crack a window, never sleep with it running and keep a CO alarm nearby.' },
+  { id: 'traction', name: 'Foldable Emergency Tire Traction Pads (2-pack)', cat: 'car', why: 'Wedge under a spinning drive wheel to climb out of snow, ice or mud without a tow.', spec: 'Fold flat · 2 pads · snow, ice, mud, sand', badge: 'Best Value', asin: 'B00S0CZZD2' },
+  // First aid, home & pets
+  // Car & roadside (Dec 17, 2026): every asin below was checked against its live amazon.com /dp/ page title.
+  { id: 'tire-inflator', name: 'AstroAI AIRUN H 12V Portable Tire Inflator', cat: 'car', why: 'Fixes the most common roadside problem: a slow leak or low tire.', spec: 'Plugs into the 12 V socket · auto shut-off · digital gauge', badge: 'Essential', asin: 'B07QR4Q42L' },
+  { id: 'led-flares', name: 'LED Road Flares, DOT Compliant (6-pack)', cat: 'car', why: 'Makes a stopped car visible at night without open flame.', spec: 'Battery LED · 6 flares · DOT compliant', asin: 'B07DD174ZQ' },
+  { id: 'gooloo-gp4000', name: 'GOOLOO GP4000 Jump Starter (4000 A)', cat: 'car', why: 'Big-engine headroom for trucks, SUVs and V8s, with USB outputs for phones.', spec: '4,000 A peak · 12 V · USB power bank', asin: 'B09HJH1S41' },
+  { id: 'noco-gb70', name: 'NOCO Boost GB70 Jump Starter (2000 A)', cat: 'car', why: 'Step up from the GB40 for larger gas engines and diesels.', spec: '2,000 A · 12 V lithium · UltraSafe', asin: 'B016UG6PWE' },
+  { id: 'cartman-cables', name: 'Cartman 4-Gauge 20 ft Heavy-Duty Jumper Cables', cat: 'car', why: 'No battery to keep charged: the backup that always works if another car is around.', spec: '4 gauge · 20 ft · carry bag', badge: 'Best Value', asin: 'B00F9RNIPI' },
+  { id: 'tire-gauge', name: 'AstroAI Digital Tire Pressure Gauge', cat: 'car', why: 'Cold snaps drop tire pressure; a 10-second check prevents most blowouts and flats.', spec: '0–150 PSI · backlit · ±1 PSI', badge: 'Best Value', asin: 'B01J8DLGU2' },
+  { id: 'cartman-triangles', name: 'CARTMAN DOT-Approved Warning Triangles (3-pack)', cat: 'car', why: 'Fold-out reflective triangles so traffic sees you long before it reaches you.', spec: '3 triangles · DOT approved · folding', badge: 'Essential', asin: 'B00VA1F1TS' },
+  { id: 'hi-vis-vest', name: 'XIAKE ANSI Class 2 Reflective Safety Vest', cat: 'car', why: 'Makes you visible when you step out to place triangles or check a tire at night.', spec: 'ANSI Class 2 · reflective · pockets', badge: 'Best Value', asin: 'B091B74F4L' },
+  { id: 'escape-tool', name: 'Amazon Basics Window Breaker & Seatbelt Cutter', cat: 'car', why: 'Cuts a jammed belt and breaks a side window if a crash or flood traps you.', spec: 'Hammer + belt cutter · mounting bracket', badge: 'Essential', asin: 'B073JCMTW2' },
+  { id: 'resqme', name: 'resqme Keychain Car Escape Tool', cat: 'car', why: 'Lives on the key ring, so it is always within reach of the driver.', spec: 'Spring-loaded window punch · belt cutter', asin: 'B01G6C18AG' },
+  { id: 'amerex-ext', name: 'Amerex B417T 2.5 lb ABC Fire Extinguisher', cat: 'car', why: 'Small enough for the trunk, rated for common A, B and C fires.', spec: '2.5 lb · ABC dry chemical · bracket', asin: 'B084P5PPNC' },
+  { id: 'snowpro-shovel', name: 'SnowPro Folding Car Snow Shovel', cat: 'car', why: 'Clears snow from wheels and, critically, from the tailpipe when you are stuck.', spec: 'Folding & telescoping · trunk size', badge: 'Essential', asin: 'B0CDY1RKVP' },
+  { id: 'snow-brush', name: 'AstroAI 27" Snow Brush & Ice Scraper', cat: 'car', why: 'Full visibility before you drive, and it clears the roof so snow does not slide onto the windshield.', spec: '2-in-1 detachable · 27 in', asin: 'B07V37GVY9' },
+  { id: 'tow-strap', name: 'Rhino USA Recovery Tow Strap (3 in × 20 ft)', cat: 'car', why: 'Lets a helpful truck pull you out of a ditch or snowbank with proper recovery points.', spec: '3 in × 20 ft · rated 31,518 lb', asin: 'B0BJMWM3KG' },
+  { id: 'hothands', name: 'HotHands Hand Warmers (40 pairs)', cat: 'car', why: 'Hours of air-activated heat in pockets, gloves and boots with the engine off.', spec: '40 pairs · up to 10 h each (maker rating)', badge: 'Best Value', asin: 'B0007ZF4OA' },
+  { id: 'wool-blanket', name: 'Arcturus Military Wool Blanket', cat: 'car', why: 'Wool stays warm when damp, the classic trunk blanket for winter drives.', spec: 'Wool blend · washable · full size', asin: 'B01M0GLPSB' },
+  { id: 'sol-bivvy-2p', name: 'SOL 2-Person XL Emergency Bivvy', cat: 'car', why: 'Two people share one reflective sack and each other’s body heat on a cold night.', spec: '90% heat reflective · 2-person XL', asin: 'B0091DVNNK' },
+  { id: 'datrex-water', name: 'Datrex Emergency Water Pouches (125 ml)', cat: 'car', why: 'Sealed pouches that tolerate trunk heat and freezing better than bottles.', spec: '125 ml pouches · 5-year shelf life', badge: 'Essential', asin: 'B00ANY4EXM' },
+  { id: 'sos-water', name: 'S.O.S. Emergency Drinking Water (62 packets)', cat: 'car', why: 'A bulk box to split between cars and go-bags.', spec: '62 × 4.22 oz · 5-year shelf life', asin: 'B071RR4H19' },
+  { id: 'anker-car-charger', name: 'Anker 323 52.5W USB-C Car Charger', cat: 'car', why: 'Keeps phones alive for navigation and 911 while the engine runs.', spec: 'USB-C + USB-A · 52.5 W total', badge: 'Best Value', asin: 'B0BPGSRYFH' },
+  { id: 'gerber-nxt', name: 'Gerber Suspension NXT 15-in-1 Multitool', cat: 'car', why: 'Pliers, knife and drivers for loose clamps, battery terminals and zip ties.', spec: '15 tools · pocket clip', asin: 'B000EDPT9K' },
+  { id: 'gorilla-tape', name: 'Gorilla Duct Tape (1.88 in × 10 yd)', cat: 'car', why: 'Temporary fixes for hoses, mirrors, bumpers and torn wiper blades.', spec: 'Triple layer · weather resistant', asin: 'B00N150YS4' },
+  { id: 'sun-shade', name: 'Magnelex Windshield Sun Shade', cat: 'car', why: 'Cuts cabin heat while you wait for a tow in summer sun, and protects stored kit.', spec: 'Double layer · 59 × 31 in', asin: 'B074DLQ2YM' },
+  { id: 'amk-backpacker', name: 'Adventure Medical Kits Mountain Backpacker Kit', cat: 'firstaid', why: 'Well-organized first aid kit with a care guide inside.', spec: 'Mountain Series · labeled pockets', badge: 'Essential', asin: 'B01N4LMIDK' },
+  { id: 'go-bag', name: 'Osprey Talon 33 Hiking Backpack with Hipbelt', cat: 'firstaid', why: 'A comfortable pack you can carry for an hour, one per person.', spec: '33 L · hip belt · under ~25 lb loaded', asin: 'B08LNYN7JC' },
+  { id: 'doc-pouch', name: '2-Pocket Fireproof Document Bag (15 × 11 in)', cat: 'firstaid', why: 'Copies of IDs, insurance and cash in one fire-resistant pouch you can grab in seconds.', spec: 'Fire-resistant · zip closure · 15 × 11 in · 2 pockets', badge: 'Apartment-Friendly', asin: 'B08K34LMXP' },
+  { id: 'n95', name: '3M Aura 9205+ N95 Respirators (NIOSH, 20-pack)', cat: 'firstaid', why: 'For wildfire smoke and dust after storms or earthquakes.', spec: 'NIOSH N95 · 20 masks · 2–3 per person', badge: 'Best Value', asin: 'B09FM2P1KF' },
+  { id: 'pet-bowls', name: 'Collapsible pet bowls', cat: 'firstaid', why: 'Flat-packing food and water bowls for the pet kit.', spec: 'Silicone · clip-on', badge: 'Best Value', local: true },
+  // Wave 6 additions: plain amazon.com search links (no ASIN)
+  { id: 'furniture-straps', name: 'QuakeHOLD! 4164 Furniture Strap Kit (two 15 in straps)', cat: 'firstaid', why: 'Anchors bookshelves, dressers and TVs to wall studs so they stay put in shaking.', spec: 'Heavy-duty · screw into studs', badge: 'Essential', asin: 'B000FJQQNQ' },
+  { id: 'water-heater-strap', name: 'Watts TSE-25 Water Heater Earthquake Straps (up to 80 gal)', cat: 'firstaid', why: 'Keeps a tank water heater from toppling and rupturing gas and water lines.', spec: 'Steel strap · wall-stud mount', asin: 'B000BQP2SI' },
+  { id: 'gas-wrench', name: 'Prime-Line Gas Shut-Off Wrench', cat: 'firstaid', why: 'Keep one next to the meter so you can shut off gas if you smell it.', spec: 'Fits most residential meter valves', asin: 'B00ICSHU1O' },
+  { id: 'flood-bags', name: 'Quick Dam QD65-4 Water-Activated Flood Barriers (5 ft, 4-pack)', cat: 'firstaid', why: 'Lightweight alternative to sandbags that expand with water.', spec: '4 × 5 ft barriers · expand when wet · store flat', badge: 'Best Value', asin: 'B07T6NMZFK' },
+  { id: 'helmet', name: 'Multi-sport / bike helmet (tornado kit)', cat: 'firstaid', why: 'Head injuries from flying debris are a leading tornado hazard: one per person by the shelter spot.', spec: 'Adjustable fit · one per person', badge: 'Essential', local: true },
+  { id: 'whistle', name: 'Fox 40 Classic Whistle with Breakaway Lanyard', cat: 'power', why: 'Lets rescuers find you if you are trapped. Keep one on each go-bag and by the bed.', spec: 'Pea-less · works when wet · breakaway lanyard', badge: 'Best Value', asin: 'B004FG99W0' },
+  { id: 'hepa', name: 'Levoit HEPA-Grade Air Purifier (143 CFM smoke CADR)', cat: 'weather', why: 'Run it in one closed room to turn it into a clean-air room during smoke events.', spec: 'HEPA-grade filter · 143 CFM smoke CADR · ~222 ft² room (maker)', asin: 'B07VVK39F7' },
+  { id: 'battery-fan', name: 'Rechargeable battery fan', cat: 'weather', why: 'Moves air when the AC is off. Check the runtime and USB-C charging.', spec: 'USB-C rechargeable · multi-speed', badge: 'Essential', local: true },
+  { id: 'cooling-towel', name: 'Cooling towels', cat: 'weather', why: 'Wet, wring and wear around the neck during a heat wave.', spec: 'Evaporative · reusable', badge: 'Best Value', local: true },
+  { id: 'ors', name: 'Oral rehydration salts (electrolyte packets)', cat: 'firstaid', why: 'Replaces fluids and electrolytes after heavy sweating, vomiting or diarrhea.', spec: 'Powder packets · long shelf life', local: true },
+  { id: 'thermometer', name: 'Digital thermometer (fever and heat checks)', cat: 'firstaid', why: 'For fever checks in any emergency or kit.', spec: 'Fast read · battery included', local: true },
+  { id: 'usb-drive', name: 'Kingston IronKey Vault Privacy 50 Encrypted USB Drive (64 GB)', cat: 'firstaid', why: 'Holds encrypted scans of documents; keep a copy in the grab folder.', spec: 'Hardware encryption · 64 GB', asin: 'B0B247LG49' },
+  { id: 'fuel-stabilizer', name: 'STA-BIL Storage Fuel Stabilizer (8 oz)', cat: 'power', why: 'Keeps stored generator gas usable longer; follow the label for the dose.', spec: '8 oz bottle · add to fresh fuel · follow label dose', asin: 'B00125ZMD2' },
+  { id: 'gen-cord', name: 'Prime EC600825 25 ft Outdoor Generator Extension Cord (Triple Tap)', cat: 'power', why: 'A correctly rated cord is safer than daisy-chained household extensions.', spec: '25 ft · outdoor rated · 3 outlets (triple tap)', asin: 'B001G8Y542' },
+  { id: 'solar-100w', name: 'Renogy 100W Portable Solar Panel', cat: 'power', why: 'Adds recharge capacity to a power station. Match its voltage and connector.', spec: '100 W · MC4 output · 8.86 lb · IP67 (maker)', asin: 'B0F6LHVQXQ' },
+  { id: 'family-kit', name: 'First Aid Only 298-Piece Family First Aid Kit', cat: 'firstaid', why: 'Stocked bandages, wipes, gauze and supplies for a household at a low price.', spec: '298 pieces · organized case', badge: 'Best Value', asin: 'B0FNYD1VQK' },
+  { id: 'ifak', name: 'North American Rescue Eagle IFAK Kit', cat: 'firstaid', why: 'Compact pouch for severe bleeding: gauze, bandage, gloves and shears.', spec: 'Trauma-focused · compact', asin: 'B0F4RQJ8TY' },
+  { id: 'tourniquet', name: 'North American Rescue C-A-T Gen 7 Tourniquet', cat: 'firstaid', why: 'One-handed windlass tourniquet for life-threatening limb bleeding. Learn to use it first.', spec: 'Genuine NAR C-A-T Gen 7 · one-handed windlass', asin: 'B0DVZR1XHP' },
+  // Wave 7 additions: plain amazon.com search links (no ASIN)
+  { id: 'fridge-thermometer', name: 'Rubbermaid FGTHR80C Refrigerator/Freezer Thermometer', cat: 'food', why: 'The only way to know if food stayed at 40 °F or below. Keep one in the fridge and one in the freezer.', spec: 'Fridge ≤ 40 °F · freezer ≤ 0 °F · hang or stand', badge: 'Essential', asin: 'B005KDCO2E' },
+  { id: 'food-thermo', name: 'TempSwift TP19H Instant-Read Digital Thermometer', cat: 'food', why: 'Check the temperature of thawed food and leftovers instead of guessing.', spec: 'Digital · fast read', badge: 'Best Value', asin: 'B07XXSYLL8' },
+  { id: 'cooler-ice', name: 'Insulated cooler (45–65 qt) for outage food', cat: 'food', why: 'Move fridge staples into a cooler with ice once the 4-hour mark passes.', spec: 'Thick walls · tight lid · pre-chill if you can', local: true },
+  { id: 'insulin-cooler', name: 'Insulated medication cooler with gel packs', cat: 'firstaid', why: 'Keeps insulin and other fridge medications cool in an outage. Never let insulin touch ice or freeze.', spec: 'Gel packs · separated from medication', badge: 'Essential', local: true, note: 'Keep insulin and gel packs separated by cloth or the case divider so the medication never freezes. Ask your pharmacist about your specific product.' },
+  { id: 'cpap-battery', name: 'CPAP backup battery pack (DC)', cat: 'power', why: 'A battery made for CPAP machines can run a night with no inverter losses. Check it matches your machine.', spec: 'Match your machine’s voltage and DC cable', local: true, note: 'Check your CPAP maker’s DC cable and voltage before you buy, and ask your sleep provider or doctor about backup power.' },
+];
+/** '' for local: true items (everyday pharmacy/grocery staples get no affiliate link at all). */
+export const productUrl = (p: Product) => (p.local && !p.asin ? '' : amazonUrl(p.asin, p.amazonQuery || p.name));
+export const byId = (ids: string[]) => ids.map((id) => { const p = PRODUCTS.find((x) => x.id === id); if (!p) throw new Error('Unknown product ' + id); return p; });
+export const GUIDE_PRODUCTS: Record<string, string[]> = {
+  '/guides/72-hour-emergency-kit/': ['sawyer-mini', 'anker-10k', 'bd-spot-400', 'amk-backpacker'],
+  '/guides/home-blackout-guide/': ['jackery-300', 'led-lantern', 'kidde-co', 'midland-er310'],
+  '/guides/emergency-water-storage/': ['aquatainer', 'waterbrick', 'sawyer-squeeze', 'aquatabs'],
+  '/guides/emergency-food-pantry/': ['mh-3day', 'datrex-3600', 'gasone-stove', 'can-opener'],
+  '/guides/portable-power-stations/': ['river-2', 'jackery-1000', 'delta-2', 'anker-737'],
+  '/guides/emergency-radios-comms/': ['midland-er310', 'midland-wr120', 'frs-radios'],
+  '/guides/hurricane-prep-guide/': ['aquatainer', 'jackery-1000', 'midland-wr120', 'doc-pouch'],
+  '/guides/winter-storm-power-outage/': ['kidde-co', 'mr-heater', 'wool-blanket', 'jackery-1000', 'hothands', 'anker-737'],
+  '/guides/hurricane-evacuation-checklist/': ['aquatainer', 'doc-pouch', 'midland-wr120', 'jackery-1000', 'go-bag', 'flood-bags'],
+  '/guides/apartment-emergency-kit/': ['waterbrick', 'river-2', 'led-lantern', 'can-opener'],
+  '/guides/car-emergency-kit/': ['noco-gb40', 'tire-inflator', 'cartman-triangles', 'escape-tool'],
+  '/guides/pet-emergency-kit/': ['pet-bowls', 'aquatainer', 'amk-backpacker'],
+  '/guides/earthquake-preparedness-guide/': ['furniture-straps', 'water-heater-strap', 'gas-wrench', 'bd-spot-400'],
+  '/guides/flood-preparation-checklist/': ['flood-bags', 'doc-pouch', 'midland-er310', 'aquatabs'],
+  '/guides/home-first-aid-kit-guide/': ['amk-backpacker', 'family-kit', 'ifak', 'tourniquet'],
+  '/guides/wildfire-evacuation-checklist/': ['n95', 'hepa', 'doc-pouch', 'anker-10k'],
+  '/guides/tornado-shelter-plan/': ['helmet', 'whistle', 'midland-wr120', 'bd-spot-400'],
+  '/guides/heat-wave-blackout-prep/': ['battery-fan', 'cooling-towel', 'river-2', 'ors'],
+  '/guides/emergency-documents-grab-folder/': ['doc-pouch', 'usb-drive', 'anker-10k'],
+  '/guides/generator-safety-transfer-switch/': ['kidde-co', 'fuel-stabilizer', 'gen-cord', 'jackery-1000'],
+  '/guides/cpap-medical-power-outage/': ['cpap-battery', 'jackery-1000', 'insulin-cooler', 'fridge-thermometer'],
+  '/guides/blackout-food-safety-fridge-freezer/': ['fridge-thermometer', 'cooler-ice', 'food-thermo', 'jackery-1000'],
+};

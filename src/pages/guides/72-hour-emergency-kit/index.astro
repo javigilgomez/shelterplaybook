@@ -1,0 +1,90 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: 'What is the difference between a 72-hour kit and a go-bag?', a: 'A 72-hour kit is the supply that lets your household cope for three days, at home or on the move. A go-bag is the portable part of it: one backpack per person you can grab in under two minutes if you have to leave.' },
+  { q: 'How heavy should a go-bag be?', a: 'Aim for no more than about 20% of body weight for a fit adult, roughly 25–30 lb (11–14 kg) at most. Water is the heaviest item, so carry 1–2 liters plus a filter and keep the rest of the 72-hour water at home or in the car.' },
+  { q: 'How often should I check my emergency kit?', a: 'Twice a year. Pick two easy-to-remember dates (for example when clocks change) to swap food and water, test batteries and flashlights, refresh medications and update clothing sizes for kids.' },
+  { q: 'Is it cheaper to build or buy a 72-hour kit?', a: 'Building your own is usually cheaper and better, because most of the list is things you already own. Pre-made kits often skimp on water, light and first aid quality. If you buy one, treat it as a starting point and upgrade the weak items.' },
+];
+---
+<Guide title="72-Hour Emergency Kit & Go-Bag Checklist (Printable)" h1="Complete 72-Hour Emergency Kit & Go-Bag Checklist" description="Exactly what to pack for 72 hours on your own: water, food, light, first aid, documents and power, plus how to split it between a home kit and a grab-and-go bag." og="/og/guides-72-hour-emergency-kit.png" read="9 min" faq={faq}>
+  <p>A 72-hour kit is a home supply plus one go-bag per person that keeps you going for three days without stores, power or outside help. It solves both problems an emergency creates: <strong>you can't get supplies</strong> (blackout, storm, ice) or <strong>you can't stay home</strong> (fire, flood, gas leak). The list below builds on <a href="https://www.ready.gov/kit">Ready.gov's Build A Kit checklist</a>, with quantities you can shop for this week.</p>
+  <div class="box"><p><strong>The rule of thumb:</strong> per person, 3 gallons / 11 L of water, 6,000 kcal of no-cook food, two light sources, a first aid kit, copies of key documents, some cash and a way to receive news.</p></div>
+
+  <h2 id="split">Home kit vs. go-bag: split it smart</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Home kit (bin or closet)</th><th>Go-bag (one per person)</th></tr>
+    <tr><td>Water <span class="badge essential">Essential</span></td><td>3 gal / 11 L per person (more in heat)</td><td>1–2 L bottle + compact filter</td></tr>
+    <tr><td>Food</td><td>3 days of normal pantry food you eat anyway</td><td>6–8 calorie-dense bars or pouches</td></tr>
+    <tr><td>Light</td><td>Lanterns + flashlights, spare batteries</td><td>Headlamp + spare batteries</td></tr>
+    <tr><td>Power</td><td>Large power bank or power station</td><td>10,000–20,000 mAh power bank + cables</td></tr>
+    <tr><td>Weight</td><td>Doesn't matter</td><td>Under ~25 lb / 11 kg</td></tr>
+  </table></div>
+  <p>Store the home kit in one or two lidded bins near an exit. Keep go-bags by the door, in a hall closet or in the car (except medications and electronics in extreme heat).</p>
+
+  <h2 id="checklist">The 72-hour checklist</h2>
+  <h3>Water &amp; food</h3>
+  <ul class="check">
+    <li>Water: 1 gal / 3.8 L per person per day for 3 days (double in hot weather). Use the <a href="/calculator/">calculator</a> for your exact number.</li>
+    <li>Water filter or purification tablets as backup</li>
+    <li>No-cook food: peanut butter, crackers, tuna or chicken pouches, granola, dried fruit, nuts, canned beans with pull-tab lids</li>
+    <li>Manual can opener, spoon, cup</li>
+    <li>Special diets: baby formula, allergy-safe foods, pet food for 3 days</li>
+  </ul>
+  <h3>Light, power &amp; information</h3>
+  <ul class="check">
+    <li>Headlamp per person (hands-free beats flashlights)</li>
+    <li>LED lantern for each main room (no candles around kids)</li>
+    <li>Spare batteries in the sizes you actually use (AA/AAA), or rechargeables + charger</li>
+    <li>Power bank, charging cables for every phone, car charger</li>
+    <li>Battery or hand-crank AM/FM radio (in the US/Canada, one with <a href="https://www.weather.gov/nwr/">NOAA Weather Radio</a> bands). See the <a href="/guides/emergency-radios-comms/">radio guide</a></li>
+    <li>Printed list of phone numbers: family, doctor, insurer, out-of-area contact</li>
+  </ul>
+  <h3>First aid &amp; health</h3>
+  <ul class="check">
+    <li>First aid kit: assorted bandages, gauze, tape, elastic bandage, antiseptic wipes, gloves, tweezers, trauma shears</li>
+    <li>7 days of prescription medications and a written list of doses</li>
+    <li>Pain/fever relievers, antihistamines, anti-diarrheal, oral rehydration salts</li>
+    <li>Spare glasses or contact lenses, hearing aid batteries</li>
+    <li>N95/FFP2 masks (smoke, dust), hand sanitizer</li>
+  </ul>
+  <h3>Hygiene &amp; sanitation</h3>
+  <ul class="check">
+    <li>Toilet paper, wet wipes, menstrual products, diapers if needed</li>
+    <li>Heavy-duty trash bags + bucket (makeshift toilet if water is off)</li>
+    <li>Toothbrushes, soap, small towel</li>
+  </ul>
+  <h3>Shelter &amp; clothing</h3>
+  <ul class="check">
+    <li>Change of clothes, sturdy shoes, warm layer and rain jacket per person</li>
+    <li>Emergency blankets (mylar) or a sleeping bag per person</li>
+    <li>Work gloves, duct tape, multi-tool</li>
+    <li>Whistle per person (three blasts = help)</li>
+  </ul>
+  <h3>Documents &amp; money</h3>
+  <ul class="check">
+    <li>Copies of ID, passports, insurance policies, prescriptions, pet records in a waterproof bag</li>
+    <li>Encrypted USB or secure cloud copy of the same</li>
+    <li>Cash in small bills (card terminals fail in blackouts): enough for 3 days of fuel, food and a room</li>
+    <li>Spare house and car keys</li>
+  </ul>
+
+  <h2 id="plan">The plan matters as much as the kit</h2>
+  <ol>
+    <li><strong>Two meeting points:</strong> one just outside your home, one outside your neighborhood.</li>
+    <li><strong>One out-of-area contact</strong> everyone calls or texts. Long-distance lines often work when local ones are jammed. Texts get through more often than calls.</li>
+    <li><strong>Know your shut-offs:</strong> main water valve, electrical panel / fuse box and (if you have one) gas valve.</li>
+    <li><strong>Two ways out</strong> of every bedroom and two routes out of your area.</li>
+    <li><strong>Sign up for local alerts</strong> through your city, county or national alert system and keep phones' emergency alerts switched on.</li>
+  </ol>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>Too little water.</strong> It is the heaviest, least exciting item and the one most kits are short on.</li>
+    <li><strong>Food nobody will eat.</strong> Stress is not the time to discover you hate the ration bars. Pack what you already like.</li>
+    <li><strong>Dead batteries.</strong> Store batteries outside devices, or use lithium AA/AAA, which last longer and leak less.</li>
+    <li><strong>No car kit.</strong> Keep a small version (water, bars, blanket, phone charger, flashlight, first aid) in every car. Our <a href="/guides/car-emergency-kit/">car emergency kit checklist</a> lists exactly what to add for winter and summer.</li>
+    <li><strong>Set and forget.</strong> Check twice a year. Kids outgrow clothes, and medications expire.</li>
+  </ul>
+  <p>Then build two weeks of food with the <a href="/guides/emergency-food-pantry/">14-day pantry guide</a>. Next: make the home side bulletproof with the <a href="/guides/home-blackout-guide/">home blackout guide</a> and get your water right with the <a href="/guides/emergency-water-storage/">water storage guide</a>.</p>
+</Guide>
